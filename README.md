@@ -82,12 +82,7 @@ dst-statistik/
 │   ├── agent.py               ← Agenten
 │   └── tools.py               ← Tools (kalder DST API)
 │
-├── mcp/                       ← MCP-SERVER (avanceret)
-│   ├── server/                ← MCP-server (kan deles)
-│   └── agent/                 ← Agent der bruger MCP
-│
 └── docs/                      ← DOKUMENTATION
-    ├── MCP_documentation.md
     ├── DanmarksStatistikAPI_ToolDocumentation.md
     └── REPLIT_DEPLOYMENT.md
 ```
@@ -138,7 +133,6 @@ dst-statistik/
 | Dokument | Indhold |
 |----------|---------|
 | [REPLIT_DEPLOYMENT.md](docs/REPLIT_DEPLOYMENT.md) | Deploy til Replit |
-| [MCP_documentation.md](docs/MCP_documentation.md) | Hvad er MCP? |
 | [DanmarksStatistikAPI_ToolDocumentation.md](docs/DanmarksStatistikAPI_ToolDocumentation.md) | DST API reference |
 
 ---

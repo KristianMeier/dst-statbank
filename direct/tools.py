@@ -10,12 +10,12 @@ Bruges af agent.py i samme mappe.
 import httpx
 
 
-def søg_tabeller(søgeord: str) -> dict:
+def soeg_tabeller(soegeord: str) -> dict:
     """
     Søg efter tabeller i Danmarks Statistik.
     
     Args:
-        søgeord: Emne at søge efter, fx "befolkning", "ledighed", "inflation"
+        soegeord: Emne at søge efter, fx "befolkning", "ledighed", "inflation"
     
     Returns:
         Dict med matchende tabeller
@@ -31,17 +31,17 @@ def søg_tabeller(søgeord: str) -> dict:
     tabeller = response.json()
     
     # Filtrer på søgeord
-    søgeord_lower = søgeord.lower()
+    soegeord_lower = soegeord.lower()
     matches = [
         {"id": t["id"], "navn": t["text"]}
         for t in tabeller
-        if søgeord_lower in t.get("text", "").lower()
+        if soegeord_lower in t.get("text", "").lower()
     ][:10]  # Max 10 resultater
     
     if matches:
         return {"status": "success", "antal": len(matches), "tabeller": matches}
     else:
-        return {"status": "no_matches", "besked": f"Ingen tabeller fundet om '{søgeord}'"}
+        return {"status": "no_matches", "besked": f"Ingen tabeller fundet om '{soegeord}'"}
 
 
 def hent_tabel_info(tabel_id: str) -> dict:
@@ -87,7 +87,7 @@ def hent_data(tabel_id: str, variable: list = None) -> dict:
     
     Args:
         tabel_id: Tabel-ID, fx "FOLK1A"
-        variable: Liste af variable-valg, fx [{"kode": "TID", "værdier": ["(1)"]}]
+        variable: Liste af variable-valg, fx [{"kode": "TID", "vaerdier": ["(1)"]}]
                   Hvis None, hentes seneste periode.
     
     Returns:
@@ -97,11 +97,11 @@ def hent_data(tabel_id: str, variable: list = None) -> dict:
     
     # Default: hent seneste periode
     if variable is None:
-        variable = [{"kode": "TID", "værdier": ["(1)"]}]
+        variable = [{"kode": "TID", "vaerdier": ["(1)"]}]
     
-    # Konverter til API-format
+    # Konverter til API-format (accept both 'vaerdier' and 'værdier')
     api_variable = [
-        {"code": v["kode"], "values": v["værdier"]}
+        {"code": v["kode"], "values": v.get("vaerdier", v.get("værdier", []))}
         for v in variable
     ]
     
@@ -143,17 +143,17 @@ def hent_data(tabel_id: str, variable: list = None) -> dict:
 
 TOOL_DEFINITIONS = [
     {
-        "name": "søg_tabeller",
+        "name": "soeg_tabeller",
         "description": "Søg efter tabeller i Danmarks Statistik. Brug denne først for at finde relevante tabeller.",
         "input_schema": {
             "type": "object",
             "properties": {
-                "søgeord": {
+                "soegeord": {
                     "type": "string",
                     "description": "Emne at søge efter, fx 'befolkning', 'ledighed', 'inflation', 'bolig'"
                 }
             },
-            "required": ["søgeord"]
+            "required": ["soegeord"]
         }
     },
     {
@@ -187,7 +187,7 @@ TOOL_DEFINITIONS = [
                         "type": "object",
                         "properties": {
                             "kode": {"type": "string"},
-                            "værdier": {"type": "array", "items": {"type": "string"}}
+                            "vaerdier": {"type": "array", "items": {"type": "string"}}
                         }
                     }
                 }
@@ -198,7 +198,7 @@ TOOL_DEFINITIONS = [
 ]
 
 TOOL_FUNCTIONS = {
-    "søg_tabeller": søg_tabeller,
+    "soeg_tabeller": soeg_tabeller,
     "hent_tabel_info": hent_tabel_info,
     "hent_data": hent_data
 }
@@ -209,8 +209,8 @@ TOOL_FUNCTIONS = {
 # ============================================================
 
 if __name__ == "__main__":
-    print("Test: søg_tabeller('befolkning')")
-    print(søg_tabeller("befolkning"))
+    print("Test: soeg_tabeller('befolkning')")
+    print(soeg_tabeller("befolkning"))
     
     print("\nTest: hent_data('FOLK1A')")
     print(hent_data("FOLK1A"))

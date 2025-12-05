@@ -1,19 +1,15 @@
 """
-agent.py - Agent der bruger tools.py direkte
-=============================================
+agent.py - DST Statistik Agent
+==============================
 
 Denne agent:
 1. Modtager et spørgsmål
 2. Lader Claude beslutte hvilke tools der skal bruges
-3. Kalder tools.py direkte (ikke via MCP)
+3. Kalder tools.py for at hente data fra Danmarks Statistik
 4. Returnerer svar
 
 Kræver: 
     pip install anthropic httpx
-
-Kør:
-    export ANTHROPIC_API_KEY="din-nøgle"
-    python agent.py
 """
 
 import json
@@ -25,14 +21,14 @@ class StatistikAgent:
     """
     Agent til Danmarks Statistik.
     
-    Bruger tools.py DIREKTE - ingen MCP.
-    Simpelt, men tools kan kun bruges af denne kode.
+    Bruger Claude til at besvare spørgsmål om dansk statistik
+    ved at kalde Danmarks Statistik API via tools.py.
     """
     
     def __init__(self):
-        # Hardcoded API key - skift til din egen nøgle
-        self.client = Anthropic(api_key="YOUR_API_KEY_HERE")
-        self.model = "claude-sonnet-4-20250514"
+        # API key
+        self.client = Anthropic(api_key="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")
+        self.model = "claude-sonnet-4-5-20250929"
         self.max_iterations = 10
         
         self.system_prompt = """Du er en hjælpsom assistent for Danmarks Statistik.
@@ -40,7 +36,7 @@ class StatistikAgent:
 Din opgave er at besvare spørgsmål om dansk statistik ved at bruge de tilgængelige værktøjer.
 
 ARBEJDSGANG:
-1. Brug først 'søg_tabeller' for at finde relevante tabeller
+1. Brug først 'soeg_tabeller' for at finde relevante tabeller
 2. Brug evt. 'hent_tabel_info' for at se variable og værdier
 3. Brug 'hent_data' for at hente selve data
 4. Formuler et klart svar til brugeren
