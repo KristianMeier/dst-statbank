@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DST Statistik Agent</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 DST Statistik Agent</h1>
+            <p>Spørg om dansk statistik – agenten finder og henter data for dig</p>
+        </header>
+
+        <main>
+            <div class="chat-container">
+                <div id="messages" class="messages">
+                    <!-- Beskeder kommer her -->
+                    <div class="message assistant">
+                        <div class="message-content">
+                            Hej! Jeg kan hjælpe dig med at finde statistik fra Danmarks Statistik. 
+                            Prøv fx at spørge:
+                            <ul>
+                                <li>"Hvad er befolkningstallet i Danmark?"</li>
+                                <li>"Hvordan har inflationen udviklet sig?"</li>
+                                <li>"Find tabeller om arbejdsløshed"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="chat-form" class="chat-form">
+                    <input 
+                        type="text" 
+                        id="message-input" 
+                        placeholder="Stil et spørgsmål om dansk statistik..."
+                        autocomplete="off"
+                        required
+                    >
+                    <button type="submit" id="send-btn">Send</button>
+                </form>
+            </div>
+        </main>
+
+        <footer>
+            <p>Data fra <a href="https://www.dst.dk" target="_blank">Danmarks Statistik</a> | 
+               Agent bygget med Claude API</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

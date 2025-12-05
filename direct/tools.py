@@ -1,0 +1,216 @@
+"""
+tools.py - Tools til Danmarks Statistik API
+============================================
+
+Disse tools kalder det rigtige Danmarks Statistik API (api.statbank.dk).
+
+Bruges af agent.py i samme mappe.
+"""
+
+import httpx
+
+
+def søg_tabeller(søgeord: str) -> dict:
+    """
+    Søg efter tabeller i Danmarks Statistik.
+    
+    Args:
+        søgeord: Emne at søge efter, fx "befolkning", "ledighed", "inflation"
+    
+    Returns:
+        Dict med matchende tabeller
+    """
+    url = "https://api.statbank.dk/v1/tables"
+    body = {"lang": "da", "format": "JSON"}
+    
+    response = httpx.post(url, json=body)
+    
+    if response.status_code != 200:
+        return {"status": "error", "besked": f"API fejl: {response.status_code}"}
+    
+    tabeller = response.json()
+    
+    # Filtrer på søgeord
+    søgeord_lower = søgeord.lower()
+    matches = [
+        {"id": t["id"], "navn": t["text"]}
+        for t in tabeller
+        if søgeord_lower in t.get("text", "").lower()
+    ][:10]  # Max 10 resultater
+    
+    if matches:
+        return {"status": "success", "antal": len(matches), "tabeller": matches}
+    else:
+        return {"status": "no_matches", "besked": f"Ingen tabeller fundet om '{søgeord}'"}
+
+
+def hent_tabel_info(tabel_id: str) -> dict:
+    """
+    Hent metadata for en tabel (variable og deres gyldige værdier).
+    
+    Args:
+        tabel_id: Tabel-ID, fx "FOLK1A", "PRIS111"
+    
+    Returns:
+        Dict med tabelinfo og variable
+    """
+    url = "https://api.statbank.dk/v1/tableinfo"
+    body = {"table": tabel_id, "lang": "da", "format": "JSON"}
+    
+    response = httpx.post(url, json=body)
+    
+    if response.status_code != 200:
+        return {"status": "error", "besked": f"API fejl: {response.status_code}"}
+    
+    info = response.json()
+    
+    # Simplificer output
+    variable = []
+    for v in info.get("variables", []):
+        variable.append({
+            "kode": v["id"],
+            "navn": v["text"],
+            "værdier_eksempel": [val["id"] for val in v.get("values", [])[:5]]
+        })
+    
+    return {
+        "status": "success",
+        "tabel_id": info["id"],
+        "navn": info["text"],
+        "variable": variable
+    }
+
+
+def hent_data(tabel_id: str, variable: list = None) -> dict:
+    """
+    Hent data fra en tabel.
+    
+    Args:
+        tabel_id: Tabel-ID, fx "FOLK1A"
+        variable: Liste af variable-valg, fx [{"kode": "TID", "værdier": ["(1)"]}]
+                  Hvis None, hentes seneste periode.
+    
+    Returns:
+        Dict med data
+    """
+    url = "https://api.statbank.dk/v1/data"
+    
+    # Default: hent seneste periode
+    if variable is None:
+        variable = [{"kode": "TID", "værdier": ["(1)"]}]
+    
+    # Konverter til API-format
+    api_variable = [
+        {"code": v["kode"], "values": v["værdier"]}
+        for v in variable
+    ]
+    
+    body = {
+        "table": tabel_id,
+        "format": "CSV",
+        "lang": "da",
+        "variables": api_variable
+    }
+    
+    response = httpx.post(url, json=body)
+    
+    if response.status_code != 200:
+        return {"status": "error", "besked": f"API fejl: {response.status_code}"}
+    
+    # Parse CSV
+    lines = response.text.strip().split("\n")
+    if len(lines) < 2:
+        return {"status": "error", "besked": "Ingen data returneret"}
+    
+    headers = lines[0].replace("\ufeff", "").split(";")
+    data = []
+    for line in lines[1:]:
+        values = line.split(";")
+        row = dict(zip(headers, values))
+        data.append(row)
+    
+    return {
+        "status": "success",
+        "tabel_id": tabel_id,
+        "antal_rækker": len(data),
+        "data": data
+    }
+
+
+# ============================================================
+# TOOL DEFINITIONS FOR CLAUDE API
+# ============================================================
+
+TOOL_DEFINITIONS = [
+    {
+        "name": "søg_tabeller",
+        "description": "Søg efter tabeller i Danmarks Statistik. Brug denne først for at finde relevante tabeller.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "søgeord": {
+                    "type": "string",
+                    "description": "Emne at søge efter, fx 'befolkning', 'ledighed', 'inflation', 'bolig'"
+                }
+            },
+            "required": ["søgeord"]
+        }
+    },
+    {
+        "name": "hent_tabel_info",
+        "description": "Hent metadata for en tabel - viser hvilke variable og værdier der kan bruges.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "tabel_id": {
+                    "type": "string",
+                    "description": "Tabel-ID fra søgning, fx 'FOLK1A', 'PRIS111'"
+                }
+            },
+            "required": ["tabel_id"]
+        }
+    },
+    {
+        "name": "hent_data",
+        "description": "Hent data fra en tabel. Kan filtreres på variable.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "tabel_id": {
+                    "type": "string",
+                    "description": "Tabel-ID, fx 'FOLK1A'"
+                },
+                "variable": {
+                    "type": "array",
+                    "description": "Variable-valg. Hvis udeladt hentes seneste periode.",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "kode": {"type": "string"},
+                            "værdier": {"type": "array", "items": {"type": "string"}}
+                        }
+                    }
+                }
+            },
+            "required": ["tabel_id"]
+        }
+    }
+]
+
+TOOL_FUNCTIONS = {
+    "søg_tabeller": søg_tabeller,
+    "hent_tabel_info": hent_tabel_info,
+    "hent_data": hent_data
+}
+
+
+# ============================================================
+# TEST
+# ============================================================
+
+if __name__ == "__main__":
+    print("Test: søg_tabeller('befolkning')")
+    print(søg_tabeller("befolkning"))
+    
+    print("\nTest: hent_data('FOLK1A')")
+    print(hent_data("FOLK1A"))
