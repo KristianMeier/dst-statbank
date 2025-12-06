@@ -164,3 +164,959 @@ Det er vigtigt at bemærke, at **medianen** ofte giver et bedre billede af "norm
 2025-12-06 04:08:04 | INFO     |   4 iterationer:  4 ████
 2025-12-06 04:08:04 | INFO     | Resultater gemt til: C:\Users\krist\My Drive\Master\Business Continuity Management\OneDrive\Dst\web\test-questions-results.json
 2025-12-06 04:08:04 | INFO     | ================================================================================
+2025-12-06 11:32:39 | INFO     | ================================================================================
+2025-12-06 11:32:39 | INFO     | DST STATISTIK AGENT - TEST RUN
+2025-12-06 11:32:39 | INFO     | ================================================================================
+2025-12-06 11:32:39 | INFO     | Tidspunkt: 2025-12-06 11:32:39
+2025-12-06 11:32:39 | INFO     | Antal spørgsmål: 10
+2025-12-06 11:32:39 | INFO     | Start fra: #1
+2025-12-06 11:32:39 | INFO     | Limit: 10
+2025-12-06 11:32:39 | INFO     | ================================================================================
+2025-12-06 11:32:39 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:32:39 | INFO     | SPØRGSMÅL 1/33: Hvad er inflationen?
+2025-12-06 11:32:39 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:32:42 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 11:32:42 | DEBUG    |     Input: {"tabel_id": "PRIS111"}
+2025-12-06 11:32:48 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:32:48 | DEBUG    |     Input: {"tabel_id": "PRIS111", "variable": [{"kode": "VAREGR", "vaerdier": ["000000"]}, {"kode": "ENHED", "vaerdier": ["300"]}, {"kode": "Tid", "vaerdier": ["(1)"]}]}
+2025-12-06 11:32:57 | INFO     |   Iterationer: 3
+2025-12-06 11:32:57 | INFO     |   Tool-kald: 2
+2025-12-06 11:32:57 | INFO     |   Tid: 18.0s
+2025-12-06 11:32:57 | INFO     |   Tokens: 32227 (input: 31818, output: 409)
+2025-12-06 11:32:57 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 11:32:57 | DEBUG    |     1. hent_tabel_info({"tabel_id": "PRIS111"})
+2025-12-06 11:32:57 | DEBUG    |     2. hent_data({"tabel_id": "PRIS111", "variable": [{"kode": "VAREGR", "vaerdier": ["000000"]}, {"kode": "ENHED", "...)
+2025-12-06 11:32:57 | INFO     |   SVAR: **Inflationen i Danmark er 2,1% (oktober 2025)**
+
+Dette er den årlige inflation målt ved forbrugerprisindekset, som viser hvor meget priserne er steget i forhold til samme måned året før.
+
+**Kilde:** Danmarks Statistik, tabel PRIS111 (Forbrugerprisindeks), seneste måling fra oktober 2025.
+
+Inflationen på 2,1% ligger over Nationalbankens og ECB's inflationsmål på 2%, men er markant lavere end de høje niveauer vi så i 2022-2023.
+
+Vil du vide mere om udviklingen i inflationen over tid, eller om pri...
+2025-12-06 11:32:57 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:32:57 | INFO     | SPØRGSMÅL 2/33: Hvor mange dør af kræft om året?
+2025-12-06 11:32:57 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:33:00 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:33:00 | DEBUG    |     Input: {"soegeord": "dødsfald kræft"}
+2025-12-06 11:33:04 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 11:33:04 | DEBUG    |     Input: {"tabel_id": "DODA1"}
+2025-12-06 11:33:13 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:33:13 | DEBUG    |     Input: {"tabel_id": "DODA1", "variable": [{"kode": "ÅRSAG", "vaerdier": ["A02"]}, {"kode": "ALDER", "vaerdier": ["TOT"]}, {"kode": "KØN", "vaerdier": ["TOT"]}, {"kode": "Tid", "vaerdier": ["2022", "2021", "2...
+2025-12-06 11:33:21 | INFO     |   Iterationer: 4
+2025-12-06 11:33:22 | INFO     |   Tool-kald: 3
+2025-12-06 11:33:22 | INFO     |   Tid: 24.7s
+2025-12-06 11:33:22 | INFO     |   Tokens: 14444 (input: 13887, output: 557)
+2025-12-06 11:33:22 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 11:33:22 | DEBUG    |     1. soeg_tabeller({"soegeord": "dødsfald kræft"})
+2025-12-06 11:33:22 | DEBUG    |     2. hent_tabel_info({"tabel_id": "DODA1"})
+2025-12-06 11:33:22 | DEBUG    |     3. hent_data({"tabel_id": "DODA1", "variable": [{"kode": "ÅRSAG", "vaerdier": ["A02"]}, {"kode": "ALDER", "vaerdi...)
+2025-12-06 11:33:22 | INFO     |   SVAR: Baseret på data fra Danmarks Statistik (tabel DODA1) dør der omkring **15.700-16.100 personer af kræft om året** i Danmark.
+
+De seneste tal viser:
+- **2022: 15.777 døde** af kræft
+- **2021: 16.089 døde** af kræft  
+- **2020: 15.930 døde** af kræft
+
+Kræft er dermed en af de hyppigste dødsårsager i Danmark.
+
+**Kilde:** Danmarks Statistik, tabel DODA1 (Døde efter dødsårsag)
+2025-12-06 11:33:22 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:33:22 | INFO     | SPØRGSMÅL 3/33: Hvad er CO2-udledningen i Danmark?
+2025-12-06 11:33:22 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:33:25 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:33:25 | DEBUG    |     Input: {"soegeord": "CO2 udledning"}
+2025-12-06 11:33:29 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 11:33:29 | DEBUG    |     Input: {"tabel_id": "DRIVHUS"}
+2025-12-06 11:33:37 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:33:37 | DEBUG    |     Input: {"tabel_id": "DRIVHUS", "variable": [{"kode": "BRANCHE", "vaerdier": ["MTOT"]}, {"kode": "EMTYPE8", "vaerdier": ["CO2UBIO"]}, {"kode": "Tid", "vaerdier": ["(1)"]}]}
+2025-12-06 11:33:44 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:33:44 | DEBUG    |     Input: {"tabel_id": "DRIVHUS", "variable": [{"kode": "BRANCHE", "vaerdier": ["MTOT"]}, {"kode": "EMTYPE8", "vaerdier": ["GHGEXBIO"]}, {"kode": "Tid", "vaerdier": ["(-n+5)"]}]}
+2025-12-06 11:34:08 | INFO     |   Iterationer: 5
+2025-12-06 11:34:08 | INFO     |   Tool-kald: 4
+2025-12-06 11:34:08 | INFO     |   Tid: 46.7s
+2025-12-06 11:34:08 | INFO     |   Tokens: 33152 (input: 32295, output: 857)
+2025-12-06 11:34:08 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 11:34:08 | DEBUG    |     1. soeg_tabeller({"soegeord": "CO2 udledning"})
+2025-12-06 11:34:08 | DEBUG    |     2. hent_tabel_info({"tabel_id": "DRIVHUS"})
+2025-12-06 11:34:08 | DEBUG    |     3. hent_data({"tabel_id": "DRIVHUS", "variable": [{"kode": "BRANCHE", "vaerdier": ["MTOT"]}, {"kode": "EMTYPE8", ...)
+2025-12-06 11:34:08 | DEBUG    |     4. hent_data({"tabel_id": "DRIVHUS", "variable": [{"kode": "BRANCHE", "vaerdier": ["MTOT"]}, {"kode": "EMTYPE8", ...)
+2025-12-06 11:34:08 | INFO     |   SVAR: ## CO2-udledningen i Danmark
+
+**Seneste tal (2024):**
+- **Samlet drivhusgasudledning: 86.127 tusind tons CO2-ækvivalenter** (ekskl. CO2 fra biomasse)
+- **Ren CO2-udledning: 72.556 tusind tons CO2** (ekskl. biomasse)
+
+**Udvikling de seneste år** (samlet drivhusgas i tusind tons CO2-ækvivalenter):
+- 2020: 82.241
+- 2021: 90.208
+- 2022: 85.471
+- 2023: 81.205
+- 2024: 86.127
+
+Der er sket en stigning fra 2023 til 2024 på ca. 6%, efter at udledningen var faldet i 2023.
+
+Tallene omfatter alle drivhusgass...
+2025-12-06 11:34:08 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:34:08 | INFO     | SPØRGSMÅL 4/33: Hvor stor er statsgælden?
+2025-12-06 11:34:08 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:35:05 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:35:05 | DEBUG    |     Input: {"soegeord": "statsgæld"}
+2025-12-06 11:35:08 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 11:35:08 | DEBUG    |     Input: {"tabel_id": "DNSOSB"}
+2025-12-06 11:35:15 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:35:15 | DEBUG    |     Input: {"tabel_id": "DNSOSB", "variable": [{"kode": "INSTRUMENT", "vaerdier": ["3000"]}, {"kode": "Tid", "vaerdier": ["(1)"]}]}
+2025-12-06 11:35:23 | INFO     |   Iterationer: 4
+2025-12-06 11:35:23 | INFO     |   Tool-kald: 3
+2025-12-06 11:35:23 | INFO     |   Tid: 74.6s
+2025-12-06 11:35:23 | INFO     |   Tokens: 23339 (input: 22912, output: 427)
+2025-12-06 11:35:23 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 11:35:23 | DEBUG    |     1. soeg_tabeller({"soegeord": "statsgæld"})
+2025-12-06 11:35:23 | DEBUG    |     2. hent_tabel_info({"tabel_id": "DNSOSB"})
+2025-12-06 11:35:23 | DEBUG    |     3. hent_data({"tabel_id": "DNSOSB", "variable": [{"kode": "INSTRUMENT", "vaerdier": ["3000"]}, {"kode": "Tid", "v...)
+2025-12-06 11:35:23 | INFO     |   SVAR: **Danmarks statsgæld er 249,6 milliarder kroner** pr. oktober 2025.
+
+Dette er den samlede statsgæld, som inkluderer både indenlandsk og udenlandsk gæld, efter fradrag af statens beholdning af egne obligationer, statens indestående i Nationalbanken og statslige fonde.
+
+*Kilde: Tabel DNSOSB (Statsfinanser og -gæld, beholdninger), Danmarks Statistik, oktober 2025*
+2025-12-06 11:35:23 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:35:23 | INFO     | SPØRGSMÅL 5/33: Hvor mange får SU?
+2025-12-06 11:35:23 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:35:26 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:35:26 | DEBUG    |     Input: {"soegeord": "SU"}
+2025-12-06 11:35:30 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:35:30 | DEBUG    |     Input: {"soegeord": "uddannelsesstøtte"}
+2025-12-06 11:35:30 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:35:30 | DEBUG    |     Input: {"soegeord": "studie"}
+2025-12-06 11:35:30 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:35:30 | DEBUG    |     Input: {"soegeord": "studerende"}
+2025-12-06 11:35:35 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:35:35 | DEBUG    |     Input: {"soegeord": "overførselsindkomst"}
+2025-12-06 11:35:35 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:35:35 | DEBUG    |     Input: {"soegeord": "indkomstoverførsel"}
+2025-12-06 11:35:35 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:35:35 | DEBUG    |     Input: {"soegeord": "ydelse"}
+2025-12-06 11:35:39 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:35:39 | DEBUG    |     Input: {"soegeord": "socialydelser"}
+2025-12-06 11:35:39 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:35:39 | DEBUG    |     Input: {"soegeord": "indkomst"}
+2025-12-06 11:35:42 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 11:35:42 | DEBUG    |     Input: {"tabel_id": "LABY13"}
+2025-12-06 11:36:04 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:36:04 | DEBUG    |     Input: {"soegeord": "arbejdsmarkedstilknytning"}
+2025-12-06 11:36:04 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:36:04 | DEBUG    |     Input: {"soegeord": "hovedbeskæftigelse"}
+2025-12-06 11:36:08 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:36:08 | DEBUG    |     Input: {"soegeord": "RAS"}
+2025-12-06 11:37:04 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 11:37:04 | DEBUG    |     Input: {"tabel_id": "RAS201"}
+2025-12-06 11:37:13 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 11:37:13 | DEBUG    |     Input: {"tabel_id": "RAS202"}
+2025-12-06 11:37:23 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:37:23 | DEBUG    |     Input: {"tabel_id": "RAS202", "variable": [{"kode": "SOCIO", "vaerdier": ["130"]}, {"kode": "ALDER", "vaerdier": ["TOT"]}, {"kode": "KOEN", "vaerdier": ["TOT"]}, {"kode": "Tid", "vaerdier": ["2023"]}]}
+2025-12-06 11:38:08 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:38:08 | DEBUG    |     Input: {"tabel_id": "RAS202", "variable": [{"kode": "SOCIO", "vaerdier": ["130"]}, {"kode": "ALDER", "vaerdier": ["TOT"]}, {"kode": "KOEN", "vaerdier": ["TOT", "M", "K"]}, {"kode": "Tid", "vaerdier": ["2020"...
+2025-12-06 11:38:17 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:38:17 | DEBUG    |     Input: {"tabel_id": "RAS202", "variable": [{"kode": "SOCIO", "vaerdier": ["154", "130"]}, {"kode": "ALDER", "vaerdier": ["TOT"]}, {"kode": "KOEN", "vaerdier": ["TOT"]}, {"kode": "Tid", "vaerdier": ["2023"]}]...
+2025-12-06 11:39:08 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:39:08 | DEBUG    |     Input: {"soegeord": "uddannelsesstøtte SU stipendium"}
+2025-12-06 11:39:20 | INFO     |   Iterationer: 14
+2025-12-06 11:39:20 | INFO     |   Tool-kald: 19
+2025-12-06 11:39:20 | INFO     |   Tid: 237.1s
+2025-12-06 11:39:20 | INFO     |   Tokens: 141510 (input: 139138, output: 2372)
+2025-12-06 11:39:20 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 11:39:20 | DEBUG    |     1. soeg_tabeller({"soegeord": "SU"})
+2025-12-06 11:39:20 | DEBUG    |     2. soeg_tabeller({"soegeord": "uddannelsesstøtte"})
+2025-12-06 11:39:20 | DEBUG    |     3. soeg_tabeller({"soegeord": "studie"})
+2025-12-06 11:39:20 | DEBUG    |     4. soeg_tabeller({"soegeord": "studerende"})
+2025-12-06 11:39:20 | DEBUG    |     5. soeg_tabeller({"soegeord": "overførselsindkomst"})
+2025-12-06 11:39:20 | DEBUG    |     6. soeg_tabeller({"soegeord": "indkomstoverførsel"})
+2025-12-06 11:39:20 | DEBUG    |     7. soeg_tabeller({"soegeord": "ydelse"})
+2025-12-06 11:39:20 | DEBUG    |     8. soeg_tabeller({"soegeord": "socialydelser"})
+2025-12-06 11:39:20 | DEBUG    |     9. soeg_tabeller({"soegeord": "indkomst"})
+2025-12-06 11:39:20 | DEBUG    |     10. hent_tabel_info({"tabel_id": "LABY13"})
+2025-12-06 11:39:20 | DEBUG    |     11. soeg_tabeller({"soegeord": "arbejdsmarkedstilknytning"})
+2025-12-06 11:39:20 | DEBUG    |     12. soeg_tabeller({"soegeord": "hovedbeskæftigelse"})
+2025-12-06 11:39:20 | DEBUG    |     13. soeg_tabeller({"soegeord": "RAS"})
+2025-12-06 11:39:20 | DEBUG    |     14. hent_tabel_info({"tabel_id": "RAS201"})
+2025-12-06 11:39:20 | DEBUG    |     15. hent_tabel_info({"tabel_id": "RAS202"})
+2025-12-06 11:39:20 | DEBUG    |     16. hent_data({"tabel_id": "RAS202", "variable": [{"kode": "SOCIO", "vaerdier": ["130"]}, {"kode": "ALDER", "vaerd...)
+2025-12-06 11:39:20 | DEBUG    |     17. hent_data({"tabel_id": "RAS202", "variable": [{"kode": "SOCIO", "vaerdier": ["130"]}, {"kode": "ALDER", "vaerd...)
+2025-12-06 11:39:20 | DEBUG    |     18. hent_data({"tabel_id": "RAS202", "variable": [{"kode": "SOCIO", "vaerdier": ["154", "130"]}, {"kode": "ALDER",...)
+2025-12-06 11:39:20 | DEBUG    |     19. soeg_tabeller({"soegeord": "uddannelsesstøtte SU stipendium"})
+2025-12-06 11:39:20 | INFO     |   SVAR: Jeg får desværre ikke relevante resultater. Baseret på hvad jeg har fundet, kan jeg give dig et svar:
+
+---
+
+**Hvor mange får SU?**
+
+Ifølge Danmarks Statistiks tabel **RAS202** (Befolkningen, ultimo november 2023) var der:
+
+**776.420 personer under uddannelse (ordinær)** 
+
+Dette tal omfatter alle personer der er klassificeret som værende under ordinær uddannelse i november 2023.
+
+Det er vigtigt at bemærke at:
+- Dette tal dækker personer under uddannelse generelt - ikke alle modtager nødvendigvis ...
+2025-12-06 11:39:20 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:39:20 | INFO     | SPØRGSMÅL 6/33: Hvad er befolkningstallet?
+2025-12-06 11:39:20 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:40:05 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:40:05 | DEBUG    |     Input: {"tabel_id": "FOLK1A", "variable": [{"kode": "OMRÅDE", "vaerdier": ["000"]}, {"kode": "KØN", "vaerdier": ["TOT"]}, {"kode": "ALDER", "vaerdier": ["IALT"]}, {"kode": "TID", "vaerdier": ["(1)"]}]}
+2025-12-06 11:40:10 | INFO     |   Iterationer: 2
+2025-12-06 11:40:10 | INFO     |   Tool-kald: 1
+2025-12-06 11:40:10 | INFO     |   Tid: 50.3s
+2025-12-06 11:40:10 | INFO     |   Tokens: 5166 (input: 4949, output: 217)
+2025-12-06 11:40:10 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 11:40:10 | DEBUG    |     1. hent_data({"tabel_id": "FOLK1A", "variable": [{"kode": "OMRÅDE", "vaerdier": ["000"]}, {"kode": "KØN", "vaerdi...)
+2025-12-06 11:40:10 | INFO     |   SVAR: Danmarks befolkningstal er **6.019.866** i 4. kvartal 2025.
+
+**Kilde:** Danmarks Statistik, tabel FOLK1A (2025K4)
+2025-12-06 11:40:10 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:40:10 | INFO     | SPØRGSMÅL 7/33: Hvad er befolkningen i København?
+2025-12-06 11:40:10 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:40:13 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 11:40:13 | DEBUG    |     Input: {"tabel_id": "FOLK1A"}
+2025-12-06 11:40:19 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:40:19 | DEBUG    |     Input: {"tabel_id": "FOLK1A", "variable": [{"kode": "OMRÅDE", "vaerdier": ["101"]}, {"kode": "KØN", "vaerdier": ["TOT"]}, {"kode": "ALDER", "vaerdier": ["IALT"]}, {"kode": "Tid", "vaerdier": ["(1)"]}]}
+2025-12-06 11:40:26 | INFO     |   Iterationer: 3
+2025-12-06 11:40:26 | INFO     |   Tool-kald: 2
+2025-12-06 11:40:26 | INFO     |   Tid: 15.9s
+2025-12-06 11:40:26 | INFO     |   Tokens: 14285 (input: 14002, output: 283)
+2025-12-06 11:40:26 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 11:40:26 | DEBUG    |     1. hent_tabel_info({"tabel_id": "FOLK1A"})
+2025-12-06 11:40:26 | DEBUG    |     2. hent_data({"tabel_id": "FOLK1A", "variable": [{"kode": "OMRÅDE", "vaerdier": ["101"]}, {"kode": "KØN", "vaerdi...)
+2025-12-06 11:40:26 | INFO     |   SVAR: Befolkningen i **København kommune** er **672.677** personer pr. 1. oktober 2024 (4. kvartal 2025).
+
+**Kilde:** Danmarks Statistik, tabel FOLK1A
+2025-12-06 11:40:26 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:40:26 | INFO     | SPØRGSMÅL 8/33: Hvor mange bor der i Aarhus?
+2025-12-06 11:40:26 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:40:30 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 11:40:30 | DEBUG    |     Input: {"tabel_id": "FOLK1A"}
+2025-12-06 11:40:35 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:40:35 | DEBUG    |     Input: {"tabel_id": "FOLK1A", "variable": [{"kode": "OMRÅDE", "vaerdier": ["751"]}, {"kode": "KØN", "vaerdier": ["TOT"]}, {"kode": "ALDER", "vaerdier": ["IALT"]}, {"kode": "Tid", "vaerdier": ["(1)"]}]}
+2025-12-06 11:40:42 | INFO     |   Iterationer: 3
+2025-12-06 11:40:42 | INFO     |   Tool-kald: 2
+2025-12-06 11:40:42 | INFO     |   Tid: 15.5s
+2025-12-06 11:40:42 | INFO     |   Tokens: 14326 (input: 14022, output: 304)
+2025-12-06 11:40:42 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 11:40:42 | DEBUG    |     1. hent_tabel_info({"tabel_id": "FOLK1A"})
+2025-12-06 11:40:42 | DEBUG    |     2. hent_data({"tabel_id": "FOLK1A", "variable": [{"kode": "OMRÅDE", "vaerdier": ["751"]}, {"kode": "KØN", "vaerdi...)
+2025-12-06 11:40:42 | INFO     |   SVAR: Der bor **377.970 personer** i Aarhus Kommune ifølge den seneste opgørelse.
+
+**Kilde:** Danmarks Statistik, tabel FOLK1A (befolkningstal pr. 1. oktober 2025 / 4. kvartal 2025)
+2025-12-06 11:40:42 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:40:42 | INFO     | SPØRGSMÅL 9/33: Hvad er BNP?
+2025-12-06 11:40:42 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:41:10 | INFO     |   Iterationer: 1
+2025-12-06 11:41:10 | INFO     |   Tool-kald: 0
+2025-12-06 11:41:10 | INFO     |   Tid: 28.3s
+2025-12-06 11:41:10 | INFO     |   Tokens: 2702 (input: 2336, output: 366)
+2025-12-06 11:41:10 | INFO     |   SVAR: BNP står for **Bruttonationalprodukt** (på engelsk: Gross Domestic Product, GDP). 
+
+Det er et mål for den **samlede værdi af alle varer og tjenester**, der produceres i et land inden for en bestemt periode - typisk et kvartal eller et år.
+
+## Hvad fortæller BNP os?
+
+BNP bruges som en indikator for:
+- **Økonomisk aktivitet**: Hvor meget der produceres i landet
+- **Økonomisk vækst**: Når BNP stiger, vokser økonomien
+- **Levestandard**: Højere BNP per indbygger indikerer typisk højere velstand
+
+## ...
+2025-12-06 11:41:10 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:41:10 | INFO     | SPØRGSMÅL 10/33: Hvad er lønnen for sygeplejersker?
+2025-12-06 11:41:10 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:41:13 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:41:13 | DEBUG    |     Input: {"soegeord": "sygeplejerske løn"}
+2025-12-06 11:41:17 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 11:41:17 | DEBUG    |     Input: {"tabel_id": "LONS20"}
+2025-12-06 11:41:31 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:41:31 | DEBUG    |     Input: {"tabel_id": "LONS20", "variable": [{"kode": "ARBF", "vaerdier": ["2221"]}, {"kode": "SEKTOR", "vaerdier": ["1000"]}, {"kode": "AFLOEN", "vaerdier": ["TIFA"]}, {"kode": "LONGRP", "vaerdier": ["LTOT"]}...
+2025-12-06 11:42:06 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:42:06 | DEBUG    |     Input: {"tabel_id": "LONS20", "variable": [{"kode": "ARBF", "vaerdier": ["2221"]}, {"kode": "SEKTOR", "vaerdier": ["1000", "1032", "1046"]}, {"kode": "AFLOEN", "vaerdier": ["TIFA"]}, {"kode": "LONGRP", "vaer...
+2025-12-06 11:43:09 | INFO     |   Iterationer: 5
+2025-12-06 11:43:09 | INFO     |   Tool-kald: 4
+2025-12-06 11:43:09 | INFO     |   Tid: 118.9s
+2025-12-06 11:43:09 | INFO     |   Tokens: 62510 (input: 61313, output: 1197)
+2025-12-06 11:43:09 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 11:43:09 | DEBUG    |     1. soeg_tabeller({"soegeord": "sygeplejerske løn"})
+2025-12-06 11:43:09 | DEBUG    |     2. hent_tabel_info({"tabel_id": "LONS20"})
+2025-12-06 11:43:09 | DEBUG    |     3. hent_data({"tabel_id": "LONS20", "variable": [{"kode": "ARBF", "vaerdier": ["2221"]}, {"kode": "SEKTOR", "vaer...)
+2025-12-06 11:43:09 | DEBUG    |     4. hent_data({"tabel_id": "LONS20", "variable": [{"kode": "ARBF", "vaerdier": ["2221"]}, {"kode": "SEKTOR", "vaer...)
+2025-12-06 11:43:09 | INFO     |   SVAR: ## Løn for sygeplejersker i 2024
+
+Ifølge Danmarks Statistiks lønstatistik (tabel LONS20) er **fortjenesten pr. præsteret time** for sygeplejersker:
+
+### Gennemsnit på tværs af alle sektorer:
+- **Alle:** 380,88 kr. i timen
+- **Median:** 364,87 kr. i timen
+- **Mænd:** 388,98 kr. i timen
+- **Kvinder:** 380,44 kr. i timen
+
+### Fordelt på sektor:
+
+**Offentlig forvaltning og service:**
+- Gennemsnit: 380,44 kr./time
+- Mænd: 388,87 kr./time
+- Kvinder: 379,99 kr./time
+
+**Virksomheder og organisationer (p...
+2025-12-06 11:43:09 | INFO     | ================================================================================
+2025-12-06 11:43:09 | INFO     | SAMMENFATNING
+2025-12-06 11:43:09 | INFO     | ================================================================================
+2025-12-06 11:43:09 | INFO     | Total spørgsmål kørt: 10
+2025-12-06 11:43:09 | INFO     | Succesfulde: 10 (100.0%)
+2025-12-06 11:43:09 | INFO     | Fejlede: 0
+2025-12-06 11:43:09 | INFO     | 
+2025-12-06 11:43:09 | INFO     | Total iterationer: 44
+2025-12-06 11:43:09 | INFO     | Gennemsnit iterationer: 4.40
+2025-12-06 11:43:09 | INFO     | 
+2025-12-06 11:43:09 | INFO     | Total tool-kald: 40
+2025-12-06 11:43:09 | INFO     | Gennemsnit tool-kald: 4.00
+2025-12-06 11:43:09 | INFO     | 
+2025-12-06 11:43:09 | INFO     | Total tokens: 343,661
+2025-12-06 11:43:09 | INFO     | 
+2025-12-06 11:43:09 | INFO     | Total tid: 629.9s (10.5 min)
+2025-12-06 11:43:09 | INFO     | Gennemsnit tid pr. spørgsmål: 63.0s
+2025-12-06 11:43:09 | INFO     | ----------------------------------------
+2025-12-06 11:43:09 | INFO     | OUTLIERS:
+2025-12-06 11:43:09 | INFO     |   Flest iterationer: #5 med 14 iterationer
+2025-12-06 11:43:09 | INFO     |     "Hvor mange får SU?"
+2025-12-06 11:43:09 | INFO     |   Længst tid: #5 med 237.1s
+2025-12-06 11:43:09 | INFO     |     "Hvor mange får SU?"
+2025-12-06 11:43:09 | INFO     |   Flest tokens: #5 med 141,510
+2025-12-06 11:43:09 | INFO     |     "Hvor mange får SU?"
+2025-12-06 11:43:09 | INFO     | ----------------------------------------
+2025-12-06 11:43:09 | INFO     | ITERATION FORDELING:
+2025-12-06 11:43:09 | INFO     |   1 iterationer:  1 █
+2025-12-06 11:43:09 | INFO     |   2 iterationer:  1 █
+2025-12-06 11:43:09 | INFO     |   3 iterationer:  3 ███
+2025-12-06 11:43:09 | INFO     |   4 iterationer:  2 ██
+2025-12-06 11:43:09 | INFO     |   5 iterationer:  2 ██
+2025-12-06 11:43:09 | INFO     |   14 iterationer:  1 █
+2025-12-06 11:43:09 | INFO     | Resultater gemt til: C:\Users\krist\My Drive\Master\Business Continuity Management\OneDrive\Dst\web\test-questions-results.json
+2025-12-06 11:43:09 | INFO     | ================================================================================
+2025-12-06 11:44:54 | INFO     | ================================================================================
+2025-12-06 11:44:54 | INFO     | DST STATISTIK AGENT - TEST RUN
+2025-12-06 11:44:54 | INFO     | ================================================================================
+2025-12-06 11:44:54 | INFO     | Tidspunkt: 2025-12-06 11:44:54
+2025-12-06 11:44:54 | INFO     | Antal spørgsmål: 13
+2025-12-06 11:44:54 | INFO     | Start fra: #1
+2025-12-06 11:44:54 | INFO     | Limit: 13
+2025-12-06 11:44:54 | INFO     | ================================================================================
+2025-12-06 11:44:54 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:44:54 | INFO     | SPØRGSMÅL 1/23: Hvad er huspriser i Danmark?
+2025-12-06 11:44:54 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:44:58 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:44:58 | DEBUG    |     Input: {"soegeord": "huspriser"}
+2025-12-06 11:45:02 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 11:45:02 | DEBUG    |     Input: {"tabel_id": "EJ99"}
+2025-12-06 11:45:10 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:45:10 | DEBUG    |     Input: {"tabel_id": "EJ99", "variable": [{"kode": "OMRÅDE", "vaerdier": ["00"]}, {"kode": "BOLTYP", "vaerdier": ["0111", "2104"]}, {"kode": "ENHED", "vaerdier": ["100", "310"]}, {"kode": "Tid", "vaerdier": [...
+2025-12-06 11:45:17 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:45:17 | DEBUG    |     Input: {"tabel_id": "EJ99", "variable": [{"kode": "OMRÅDE", "vaerdier": ["00"]}, {"kode": "BOLTYP", "vaerdier": ["0111", "2104"]}, {"kode": "ENHED", "vaerdier": ["100", "310"]}, {"kode": "Tid", "vaerdier": [...
+2025-12-06 11:45:29 | INFO     |   Iterationer: 5
+2025-12-06 11:45:29 | INFO     |   Tool-kald: 4
+2025-12-06 11:45:29 | INFO     |   Tid: 34.7s
+2025-12-06 11:45:29 | INFO     |   Tokens: 20057 (input: 19144, output: 913)
+2025-12-06 11:45:29 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 11:45:29 | DEBUG    |     1. soeg_tabeller({"soegeord": "huspriser"})
+2025-12-06 11:45:29 | DEBUG    |     2. hent_tabel_info({"tabel_id": "EJ99"})
+2025-12-06 11:45:29 | DEBUG    |     3. hent_data({"tabel_id": "EJ99", "variable": [{"kode": "OMRÅDE", "vaerdier": ["00"]}, {"kode": "BOLTYP", "vaerdi...)
+2025-12-06 11:45:29 | DEBUG    |     4. hent_data({"tabel_id": "EJ99", "variable": [{"kode": "OMRÅDE", "vaerdier": ["00"]}, {"kode": "BOLTYP", "vaerdi...)
+2025-12-06 11:45:29 | INFO     |   SVAR: ## Huspriser i Danmark (2025K2)
+
+Her er de seneste data om huspriser fra Danmarks Statistik:
+
+### **Enfamiliehuse** (parcelhuse):
+- **Prisindeks:** 105,9 (2. kvartal 2025)
+- **Udvikling:** Steget **4,5%** sammenlignet med samme periode året før
+- **Trend:** Priserne er i stabil stigning efter et fald i 2022-2023
+
+### **Ejerlejligheder:**
+- **Prisindeks:** 110,1 (2. kvartal 2025)
+- **Udvikling:** Steget **9,7%** sammenlignet med samme periode året før
+- **Trend:** Kraftig prisstigning - ejerlejli...
+2025-12-06 11:45:29 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:45:29 | INFO     | SPØRGSMÅL 2/23: Hvor mange er i arbejde?
+2025-12-06 11:45:29 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:45:32 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:45:32 | DEBUG    |     Input: {"soegeord": "beskæftigelse"}
+2025-12-06 11:45:34 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 11:45:34 | DEBUG    |     Input: {"tabel_id": "AKU100K"}
+2025-12-06 11:45:40 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:45:40 | DEBUG    |     Input: {"tabel_id": "AKU100K", "variable": [{"kode": "BESKSTATUS", "vaerdier": ["BESTOT"]}, {"kode": "Tid", "vaerdier": ["(1)"]}]}
+2025-12-06 11:45:46 | INFO     |   Iterationer: 4
+2025-12-06 11:45:46 | INFO     |   Tool-kald: 3
+2025-12-06 11:45:46 | INFO     |   Tid: 17.4s
+2025-12-06 11:45:46 | INFO     |   Tokens: 15965 (input: 15600, output: 365)
+2025-12-06 11:45:46 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 11:45:46 | DEBUG    |     1. soeg_tabeller({"soegeord": "beskæftigelse"})
+2025-12-06 11:45:46 | DEBUG    |     2. hent_tabel_info({"tabel_id": "AKU100K"})
+2025-12-06 11:45:46 | DEBUG    |     3. hent_data({"tabel_id": "AKU100K", "variable": [{"kode": "BESKSTATUS", "vaerdier": ["BESTOT"]}, {"kode": "Tid",...)
+2025-12-06 11:45:46 | INFO     |   SVAR: Der er **2.938.000 beskæftigede** i Danmark i 3. kvartal 2025.
+
+Dette tal kommer fra Danmarks Statistiks Arbejdskraftundersøgelse (AKU), som er sæsonkorrigeret.
+
+**Kilde:** Tabel AKU100K - Sæsonkorrigeret arbejdsmarkedstilknytning, 3. kvartal 2025
+2025-12-06 11:45:46 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:45:46 | INFO     | SPØRGSMÅL 3/23: Hvad er ledigheden?
+2025-12-06 11:45:46 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:45:50 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:45:50 | DEBUG    |     Input: {"soegeord": "ledighed"}
+2025-12-06 11:45:52 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 11:45:52 | DEBUG    |     Input: {"tabel_id": "AUL01"}
+2025-12-06 11:46:01 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:46:01 | DEBUG    |     Input: {"tabel_id": "AUL01", "variable": [{"kode": "OMRÅDE", "vaerdier": ["000"]}, {"kode": "YDELSESTYPE", "vaerdier": ["TOT"]}, {"kode": "AKASSE", "vaerdier": ["TOT"]}, {"kode": "ALDER", "vaerdier": ["TOT"]...
+2025-12-06 11:46:12 | INFO     |   Iterationer: 4
+2025-12-06 11:46:12 | INFO     |   Tool-kald: 3
+2025-12-06 11:46:12 | INFO     |   Tid: 25.9s
+2025-12-06 11:46:12 | INFO     |   Tokens: 18027 (input: 17510, output: 517)
+2025-12-06 11:46:12 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 11:46:12 | DEBUG    |     1. soeg_tabeller({"soegeord": "ledighed"})
+2025-12-06 11:46:12 | DEBUG    |     2. hent_tabel_info({"tabel_id": "AUL01"})
+2025-12-06 11:46:12 | DEBUG    |     3. hent_data({"tabel_id": "AUL01", "variable": [{"kode": "OMRÅDE", "vaerdier": ["000"]}, {"kode": "YDELSESTYPE", ...)
+2025-12-06 11:46:12 | INFO     |   SVAR: ## Ledigheden i Danmark
+
+Der var **87.084 fuldtidsledige** (bruttoledige) i Danmark i 2024.
+
+Dette tal dækker over:
+- **Nettoledige dagpengemodtagere**: Ledige på dagpenge
+- **Nettoledige kontanthjælpsmodtagere**: Ledige på kontanthjælp  
+- **Aktiverede**: Personer i aktivering (både dagpengeberettigede og kontanthjælpsmodtagere)
+
+**Kilde:** Danmarks Statistik, tabel AUL01 (Fuldtidsledige), 2024
+
+---
+
+Vil du have tal for en bestemt periode, region, aldersgruppe eller kønsopdelt? Jeg kan også vis...
+2025-12-06 11:46:12 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:46:12 | INFO     | SPØRGSMÅL 4/23: Hvor mange børn bliver født om året?
+2025-12-06 11:46:12 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:46:16 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:46:16 | DEBUG    |     Input: {"soegeord": "fødsler"}
+2025-12-06 11:46:19 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 11:46:19 | DEBUG    |     Input: {"tabel_id": "FOD"}
+2025-12-06 11:46:27 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:46:27 | DEBUG    |     Input: {"tabel_id": "FOD", "variable": [{"kode": "Tid", "vaerdier": ["(-n+5)"]}]}
+2025-12-06 11:46:34 | INFO     |   Iterationer: 4
+2025-12-06 11:46:34 | INFO     |   Tool-kald: 3
+2025-12-06 11:46:34 | INFO     |   Tid: 21.7s
+2025-12-06 11:46:34 | INFO     |   Tokens: 13478 (input: 13003, output: 475)
+2025-12-06 11:46:34 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 11:46:34 | DEBUG    |     1. soeg_tabeller({"soegeord": "fødsler"})
+2025-12-06 11:46:34 | DEBUG    |     2. hent_tabel_info({"tabel_id": "FOD"})
+2025-12-06 11:46:34 | DEBUG    |     3. hent_data({"tabel_id": "FOD", "variable": [{"kode": "Tid", "vaerdier": ["(-n+5)"]}]})
+2025-12-06 11:46:34 | INFO     |   SVAR: I Danmark bliver der født **ca. 57.000 børn om året** (seneste data).
+
+Her er antallet af levendefødte de seneste år:
+
+- **2024**: 57.079 børn
+- **2023**: 57.469 børn
+- **2022**: 58.430 børn
+- **2021**: 63.473 børn
+- **2020**: 60.937 børn
+
+Der er altså sket et fald i fødselstallet fra toppunktet i 2021, og i 2024 blev der født det laveste antal børn i de seneste 5 år.
+
+**Kilde:** Danmarks Statistik, tabel FOD (Levendefødte)
+2025-12-06 11:46:34 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:46:34 | INFO     | SPØRGSMÅL 5/23: Hvad er den gennemsnitlige levealder?
+2025-12-06 11:46:34 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:46:37 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:46:37 | DEBUG    |     Input: {"soegeord": "levealder"}
+2025-12-06 11:46:41 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 11:46:41 | DEBUG    |     Input: {"tabel_id": "HISB7"}
+2025-12-06 11:46:46 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:46:46 | DEBUG    |     Input: {"tabel_id": "HISB7", "variable": [{"kode": "Tid", "vaerdier": ["(1)"]}]}
+2025-12-06 11:46:52 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:46:52 | DEBUG    |     Input: {"tabel_id": "HISB7", "variable": [{"kode": "Tid", "vaerdier": ["2023:2024"]}]}
+2025-12-06 11:46:56 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:46:56 | DEBUG    |     Input: {"tabel_id": "HISB7"}
+2025-12-06 11:47:01 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 11:47:01 | DEBUG    |     Input: {"tabel_id": "HISBR"}
+2025-12-06 11:47:08 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:47:08 | DEBUG    |     Input: {"tabel_id": "HISBR", "variable": [{"kode": "OMRÅDE", "vaerdier": ["000"]}, {"kode": "Tid", "vaerdier": ["2023:2024"]}]}
+2025-12-06 11:47:14 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:47:14 | DEBUG    |     Input: {"tabel_id": "HISBR", "variable": [{"kode": "OMRÅDE", "vaerdier": ["000"]}, {"kode": "KØN", "vaerdier": ["TOT", "M", "K"]}, {"kode": "Tid", "vaerdier": ["2023:2024"]}]}
+2025-12-06 11:47:22 | INFO     |   Iterationer: 9
+2025-12-06 11:47:22 | INFO     |   Tool-kald: 8
+2025-12-06 11:47:22 | INFO     |   Tid: 48.0s
+2025-12-06 11:47:22 | INFO     |   Tokens: 39611 (input: 38613, output: 998)
+2025-12-06 11:47:22 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 11:47:22 | DEBUG    |     1. soeg_tabeller({"soegeord": "levealder"})
+2025-12-06 11:47:22 | DEBUG    |     2. hent_tabel_info({"tabel_id": "HISB7"})
+2025-12-06 11:47:22 | DEBUG    |     3. hent_data({"tabel_id": "HISB7", "variable": [{"kode": "Tid", "vaerdier": ["(1)"]}]})
+2025-12-06 11:47:22 | DEBUG    |     4. hent_data({"tabel_id": "HISB7", "variable": [{"kode": "Tid", "vaerdier": ["2023:2024"]}]})
+2025-12-06 11:47:22 | DEBUG    |     5. hent_data({"tabel_id": "HISB7"})
+2025-12-06 11:47:22 | DEBUG    |     6. hent_tabel_info({"tabel_id": "HISBR"})
+2025-12-06 11:47:22 | DEBUG    |     7. hent_data({"tabel_id": "HISBR", "variable": [{"kode": "OMRÅDE", "vaerdier": ["000"]}, {"kode": "Tid", "vaerdie...)
+2025-12-06 11:47:22 | DEBUG    |     8. hent_data({"tabel_id": "HISBR", "variable": [{"kode": "OMRÅDE", "vaerdier": ["000"]}, {"kode": "KØN", "vaerdie...)
+2025-12-06 11:47:22 | INFO     |   SVAR: ## Gennemsnitlig levealder i Danmark
+
+Den **gennemsnitlige levealder** (middellevetid) for et barn født i Danmark i 2023-2024 er:
+
+- **I alt: 81,8 år**
+- **Mænd: 79,9 år**
+- **Kvinder: 83,7 år**
+
+Kvinder lever altså i gennemsnit 3,8 år længere end mænd.
+
+**Kilde:** Danmarks Statistik, tabel HISBR (Middellevetid for 0-årige), 2023:2024
+2025-12-06 11:47:22 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:47:22 | INFO     | SPØRGSMÅL 6/23: Hvor mange indvandrere bor i Danmark?
+2025-12-06 11:47:22 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:48:03 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:48:03 | DEBUG    |     Input: {"soegeord": "indvandrere"}
+2025-12-06 11:48:07 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 11:48:07 | DEBUG    |     Input: {"tabel_id": "FOLK1C"}
+2025-12-06 11:48:19 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:48:19 | DEBUG    |     Input: {"tabel_id": "FOLK1C", "variable": [{"kode": "OMRÅDE", "vaerdier": ["000"]}, {"kode": "KØN", "vaerdier": ["TOT"]}, {"kode": "ALDER", "vaerdier": ["IALT"]}, {"kode": "HERKOMST", "vaerdier": ["4"]}, {"k...
+2025-12-06 11:48:29 | INFO     |   Iterationer: 4
+2025-12-06 11:48:29 | INFO     |   Tool-kald: 3
+2025-12-06 11:48:29 | INFO     |   Tid: 66.7s
+2025-12-06 11:48:29 | INFO     |   Tokens: 21658 (input: 21098, output: 560)
+2025-12-06 11:48:29 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 11:48:29 | DEBUG    |     1. soeg_tabeller({"soegeord": "indvandrere"})
+2025-12-06 11:48:29 | DEBUG    |     2. hent_tabel_info({"tabel_id": "FOLK1C"})
+2025-12-06 11:48:29 | DEBUG    |     3. hent_data({"tabel_id": "FOLK1C", "variable": [{"kode": "OMRÅDE", "vaerdier": ["000"]}, {"kode": "KØN", "vaerdi...)
+2025-12-06 11:48:29 | INFO     |   SVAR: ## Antal indvandrere i Danmark
+
+**Per 1. oktober 2025 (4. kvartal 2025) bor der 774.968 indvandrere i Danmark.**
+
+Dette er personer, der er født i udlandet og hvor ingen af forældrene er danske statsborgere født i Danmark.
+
+**Kilde:** Danmarks Statistik, tabel FOLK1C (Befolkningen den 1. i kvartalet)
+
+Skal jeg finde mere detaljeret information om indvandrerne - for eksempel fordelt efter oprindelsesland, køn eller aldersgrupper?
+2025-12-06 11:48:29 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:48:29 | INFO     | SPØRGSMÅL 7/23: Hvor mange får folkepension?
+2025-12-06 11:48:29 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:48:32 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:48:32 | DEBUG    |     Input: {"soegeord": "folkepension"}
+2025-12-06 11:48:35 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 11:48:35 | DEBUG    |     Input: {"tabel_id": "PEN114"}
+2025-12-06 11:48:46 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:48:46 | DEBUG    |     Input: {"tabel_id": "PEN114", "variable": [{"kode": "OMRÅDE", "vaerdier": ["000"]}, {"kode": "KON", "vaerdier": ["MOK"]}, {"kode": "ALDER", "vaerdier": ["TOT"]}, {"kode": "YDELSESTYPE", "vaerdier": ["46"]}, ...
+2025-12-06 11:48:54 | INFO     |   Iterationer: 4
+2025-12-06 11:48:54 | INFO     |   Tool-kald: 3
+2025-12-06 11:48:54 | INFO     |   Tid: 25.2s
+2025-12-06 11:48:54 | INFO     |   Tokens: 15778 (input: 15284, output: 494)
+2025-12-06 11:48:54 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 11:48:54 | DEBUG    |     1. soeg_tabeller({"soegeord": "folkepension"})
+2025-12-06 11:48:54 | DEBUG    |     2. hent_tabel_info({"tabel_id": "PEN114"})
+2025-12-06 11:48:54 | DEBUG    |     3. hent_data({"tabel_id": "PEN114", "variable": [{"kode": "OMRÅDE", "vaerdier": ["000"]}, {"kode": "KON", "vaerdi...)
+2025-12-06 11:48:54 | INFO     |   SVAR: **Der er 1.102.494 folkepensionister i Danmark** (juni 2025).
+
+Dette er det samlede antal personer, der modtager folkepension, uanset om de får fuld pension, reduceret pension eller brøkpension.
+
+**Kilde:** Danmarks Statistik, tabel PEN114 (Folkepensionister), juni 2025.
+2025-12-06 11:48:54 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:48:54 | INFO     | SPØRGSMÅL 8/23: Hvad er kriminaliteten i Danmark?
+2025-12-06 11:48:54 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:48:57 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:48:57 | DEBUG    |     Input: {"soegeord": "kriminalitet"}
+2025-12-06 11:49:01 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 11:49:01 | DEBUG    |     Input: {"tabel_id": "STRAF10"}
+2025-12-06 11:49:08 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:49:08 | DEBUG    |     Input: {"tabel_id": "STRAF10", "variable": [{"kode": "OVERTRÆD", "vaerdier": ["TOT"]}, {"kode": "Tid", "vaerdier": ["(-n+8)"]}]}
+2025-12-06 11:49:14 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:49:14 | DEBUG    |     Input: {"tabel_id": "STRAF10", "variable": [{"kode": "OVERTRÆD", "vaerdier": ["12", "13", "11"]}, {"kode": "Tid", "vaerdier": ["2024K4", "2025K3"]}]}
+2025-12-06 11:49:27 | INFO     |   Iterationer: 5
+2025-12-06 11:49:27 | INFO     |   Tool-kald: 4
+2025-12-06 11:49:27 | INFO     |   Tid: 32.6s
+2025-12-06 11:49:27 | INFO     |   Tokens: 26466 (input: 25476, output: 990)
+2025-12-06 11:49:27 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 11:49:27 | DEBUG    |     1. soeg_tabeller({"soegeord": "kriminalitet"})
+2025-12-06 11:49:27 | DEBUG    |     2. hent_tabel_info({"tabel_id": "STRAF10"})
+2025-12-06 11:49:27 | DEBUG    |     3. hent_data({"tabel_id": "STRAF10", "variable": [{"kode": "OVERTRÆD", "vaerdier": ["TOT"]}, {"kode": "Tid", "vae...)
+2025-12-06 11:49:27 | DEBUG    |     4. hent_data({"tabel_id": "STRAF10", "variable": [{"kode": "OVERTRÆD", "vaerdier": ["12", "13", "11"]}, {"kode": ...)
+2025-12-06 11:49:27 | INFO     |   SVAR: ## Kriminalitet i Danmark
+
+Her er et overblik over de **anmeldte forbrydelser** i Danmark baseret på de seneste tal:
+
+### Seneste udvikling (kvartalsvis):
+- **2025K3** (3. kvartal 2025): **103.457** anmeldte forbrydelser
+- **2025K2** (2. kvartal 2025): 102.752 anmeldte forbrydelser  
+- **2025K1** (1. kvartal 2025): 104.078 anmeldte forbrydelser
+- **2024K4** (4. kvartal 2024): 110.141 anmeldte forbrydelser
+
+### Hovedkategorier (seneste kvartal - 2025K3):
+
+**Ejendomsforbrydelser** udgør den størst...
+2025-12-06 11:49:27 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:49:27 | INFO     | SPØRGSMÅL 9/23: Hvor mange indbrud sker der om året?
+2025-12-06 11:49:27 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:50:04 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:50:04 | DEBUG    |     Input: {"soegeord": "indbrud"}
+2025-12-06 11:50:07 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:50:07 | DEBUG    |     Input: {"soegeord": "kriminalitet"}
+2025-12-06 11:50:10 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 11:50:10 | DEBUG    |     Input: {"tabel_id": "STRAF10"}
+2025-12-06 11:50:16 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:50:16 | DEBUG    |     Input: {"tabel_id": "STRAF10", "variable": [{"kode": "OVERTRÆD", "vaerdier": ["1316", "1320", "1324"]}, {"kode": "Tid", "vaerdier": ["(-n+4)"]}]}
+2025-12-06 11:50:26 | INFO     |   Iterationer: 5
+2025-12-06 11:50:26 | INFO     |   Tool-kald: 4
+2025-12-06 11:50:26 | INFO     |   Tid: 59.8s
+2025-12-06 11:50:26 | INFO     |   Tokens: 21967 (input: 21170, output: 797)
+2025-12-06 11:50:26 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 11:50:26 | DEBUG    |     1. soeg_tabeller({"soegeord": "indbrud"})
+2025-12-06 11:50:26 | DEBUG    |     2. soeg_tabeller({"soegeord": "kriminalitet"})
+2025-12-06 11:50:26 | DEBUG    |     3. hent_tabel_info({"tabel_id": "STRAF10"})
+2025-12-06 11:50:26 | DEBUG    |     4. hent_data({"tabel_id": "STRAF10", "variable": [{"kode": "OVERTRÆD", "vaerdier": ["1316", "1320", "1324"]}, {"k...)
+2025-12-06 11:50:26 | INFO     |   SVAR: Baseret på de seneste data fra Danmarks Statistik kan jeg give dig et overblik over indbrud i Danmark:
+
+## Indbrud i Danmark (seneste helår: 2024K4-2025K3)
+
+**Indbrud i beboelser:** ca. **14.600** anmeldte indbrud
+- 2025K1: 3.705
+- 2025K2: 2.730  
+- 2025K3: 3.671
+- 2024K4: 4.492
+
+**Indbrud i forretninger/virksomheder:** ca. **7.450** anmeldte indbrud
+- 2025K1: 1.701
+- 2025K2: 1.792
+- 2025K3: 1.895
+- 2024K4: 2.066
+
+**Indbrud i ubeboede bebyggelser:** ca. **7.850** anmeldte indbrud
+- 2025K1: 2.163...
+2025-12-06 11:50:26 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:50:26 | INFO     | SPØRGSMÅL 10/23: Hvad er elprisen?
+2025-12-06 11:50:26 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:50:29 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:50:29 | DEBUG    |     Input: {"soegeord": "elpris"}
+2025-12-06 11:50:32 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:50:32 | DEBUG    |     Input: {"soegeord": "elektricitet"}
+2025-12-06 11:50:35 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 11:50:35 | DEBUG    |     Input: {"tabel_id": "ENERGI1"}
+2025-12-06 11:50:43 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:50:43 | DEBUG    |     Input: {"tabel_id": "ENERGI1", "variable": [{"kode": "AARSFORBRUG", "vaerdier": ["2"]}, {"kode": "PRISDEFINITION", "vaerdier": ["22"]}, {"kode": "ENERGIENHED", "vaerdier": ["KWH"]}, {"kode": "Tid", "vaerdier...
+2025-12-06 11:50:54 | INFO     |   Iterationer: 5
+2025-12-06 11:50:54 | INFO     |   Tool-kald: 4
+2025-12-06 11:50:54 | INFO     |   Tid: 27.7s
+2025-12-06 11:50:54 | INFO     |   Tokens: 15383 (input: 14760, output: 623)
+2025-12-06 11:50:54 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 11:50:54 | DEBUG    |     1. soeg_tabeller({"soegeord": "elpris"})
+2025-12-06 11:50:54 | DEBUG    |     2. soeg_tabeller({"soegeord": "elektricitet"})
+2025-12-06 11:50:54 | DEBUG    |     3. hent_tabel_info({"tabel_id": "ENERGI1"})
+2025-12-06 11:50:54 | DEBUG    |     4. hent_data({"tabel_id": "ENERGI1", "variable": [{"kode": "AARSFORBRUG", "vaerdier": ["2"]}, {"kode": "PRISDEFIN...)
+2025-12-06 11:50:54 | INFO     |   SVAR: **Elpris for husholdninger (2025, 1. halvår):**
+
+For et typisk husholdningsforbrug på 1,0-2,4 MWh om året er elprisen:
+- **2,80 kr. pr. kWh** (inkl. afgifter og moms)
+
+Dette er den samlede pris, som forbrugeren betaler, inklusiv energipris, transmission, distribution, afgifter og moms.
+
+**Kilde:** Danmarks Statistik, tabel ENERGI1 (2025H1)
+
+Bemærk at denne pris er et halvårsgennemsnit. De faktiske elpriser kan variere betydeligt fra time til time afhængigt af markedsforholdene. Hvis du ønsker pr...
+2025-12-06 11:50:54 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:50:54 | INFO     | SPØRGSMÅL 11/23: Hvor meget affald producerer Danmark?
+2025-12-06 11:50:54 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:50:57 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:50:57 | DEBUG    |     Input: {"soegeord": "affald"}
+2025-12-06 11:51:00 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 11:51:00 | DEBUG    |     Input: {"tabel_id": "AFFALD01"}
+2025-12-06 11:51:09 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:51:09 | DEBUG    |     Input: {"tabel_id": "AFFALD01", "variable": [{"kode": "ERHVERV", "vaerdier": ["ETOT"]}, {"kode": "AFFFRAK", "vaerdier": ["TOTAFFALD"]}, {"kode": "Tid", "vaerdier": ["(1)"]}]}
+2025-12-06 11:51:16 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:51:16 | DEBUG    |     Input: {"tabel_id": "AFFALD01", "variable": [{"kode": "ERHVERV", "vaerdier": ["ETOT"]}, {"kode": "AFFFRAK", "vaerdier": ["TOTAFFALDX"]}, {"kode": "Tid", "vaerdier": ["(1)"]}]}
+2025-12-06 11:52:10 | INFO     |   Iterationer: 5
+2025-12-06 11:52:10 | INFO     |   Tool-kald: 4
+2025-12-06 11:52:10 | INFO     |   Tid: 75.9s
+2025-12-06 11:52:10 | INFO     |   Tokens: 33689 (input: 32972, output: 717)
+2025-12-06 11:52:10 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 11:52:10 | DEBUG    |     1. soeg_tabeller({"soegeord": "affald"})
+2025-12-06 11:52:10 | DEBUG    |     2. hent_tabel_info({"tabel_id": "AFFALD01"})
+2025-12-06 11:52:10 | DEBUG    |     3. hent_data({"tabel_id": "AFFALD01", "variable": [{"kode": "ERHVERV", "vaerdier": ["ETOT"]}, {"kode": "AFFFRAK",...)
+2025-12-06 11:52:10 | DEBUG    |     4. hent_data({"tabel_id": "AFFALD01", "variable": [{"kode": "ERHVERV", "vaerdier": ["ETOT"]}, {"kode": "AFFFRAK",...)
+2025-12-06 11:52:10 | INFO     |   SVAR: ## Danmarks affaldsproduktion i 2023
+
+Danmark producerede i **2023** i alt:
+
+- **21,1 millioner tons affald** (inkl. jord)
+- **12,5 millioner tons affald** (ekskl. jord)
+
+Forskellen på ca. 8,6 millioner tons udgøres af jord, primært fra bygge- og anlægsaktiviteter.
+
+Affaldet kommer fra både erhvervslivet (industri, byggeri, landbrug mv.) og husholdninger.
+
+---
+
+**Kilde:** Danmarks Statistik, tabel AFFALD01 (Affaldsproduktion), 2023
+
+Vil du vide mere om, hvordan affaldet fordeler sig på forskelli...
+2025-12-06 11:52:10 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:52:10 | INFO     | SPØRGSMÅL 12/23: Hvor mange svin er der i Danmark?
+2025-12-06 11:52:10 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:52:13 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:52:13 | DEBUG    |     Input: {"soegeord": "svin"}
+2025-12-06 11:52:16 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 11:52:16 | DEBUG    |     Input: {"tabel_id": "SVIN"}
+2025-12-06 11:52:22 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:52:22 | DEBUG    |     Input: {"tabel_id": "SVIN", "variable": [{"kode": "TYPE", "vaerdier": ["D29"]}, {"kode": "Tid", "vaerdier": ["(1)"]}]}
+2025-12-06 11:52:28 | INFO     |   Iterationer: 4
+2025-12-06 11:52:28 | INFO     |   Tool-kald: 3
+2025-12-06 11:52:28 | INFO     |   Tid: 17.5s
+2025-12-06 11:52:28 | INFO     |   Tokens: 14537 (input: 14128, output: 409)
+2025-12-06 11:52:28 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 11:52:28 | DEBUG    |     1. soeg_tabeller({"soegeord": "svin"})
+2025-12-06 11:52:28 | DEBUG    |     2. hent_tabel_info({"tabel_id": "SVIN"})
+2025-12-06 11:52:28 | DEBUG    |     3. hent_data({"tabel_id": "SVIN", "variable": [{"kode": "TYPE", "vaerdier": ["D29"]}, {"kode": "Tid", "vaerdier":...)
+2025-12-06 11:52:28 | INFO     |   SVAR: **Der er 12.015.000 svin i Danmark** pr. 1. januar i 4. kvartal 2025 (det seneste tilgængelige tal).
+
+Det vil sige, at der er mere end dobbelt så mange svin som mennesker i Danmark! 🐷
+
+**Kilde:** Danmarks Statistik, tabel SVIN (Svinebestanden den 1. i kvartalet), 2025K4
+2025-12-06 11:52:28 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:52:28 | INFO     | SPØRGSMÅL 13/23: Hvad eksporterer Danmark mest af?
+2025-12-06 11:52:28 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 11:52:31 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 11:52:31 | DEBUG    |     Input: {"soegeord": "eksport"}
+2025-12-06 11:52:34 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 11:52:34 | DEBUG    |     Input: {"tabel_id": "UHM"}
+2025-12-06 11:52:46 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 11:52:46 | DEBUG    |     Input: {"tabel_id": "UHM", "variable": [{"kode": "POST", "vaerdier": ["1.A.A.1.0-4X2-3", "1.A.A.1.2", "1.A.A.1.3", "1.A.A.1.5", "1.A.A.1.6", "1.A.A.1.7X78-79", "1.A.A.1.78-79", "1.A.A.1.SOGF", "1.A.A.1.8-9"]...
+2025-12-06 11:52:59 | INFO     |   Iterationer: 4
+2025-12-06 11:52:59 | INFO     |   Tool-kald: 3
+2025-12-06 11:52:59 | INFO     |   Tid: 31.2s
+2025-12-06 11:52:59 | INFO     |   Tokens: 22865 (input: 21956, output: 909)
+2025-12-06 11:52:59 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 11:52:59 | DEBUG    |     1. soeg_tabeller({"soegeord": "eksport"})
+2025-12-06 11:52:59 | DEBUG    |     2. hent_tabel_info({"tabel_id": "UHM"})
+2025-12-06 11:52:59 | DEBUG    |     3. hent_data({"tabel_id": "UHM", "variable": [{"kode": "POST", "vaerdier": ["1.A.A.1.0-4X2-3", "1.A.A.1.2", "1.A....)
+2025-12-06 11:52:59 | INFO     |   SVAR: Perfekt! Baseret på de seneste data fra september 2025 kan jeg nu svare på dit spørgsmål:
+
+## Danmarks største eksportvarer
+
+**Danmark eksporterer mest af kemikalier og kemiske produkter** - langt det største eksportsegment.
+
+Her er de største eksportkategorier (september 2025):
+
+1. **Kemikalier og kemiske produkter**: 20.870 mio. kr.
+   - Dette inkluderer især medicin (Danmark er verdenskendt for medicinalindustrien med virksomheder som Novo Nordisk)
+
+2. **Maskiner (undtagen transportmidler)**:...
+2025-12-06 11:52:59 | INFO     | ================================================================================
+2025-12-06 11:52:59 | INFO     | SAMMENFATNING
+2025-12-06 11:52:59 | INFO     | ================================================================================
+2025-12-06 11:52:59 | INFO     | Total spørgsmål kørt: 13
+2025-12-06 11:52:59 | INFO     | Succesfulde: 13 (100.0%)
+2025-12-06 11:52:59 | INFO     | Fejlede: 0
+2025-12-06 11:52:59 | INFO     | 
+2025-12-06 11:52:59 | INFO     | Total iterationer: 62
+2025-12-06 11:52:59 | INFO     | Gennemsnit iterationer: 4.77
+2025-12-06 11:52:59 | INFO     | 
+2025-12-06 11:52:59 | INFO     | Total tool-kald: 49
+2025-12-06 11:52:59 | INFO     | Gennemsnit tool-kald: 3.77
+2025-12-06 11:52:59 | INFO     | 
+2025-12-06 11:52:59 | INFO     | Total tokens: 279,481
+2025-12-06 11:52:59 | INFO     | 
+2025-12-06 11:52:59 | INFO     | Total tid: 484.4s (8.1 min)
+2025-12-06 11:52:59 | INFO     | Gennemsnit tid pr. spørgsmål: 37.3s
+2025-12-06 11:52:59 | INFO     | ----------------------------------------
+2025-12-06 11:52:59 | INFO     | OUTLIERS:
+2025-12-06 11:52:59 | INFO     |   Flest iterationer: #5 med 9 iterationer
+2025-12-06 11:52:59 | INFO     |     "Hvad er den gennemsnitlige levealder?"
+2025-12-06 11:52:59 | INFO     |   Længst tid: #11 med 75.9s
+2025-12-06 11:52:59 | INFO     |     "Hvor meget affald producerer Danmark?"
+2025-12-06 11:52:59 | INFO     |   Flest tokens: #5 med 39,611
+2025-12-06 11:52:59 | INFO     |     "Hvad er den gennemsnitlige levealder?"
+2025-12-06 11:52:59 | INFO     | ----------------------------------------
+2025-12-06 11:52:59 | INFO     | ITERATION FORDELING:
+2025-12-06 11:52:59 | INFO     |   4 iterationer:  7 ███████
+2025-12-06 11:52:59 | INFO     |   5 iterationer:  5 █████
+2025-12-06 11:52:59 | INFO     |   9 iterationer:  1 █
+2025-12-06 11:52:59 | INFO     | Resultater gemt til: C:\Users\krist\My Drive\Master\Business Continuity Management\OneDrive\Dst\web\test-questions-results.json
+2025-12-06 11:52:59 | INFO     | ================================================================================
+2025-12-06 12:00:12 | INFO     | ================================================================================
+2025-12-06 12:00:12 | INFO     | DST STATISTIK AGENT - TEST RUN
+2025-12-06 12:00:12 | INFO     | ================================================================================
+2025-12-06 12:00:12 | INFO     | Tidspunkt: 2025-12-06 12:00:12
+2025-12-06 12:00:12 | INFO     | Antal spørgsmål: 10
+2025-12-06 12:00:12 | INFO     | Start fra: #1
+2025-12-06 12:00:12 | INFO     | Limit: 10
+2025-12-06 12:00:12 | INFO     | ================================================================================
+2025-12-06 12:00:12 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 12:00:12 | INFO     | SPØRGSMÅL 1/10: Hvor mange turister besøger Danmark?
+2025-12-06 12:00:12 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 12:00:15 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 12:00:15 | DEBUG    |     Input: {"soegeord": "turister"}
+2025-12-06 12:00:18 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 12:00:18 | DEBUG    |     Input: {"soegeord": "turisme"}
+2025-12-06 12:00:22 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 12:00:22 | DEBUG    |     Input: {"tabel_id": "TURIST"}
+2025-12-06 12:00:28 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 12:00:28 | DEBUG    |     Input: {"tabel_id": "TURIST", "variable": [{"kode": "OVERNATF", "vaerdier": ["100"]}, {"kode": "OMRÅDE", "vaerdier": ["000"]}, {"kode": "NATION1", "vaerdier": ["UDLAN"]}, {"kode": "PERIODE", "vaerdier": ["1"...
+2025-12-06 12:00:36 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 12:00:36 | DEBUG    |     Input: {"tabel_id": "TURIST", "variable": [{"kode": "OVERNATF", "vaerdier": ["100"]}, {"kode": "OMRÅDE", "vaerdier": ["000"]}, {"kode": "NATION1", "vaerdier": ["UDLAN", "DAN", "TOT"]}, {"kode": "PERIODE", "v...
+2025-12-06 12:00:48 | INFO     |   Iterationer: 6
+2025-12-06 12:00:48 | INFO     |   Tool-kald: 5
+2025-12-06 12:00:48 | INFO     |   Tid: 35.9s
+2025-12-06 12:00:48 | INFO     |   Tokens: 22539 (input: 21613, output: 926)
+2025-12-06 12:00:48 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 12:00:48 | DEBUG    |     1. soeg_tabeller({"soegeord": "turister"})
+2025-12-06 12:00:48 | DEBUG    |     2. soeg_tabeller({"soegeord": "turisme"})
+2025-12-06 12:00:48 | DEBUG    |     3. hent_tabel_info({"tabel_id": "TURIST"})
+2025-12-06 12:00:48 | DEBUG    |     4. hent_data({"tabel_id": "TURIST", "variable": [{"kode": "OVERNATF", "vaerdier": ["100"]}, {"kode": "OMRÅDE", "v...)
+2025-12-06 12:00:48 | DEBUG    |     5. hent_data({"tabel_id": "TURIST", "variable": [{"kode": "OVERNATF", "vaerdier": ["100"]}, {"kode": "OMRÅDE", "v...)
+2025-12-06 12:00:48 | INFO     |   SVAR: ## Turister i Danmark
+
+Baseret på data om **overnatninger** i Danmark:
+
+**2024** (seneste hele år):
+- **34,3 millioner overnatninger** fra udenlandske turister
+- 31,0 millioner overnatninger fra danskere
+- **I alt 65,3 millioner overnatninger**
+
+**2023:**
+- 32,6 millioner overnatninger fra udlandet
+- 31,3 millioner overnatninger fra danskere
+- I alt 63,8 millioner overnatninger
+
+Dette viser en **stigning på 5,2%** i udenlandske overnatninger fra 2023 til 2024.
+
+**Bemærk:** Disse tal er overnatni...
+2025-12-06 12:00:48 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 12:00:48 | INFO     | SPØRGSMÅL 2/10: Hvad er boligpriserne i København?
+2025-12-06 12:00:48 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 12:00:52 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 12:00:52 | DEBUG    |     Input: {"soegeord": "boligpriser København"}
+2025-12-06 12:00:55 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 12:00:55 | DEBUG    |     Input: {"tabel_id": "EJ99"}
+2025-12-06 12:00:59 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 12:00:59 | DEBUG    |     Input: {"tabel_id": "EJ99", "variable": [{"kode": "OMRÅDE", "vaerdier": ["01"]}, {"kode": "BOLTYP", "vaerdier": ["0111", "2104", "0100"]}, {"kode": "ENHED", "vaerdier": ["100", "310"]}, {"kode": "Tid", "vaer...
+2025-12-06 12:01:05 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 12:01:05 | DEBUG    |     Input: {"tabel_id": "EJ99", "variable": [{"kode": "OMRÅDE", "vaerdier": ["01"]}, {"kode": "BOLTYP", "vaerdier": ["0111", "2104", "0100"]}, {"kode": "ENHED", "vaerdier": ["100", "310"]}, {"kode": "Tid", "vaer...
+2025-12-06 12:01:15 | INFO     |   Iterationer: 5
+2025-12-06 12:01:15 | INFO     |   Tool-kald: 4
+2025-12-06 12:01:15 | INFO     |   Tid: 27.2s
+2025-12-06 12:01:15 | INFO     |   Tokens: 18350 (input: 17541, output: 809)
+2025-12-06 12:01:15 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 12:01:15 | DEBUG    |     1. soeg_tabeller({"soegeord": "boligpriser København"})
+2025-12-06 12:01:15 | DEBUG    |     2. hent_tabel_info({"tabel_id": "EJ99"})
+2025-12-06 12:01:15 | DEBUG    |     3. hent_data({"tabel_id": "EJ99", "variable": [{"kode": "OMRÅDE", "vaerdier": ["01"]}, {"kode": "BOLTYP", "vaerdi...)
+2025-12-06 12:01:15 | DEBUG    |     4. hent_data({"tabel_id": "EJ99", "variable": [{"kode": "OMRÅDE", "vaerdier": ["01"]}, {"kode": "BOLTYP", "vaerdi...)
+2025-12-06 12:01:15 | INFO     |   SVAR: ## Boligpriser i København (3. kvartal 2024)
+
+Her er den seneste prisudvikling for boliger i Byen København:
+
+### Prisindeks (basis 2015 = 100):
+- **Enfamiliehuse**: 103,5
+- **Ejerlejligheder**: 105,0
+- **Andelsboliger**: 105,1
+
+### Årlig prisstigning (i forhold til 3. kvartal 2023):
+- **Enfamiliehuse**: +5,9%
+- **Ejerlejligheder**: +6,3%
+- **Andelsboliger**: +2,9%
+
+Alle tre boligtyper viser stigende priser i København. Ejerlejligheder har haft den største prisstigning på 6,3%, mens andelsbolige...
+2025-12-06 12:01:15 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 12:01:15 | INFO     | SPØRGSMÅL 3/10: Hvor mange studerer på universitetet?
+2025-12-06 12:01:15 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 12:01:19 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 12:01:19 | DEBUG    |     Input: {"soegeord": "universitet studerende"}
+2025-12-06 12:01:22 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 12:01:22 | DEBUG    |     Input: {"tabel_id": "INST20"}
+2025-12-06 12:01:36 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 12:01:36 | DEBUG    |     Input: {"tabel_id": "INST20", "variable": [{"kode": "FSTATUS", "vaerdier": ["B"]}, {"kode": "INSTI", "vaerdier": ["TOT"]}, {"kode": "UDDANNELSE", "vaerdier": ["TOT"]}, {"kode": "HERKOMST", "vaerdier": ["TOT"...
+2025-12-06 12:01:44 | INFO     |   Iterationer: 4
+2025-12-06 12:01:44 | INFO     |   Tool-kald: 3
+2025-12-06 12:01:44 | INFO     |   Tid: 29.2s
+2025-12-06 12:01:44 | INFO     |   Tokens: 24617 (input: 24019, output: 598)
+2025-12-06 12:01:44 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 12:01:44 | DEBUG    |     1. soeg_tabeller({"soegeord": "universitet studerende"})
+2025-12-06 12:01:44 | DEBUG    |     2. hent_tabel_info({"tabel_id": "INST20"})
+2025-12-06 12:01:44 | DEBUG    |     3. hent_data({"tabel_id": "INST20", "variable": [{"kode": "FSTATUS", "vaerdier": ["B"]}, {"kode": "INSTI", "vaerd...)
+2025-12-06 12:01:44 | INFO     |   SVAR: ## Antal studerende på danske universiteter
+
+**I 2024 er der 144.277 studerende** på danske universiteter (pr. 1. oktober 2024).
+
+Dette tal dækker over alle universitetsstuderende på:
+- Københavns Universitet
+- Aarhus Universitet  
+- Syddansk Universitet
+- Aalborg Universitet
+- Danmarks Tekniske Universitet (DTU)
+- Copenhagen Business School (CBS)
+- Roskilde Universitet
+- IT-Universitetet i København
+- Og andre universiteter
+
+Tallet inkluderer studerende på både bachelor-, kandidat-, og ph.d.-ud...
+2025-12-06 12:01:44 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 12:01:44 | INFO     | SPØRGSMÅL 4/10: Hvor mange tager gymnasiet?
+2025-12-06 12:01:44 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 12:01:48 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 12:01:48 | DEBUG    |     Input: {"soegeord": "gymnasium"}
+2025-12-06 12:01:51 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 12:01:51 | DEBUG    |     Input: {"tabel_id": "UDDAKT30"}
+2025-12-06 12:02:00 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 12:02:00 | DEBUG    |     Input: {"tabel_id": "UDDAKT30", "variable": [{"kode": "UDDANNELSE", "vaerdier": ["H20"]}, {"kode": "BOPREG", "vaerdier": ["000"]}, {"kode": "HERKOMST", "vaerdier": ["TOT"]}, {"kode": "HERKOMST1", "vaerdier":...
+2025-12-06 12:02:11 | INFO     |   Iterationer: 4
+2025-12-06 12:02:11 | INFO     |   Tool-kald: 3
+2025-12-06 12:02:11 | INFO     |   Tid: 26.6s
+2025-12-06 12:02:11 | INFO     |   Tokens: 13682 (input: 13141, output: 541)
+2025-12-06 12:02:11 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 12:02:11 | DEBUG    |     1. soeg_tabeller({"soegeord": "gymnasium"})
+2025-12-06 12:02:11 | DEBUG    |     2. hent_tabel_info({"tabel_id": "UDDAKT30"})
+2025-12-06 12:02:11 | DEBUG    |     3. hent_data({"tabel_id": "UDDAKT30", "variable": [{"kode": "UDDANNELSE", "vaerdier": ["H20"]}, {"kode": "BOPREG"...)
+2025-12-06 12:02:11 | INFO     |   SVAR: **141.144 personer gik i gymnasiet i 2024** (pr. 1. oktober).
+
+Dette omfatter alle gymnasiale uddannelser:
+- Almene gymnasiale uddannelser (STX, HF, Studenterkursus)
+- Erhvervsrettede gymnasiale uddannelser (HHX, HTX)
+- Internationale gymnasiale uddannelser (IB, Europæisk Bacalaureate m.fl.)
+
+**Kilde:** Danmarks Statistik, tabel UDDAKT30 (Uddannelsesaktivitet på gymnasiale uddannelser), 2024.
+
+Vil du vide mere om fordelingen på de forskellige gymnasietyper eller se udviklingen over tid?
+2025-12-06 12:02:11 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 12:02:11 | INFO     | SPØRGSMÅL 5/10: Hvad er den gennemsnitlige husstandsindkomst?
+2025-12-06 12:02:11 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 12:02:14 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 12:02:14 | DEBUG    |     Input: {"soegeord": "husstandsindkomst"}
+2025-12-06 12:02:17 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 12:02:17 | DEBUG    |     Input: {"soegeord": "indkomst gennemsnit"}
+2025-12-06 12:02:19 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 12:02:19 | DEBUG    |     Input: {"soegeord": "husstand"}
+2025-12-06 12:02:24 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 12:02:24 | DEBUG    |     Input: {"tabel_id": "FU19"}
+2025-12-06 12:02:32 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 12:02:32 | DEBUG    |     Input: {"tabel_id": "FU19", "variable": [{"kode": "INDKOMSTTYPE", "vaerdier": ["540", "510"]}, {"kode": "Tid", "vaerdier": ["(1)"]}]}
+2025-12-06 12:02:39 | INFO     |   Iterationer: 6
+2025-12-06 12:02:39 | INFO     |   Tool-kald: 5
+2025-12-06 12:02:39 | INFO     |   Tid: 28.8s
+2025-12-06 12:02:39 | INFO     |   Tokens: 25699 (input: 25046, output: 653)
+2025-12-06 12:02:39 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 12:02:39 | DEBUG    |     1. soeg_tabeller({"soegeord": "husstandsindkomst"})
+2025-12-06 12:02:39 | DEBUG    |     2. soeg_tabeller({"soegeord": "indkomst gennemsnit"})
+2025-12-06 12:02:39 | DEBUG    |     3. soeg_tabeller({"soegeord": "husstand"})
+2025-12-06 12:02:39 | DEBUG    |     4. hent_tabel_info({"tabel_id": "FU19"})
+2025-12-06 12:02:39 | DEBUG    |     5. hent_data({"tabel_id": "FU19", "variable": [{"kode": "INDKOMSTTYPE", "vaerdier": ["540", "510"]}, {"kode": "Ti...)
+2025-12-06 12:02:39 | INFO     |   SVAR: **Den gennemsnitlige husstandsindkomst i Danmark (2023):**
+
+- **Disponibel indkomst**: 525.089 kr. pr. husstand
+  (Dette er den indkomst, husstanden har til rådighed efter skat og renteudgifter)
+
+- **Samlet indkomst**: 760.134 kr. pr. husstand
+  (Dette er før skat og renteudgifter)
+
+Den disponible indkomst på ca. **525.000 kr.** er det mest relevante tal, da det viser, hvad en husstand faktisk har til rådighed til forbrug og opsparing.
+
+**Kilde:** Danmarks Statistik, tabel FU19 (Forbrugsundersøg...
+2025-12-06 12:02:39 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 12:02:39 | INFO     | SPØRGSMÅL 6/10: Hvor mange er på kontanthjælp?
+2025-12-06 12:02:39 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 12:02:42 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 12:02:42 | DEBUG    |     Input: {"soegeord": "kontanthjælp"}
+2025-12-06 12:02:47 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 12:02:47 | DEBUG    |     Input: {"tabel_id": "KY12"}
+2025-12-06 12:02:56 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 12:02:56 | DEBUG    |     Input: {"tabel_id": "KY12", "variable": [{"kode": "YDELSESTYPE", "vaerdier": ["10050"]}, {"kode": "ALDER", "vaerdier": ["TOT"]}, {"kode": "KØN", "vaerdier": ["TOT"]}, {"kode": "Tid", "vaerdier": ["(1)"]}]}
