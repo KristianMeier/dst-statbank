@@ -1,0 +1,72 @@
+[
+   {
+      "id": "1",
+      "description": "Borgere",
+      "active": true,
+      "hasSubjects": true,
+      "subjects": []
+   },
+   {
+      "id": "2",
+      "description": "Arbejde og indkomst",
+      "active": true,
+      "hasSubjects": true,
+      "subjects": []
+   },
+   {
+      "id": "3",
+      "description": "Økonomi",
+      "active": true,
+      "hasSubjects": true,
+      "subjects": []
+   },
+   {
+      "id": "4",
+      "description": "Sociale forhold",
+      "active": true,
+      "hasSubjects": true,
+      "subjects": []
+   },
+   {
+      "id": "5",
+      "description": "Uddannelse og forskning",
+      "active": true,
+      "hasSubjects": true,
+      "subjects": []
+   },
+   {
+      "id": "6",
+      "description": "Erhvervsliv",
+      "active": true,
+      "hasSubjects": true,
+      "subjects": []
+   },
+   {
+      "id": "7",
+      "description": "Transport",
+      "active": true,
+      "hasSubjects": true,
+      "subjects": []
+   },
+   {
+      "id": "8",
+      "description": "Kultur og fritid",
+      "active": true,
+      "hasSubjects": true,
+      "subjects": []
+   },
+   {
+      "id": "9",
+      "description": "Miljø og energi",
+      "active": true,
+      "hasSubjects": true,
+      "subjects": []
+   },
+   {
+      "id": "19",
+      "description": "Om Danmarks Statistik",
+      "active": true,
+      "hasSubjects": true,
+      "subjects": []
+   }
+]

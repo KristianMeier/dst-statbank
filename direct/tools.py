@@ -3,14 +3,32 @@ tools.py - Tools til Danmarks Statistik API
 ============================================
 
 Disse tools kalder det rigtige Danmarks Statistik API (api.statbank.dk).
+Søgning bruger lokal cache (tabeller_statbank.json) for hurtigere svar.
 
 Bruges af agent.py i samme mappe.
 """
 
+import json
 import httpx
+from pathlib import Path
 
 # Timeout-indstillinger (sekunder)
 API_TIMEOUT = 30.0  # Max ventetid på API-svar
+
+# Load lokal tabel-cache én gang ved opstart
+_TABELLER_CACHE = None
+
+def _load_tabeller_cache():
+    """Load tabeller fra lokal JSON-fil."""
+    global _TABELLER_CACHE
+    if _TABELLER_CACHE is None:
+        cache_path = Path(__file__).parent.parent / "docs" / "tabeller_statbank.json"
+        try:
+            with open(cache_path, "r", encoding="utf-8") as f:
+                _TABELLER_CACHE = json.load(f)
+        except (FileNotFoundError, json.JSONDecodeError):
+            _TABELLER_CACHE = []
+    return _TABELLER_CACHE
 
 
 def _handle_api_request(url: str, body: dict, context: str = "") -> tuple:
@@ -37,7 +55,7 @@ def _handle_api_request(url: str, body: dict, context: str = "") -> tuple:
 
 def soeg_tabeller(soegeord: str) -> dict:
     """
-    Søg efter tabeller i Danmarks Statistik.
+    Søg efter tabeller i Danmarks Statistik (bruger lokal cache - HURTIG!).
     
     Args:
         soegeord: Emne at søge efter, fx "befolkning", "ledighed", "inflation"
@@ -45,31 +63,36 @@ def soeg_tabeller(soegeord: str) -> dict:
     Returns:
         Dict med matchende tabeller
     """
-    url = "https://api.statbank.dk/v1/tables"
-    body = {"lang": "da", "format": "JSON"}
+    tabeller = _load_tabeller_cache()
     
-    success, result = _handle_api_request(url, body, " (søgning)")
-    if not success:
-        return result
-    response = result
+    if not tabeller:
+        return {"status": "error", "besked": "Tabel-cache ikke tilgængelig"}
     
-    if response.status_code != 200:
-        return {"status": "error", "besked": f"API fejl: {response.status_code}"}
+    # Søg i alle ord i søgestrengen
+    soegeord_list = soegeord.lower().split()
     
-    tabeller = response.json()
-    
-    # Filtrer på søgeord
-    soegeord_lower = soegeord.lower()
-    matches = [
-        {"id": t["id"], "navn": t["text"]}
-        for t in tabeller
-        if soegeord_lower in t.get("text", "").lower()
-    ][:10]  # Max 10 resultater
+    matches = []
+    for t in tabeller:
+        text_lower = t.get("text", "").lower()
+        # Match hvis ALLE søgeord findes i teksten
+        if all(word in text_lower for word in soegeord_list):
+            matches.append({
+                "id": t["id"], 
+                "navn": t["text"],
+                "variable": t.get("variables", [])
+            })
+        if len(matches) >= 15:  # Max 15 resultater
+            break
     
     if matches:
-        return {"status": "success", "antal": len(matches), "tabeller": matches}
+        return {
+            "status": "success", 
+            "antal": len(matches), 
+            "tabeller": matches,
+            "total_tabeller": len(tabeller)
+        }
     else:
-        return {"status": "no_matches", "besked": f"Ingen tabeller fundet om '{soegeord}'"}
+        return {"status": "no_matches", "besked": f"Ingen tabeller fundet om '{soegeord}'. Prøv andre søgeord."}
 
 
 def hent_tabel_info(tabel_id: str) -> dict:
