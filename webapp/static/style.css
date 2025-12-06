@@ -150,24 +150,22 @@ main {
     font-size: 0.9em;
 }
 
-/* Tool-kald visning */
+/* Tool-kald visning - NYT NARRATIVE DESIGN */
 .tool-calls {
     max-width: 85%;
     margin-bottom: 0.75rem;
 }
 
 .tool-call {
-    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-    border-left: 4px solid #f59e0b;
+    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+    border-left: 3px solid #0ea5e9;
     padding: 0.6rem 1rem;
     margin: 0.4rem 0;
     border-radius: 0 12px 12px 0;
-    font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
-    font-size: 0.85rem;
     display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.2);
+    align-items: flex-start;
+    gap: 0.75rem;
+    box-shadow: 0 2px 8px rgba(14, 165, 233, 0.15);
 }
 
 .tool-call-animate {
@@ -180,16 +178,37 @@ main {
 }
 
 .tool-call .tool-icon {
-    font-size: 1rem;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
 }
 
+.tool-call .tool-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.tool-call .tool-message {
+    color: #0c4a6e;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.tool-call .tool-detail {
+    color: #64748b;
+    font-size: 0.8rem;
+    font-style: italic;
+}
+
+/* Legacy support for old format */
 .tool-call .tool-name {
-    color: #92400e;
+    color: #0c4a6e;
     font-weight: 700;
 }
 
 .tool-call .tool-args {
-    color: #78716c;
+    color: #64748b;
     font-size: 0.8rem;
     word-break: break-all;
 }

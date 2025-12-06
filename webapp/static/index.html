@@ -1,62 +1,86 @@
 <!DOCTYPE html>
 <html lang="da">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DST Statistik Agent</title>
-    <link rel="stylesheet" href="/static/style.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Statistik Agenten</title>
+    <link
+      href="https://cdn.prod.website-files.com/67ce28cfec624e2b733f8a52/681d52619fec35886a7f1a70_favicon.png"
+      rel="shortcut icon"
+      type="image/x-icon"
+    />
+    <link rel="stylesheet" href="/static/style.css" />
     <!-- Marked.js for markdown rendering -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-</head>
-<body>
+  </head>
+  <body>
     <div class="container">
-        <header>
-            <div class="header-content">
-                <h1>DST Statistik Agent</h1>
-                <p>Spørg om dansk statistik. Agenten kigger i tabellerne i https://api.statbank.dk og henter data for dig</p>
+      <header>
+        <div class="header-content">
+          <h1>Statistik Agenten</h1>
+          <p>
+            Agenten er bygget med
+            <a
+              href="https://docs.anthropic.com/en/api/getting-started"
+              target="_blank"
+              >Anthropic API'et</a
+            >
+            (Claude Sonnet 4.5) med data fra
+            <a href="https://api.statbank.dk" target="_blank"
+              >Statistikbank API'et</a
+            >
+          </p>
+        </div>
+      </header>
+
+      <main>
+        <div class="chat-container">
+          <div id="messages" class="messages">
+            <!-- Beskeder kommer her -->
+            <div class="message assistant">
+              <div class="message-content">
+                <p>
+                  Hej! Jeg er en Statistik Agenten. Lad os finde noget statistik
+                  sammen.
+                </p>
+                <p>Prøv fx at spørge:</p>
+                <ul>
+                  <li>"Hvad er befolkningstallet i Danmark?"</li>
+                  <li>"Hvor mange mænd over 65 bor i Aarhus?"</li>
+                </ul>
+              </div>
             </div>
-        </header>
+          </div>
 
-        <main>
-            <div class="chat-container">
-                <div id="messages" class="messages">
-                    <!-- Beskeder kommer her -->
-                    <div class="message assistant">
-                        <div class="message-content">
-                            <p>Hej! Jeg er en Statistik Agenten. Jeg kan hjælpe dig med at finde statistik fra Danmarks Statistik.</p>
-                            <p>Prøv fx at spørge:</p>
-                            <ul>
-                                <li>"Hvad er befolkningstallet i Danmark?"</li>
-                                <li>"Hvor mange mænd over 65 bor i Aarhus?"</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+          <form id="chat-form" class="chat-form">
+            <input
+              type="text"
+              id="message-input"
+              placeholder="Stil et spørgsmål om dansk statistik..."
+              autocomplete="off"
+              required
+            />
+            <button type="submit" id="send-btn">
+              <span class="btn-text">Send</span>
+              <span class="btn-loading" style="display: none">
+                <span class="spinner"></span>
+              </span>
+            </button>
+          </form>
+        </div>
+      </main>
 
-                <form id="chat-form" class="chat-form">
-                    <input 
-                        type="text" 
-                        id="message-input" 
-                        placeholder="Stil et spørgsmål om dansk statistik..."
-                        autocomplete="off"
-                        required
-                    >
-                    <button type="submit" id="send-btn">
-                        <span class="btn-text">Send</span>
-                        <span class="btn-loading" style="display: none;">
-                            <span class="spinner"></span>
-                        </span>
-                    </button>
-                </form>
-            </div>
-        </main>
-
-        <footer>
-            <p>Data fra <a href="https://www.dst.dk" target="_blank">Danmarks Statistik</a> | 
-               Agent bygget med Claude API</p>
-        </footer>
+      <footer>
+        <p>
+          Data fra
+          <a href="https://api.statbank.dk" target="_blank"
+            >https://api.statbank.dk</a
+          >
+          | Hver søgning koster ca. 5 øre til
+        </p>
+      </footer>
     </div>
 
     <script src="/static/app.js"></script>
-</body>
+  </body>
 </html>

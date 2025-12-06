@@ -1120,3 +1120,186 @@ Den disponible indkomst på ca. **525.000 kr.** er det mest relevante tal, da de
 2025-12-06 12:02:47 | DEBUG    |     Input: {"tabel_id": "KY12"}
 2025-12-06 12:02:56 | DEBUG    |   TOOL CALL: hent_data
 2025-12-06 12:02:56 | DEBUG    |     Input: {"tabel_id": "KY12", "variable": [{"kode": "YDELSESTYPE", "vaerdier": ["10050"]}, {"kode": "ALDER", "vaerdier": ["TOT"]}, {"kode": "KØN", "vaerdier": ["TOT"]}, {"kode": "Tid", "vaerdier": ["(1)"]}]}
+2025-12-06 12:03:09 | INFO     |   Iterationer: 4
+2025-12-06 12:03:09 | INFO     |   Tool-kald: 3
+2025-12-06 12:03:09 | INFO     |   Tid: 29.1s
+2025-12-06 12:03:09 | INFO     |   Tokens: 19691 (input: 19178, output: 513)
+2025-12-06 12:03:09 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 12:03:09 | DEBUG    |     1. soeg_tabeller({"soegeord": "kontanthjælp"})
+2025-12-06 12:03:09 | DEBUG    |     2. hent_tabel_info({"tabel_id": "KY12"})
+2025-12-06 12:03:09 | DEBUG    |     3. hent_data({"tabel_id": "KY12", "variable": [{"kode": "YDELSESTYPE", "vaerdier": ["10050"]}, {"kode": "ALDER", ...)
+2025-12-06 12:03:09 | INFO     |   SVAR: **Der var 43.460 personer på kontanthjælp i juni 2025** (seneste måned).
+
+Dette tal dækker kontanthjælp i alt for alle aldersgrupper og begge køn.
+
+**Kilde:** Danmarks Statistik, tabel KY12 (Kontanthjælp - personer), juni 2025
+
+Bemærk at dette er det samlede antal på kontanthjælp. Der findes også andre relaterede ydelser som uddannelseshjælp, kontantydelse og arbejdsmarkedsydelse, som også fremgår af statistikken.
+2025-12-06 12:03:09 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 12:03:09 | INFO     | SPØRGSMÅL 7/10: Hvad er forbruget af medicin i Danmark?
+2025-12-06 12:03:09 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 12:04:03 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 12:04:03 | DEBUG    |     Input: {"soegeord": "medicin"}
+2025-12-06 12:04:08 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 12:04:08 | DEBUG    |     Input: {"tabel_id": "MEDICIN4"}
+2025-12-06 12:04:18 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 12:04:18 | DEBUG    |     Input: {"tabel_id": "MEDICIN4", "variable": [{"kode": "MEDICINTYPE", "vaerdier": ["TOT"]}, {"kode": "BNØGLE", "vaerdier": ["02000", "02005"]}, {"kode": "KØN", "vaerdier": ["00"]}, {"kode": "AGEBYGROUP", "vae...
+2025-12-06 12:04:26 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 12:04:26 | DEBUG    |     Input: {"tabel_id": "MEDICIN4", "variable": [{"kode": "MEDICINTYPE", "vaerdier": ["N", "C", "A", "R", "M", "J", "L"]}, {"kode": "BNØGLE", "vaerdier": ["02005"]}, {"kode": "KØN", "vaerdier": ["00"]}, {"kode":...
+2025-12-06 12:04:40 | INFO     |   Iterationer: 5
+2025-12-06 12:04:40 | INFO     |   Tool-kald: 4
+2025-12-06 12:04:40 | INFO     |   Tid: 91.3s
+2025-12-06 12:04:40 | INFO     |   Tokens: 25778 (input: 24607, output: 1171)
+2025-12-06 12:04:40 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 12:04:40 | DEBUG    |     1. soeg_tabeller({"soegeord": "medicin"})
+2025-12-06 12:04:40 | DEBUG    |     2. hent_tabel_info({"tabel_id": "MEDICIN4"})
+2025-12-06 12:04:40 | DEBUG    |     3. hent_data({"tabel_id": "MEDICIN4", "variable": [{"kode": "MEDICINTYPE", "vaerdier": ["TOT"]}, {"kode": "BNØGLE...)
+2025-12-06 12:04:40 | DEBUG    |     4. hent_data({"tabel_id": "MEDICIN4", "variable": [{"kode": "MEDICINTYPE", "vaerdier": ["N", "C", "A", "R", "M", ...)
+2025-12-06 12:04:40 | INFO     |   SVAR: ## Medicinforbrug i Danmark
+
+Baseret på Danmarks Statistiks data om salg af receptpligtig medicin (tabel MEDICIN4) kan jeg give dig dette overblik:
+
+### Seneste tal (2021):
+
+**Samlet forbrug:**
+- **69.612 personer** brugte receptpligtig medicin i løbet af året
+- Der blev indløst **918.100 recepter** i alt
+
+### Udvikling over tid:
+- 2016: 934.000 recepter
+- 2017: 919.793 recepter
+- 2018: 900.985 recepter
+- 2019: 902.542 recepter
+- 2020: 910.646 recepter
+- 2021: 918.100 recepter
+
+Receptforbruget f...
+2025-12-06 12:04:40 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 12:04:40 | INFO     | SPØRGSMÅL 8/10: Hvor mange får dagpenge?
+2025-12-06 12:04:40 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 12:04:43 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 12:04:43 | DEBUG    |     Input: {"soegeord": "dagpenge"}
+2025-12-06 12:04:46 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 12:04:46 | DEBUG    |     Input: {"tabel_id": "AUL01"}
+2025-12-06 12:04:52 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 12:04:52 | DEBUG    |     Input: {"tabel_id": "AUL01", "variable": [{"kode": "OMRÅDE", "vaerdier": ["000"]}, {"kode": "YDELSESTYPE", "vaerdier": ["LDP"]}, {"kode": "AKASSE", "vaerdier": ["TOT"]}, {"kode": "ALDER", "vaerdier": ["TOT"]...
+2025-12-06 12:05:02 | INFO     |   Iterationer: 4
+2025-12-06 12:05:02 | INFO     |   Tool-kald: 3
+2025-12-06 12:05:02 | INFO     |   Tid: 22.5s
+2025-12-06 12:05:02 | INFO     |   Tokens: 17968 (input: 17394, output: 574)
+2025-12-06 12:05:02 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 12:05:02 | DEBUG    |     1. soeg_tabeller({"soegeord": "dagpenge"})
+2025-12-06 12:05:02 | DEBUG    |     2. hent_tabel_info({"tabel_id": "AUL01"})
+2025-12-06 12:05:02 | DEBUG    |     3. hent_data({"tabel_id": "AUL01", "variable": [{"kode": "OMRÅDE", "vaerdier": ["000"]}, {"kode": "YDELSESTYPE", ...)
+2025-12-06 12:05:02 | INFO     |   SVAR: **67.748 personer** modtog arbejdsløshedsdagpenge i 2024 (nettoledige dagpengemodtagere).
+
+Dette tal dækker nettoledige dagpengemodtagere, dvs. fuldtidsledige som modtager dagpenge og ikke er i aktivering.
+
+**Kilde:** Danmarks Statistik, tabel AUL01 (Fuldtidsledige), 2024.
+
+---
+
+**Bemærk:** Dette er nettoledige dagpengemodtagere. Hvis man medregner aktiverede dagpengeberettigede (personer på dagpenge i aktivering), er tallet højere. Ønsker du også at se det samlede antal dagpengeberettigede inkl...
+2025-12-06 12:05:02 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 12:05:02 | INFO     | SPØRGSMÅL 9/10: Hvad er renten på boliglån?
+2025-12-06 12:05:02 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 12:05:06 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 12:05:06 | DEBUG    |     Input: {"soegeord": "boliglån rente"}
+2025-12-06 12:05:09 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 12:05:09 | DEBUG    |     Input: {"tabel_id": "DNRNURI"}
+2025-12-06 12:05:17 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 12:05:17 | DEBUG    |     Input: {"tabel_id": "DNRNUPI"}
+2025-12-06 12:05:35 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 12:05:35 | DEBUG    |     Input: {"tabel_id": "DNRNURI", "variable": [{"kode": "DATA", "vaerdier": ["AL50AAOP"]}, {"kode": "INDSEK", "vaerdier": ["1430"]}, {"kode": "VALUTA", "vaerdier": ["DKK"]}, {"kode": "LØBETID1", "vaerdier": ["A...
+2025-12-06 12:05:39 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 12:05:39 | DEBUG    |     Input: {"tabel_id": "DNRNUPI", "variable": [{"kode": "FORMÅL", "vaerdier": ["B"]}, {"kode": "DATA", "vaerdier": ["AAOP"]}, {"kode": "INDSEK", "vaerdier": ["1430"]}, {"kode": "VALUTA", "vaerdier": ["DKK"]}, {...
+2025-12-06 12:05:55 | INFO     |   Iterationer: 4
+2025-12-06 12:05:55 | INFO     |   Tool-kald: 5
+2025-12-06 12:05:55 | INFO     |   Tid: 52.7s
+2025-12-06 12:05:55 | INFO     |   Tokens: 33217 (input: 32164, output: 1053)
+2025-12-06 12:05:55 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 12:05:55 | DEBUG    |     1. soeg_tabeller({"soegeord": "boliglån rente"})
+2025-12-06 12:05:55 | DEBUG    |     2. hent_tabel_info({"tabel_id": "DNRNURI"})
+2025-12-06 12:05:55 | DEBUG    |     3. hent_tabel_info({"tabel_id": "DNRNUPI"})
+2025-12-06 12:05:55 | DEBUG    |     4. hent_data({"tabel_id": "DNRNURI", "variable": [{"kode": "DATA", "vaerdier": ["AL50AAOP"]}, {"kode": "INDSEK", ...)
+2025-12-06 12:05:55 | DEBUG    |     5. hent_data({"tabel_id": "DNRNUPI", "variable": [{"kode": "FORMÅL", "vaerdier": ["B"]}, {"kode": "DATA", "vaerdi...)
+2025-12-06 12:05:55 | INFO     |   SVAR: Baseret på de seneste data fra Danmarks Statistik (oktober 2025) er renten på boliglån:
+
+## Boliglånsrenter for husholdninger (ÅOP):
+
+**Realkreditlån:** 3,65%
+- Dette er den årlige omkostning i procent (ÅOP) for nye realkreditlån fra realkreditinstitutter
+- Dækker alle rentefikseringsperioder og løbetider
+
+**Banklån til boligformål:** 3,78%
+- Dette er ÅOP for nye banklån til boligformål fra pengeinstitutter
+- Lidt højere end realkreditlån, da banklån typisk har højere renter
+
+### Hvad er ÅOP?
+ÅO...
+2025-12-06 12:05:55 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 12:05:55 | INFO     | SPØRGSMÅL 10/10: Hvor mange pendler til arbejde?
+2025-12-06 12:05:55 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 12:05:58 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 12:05:58 | DEBUG    |     Input: {"soegeord": "pendling arbejde"}
+2025-12-06 12:06:02 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 12:06:02 | DEBUG    |     Input: {"tabel_id": "PEND101"}
+2025-12-06 12:06:11 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 12:06:11 | DEBUG    |     Input: {"tabel_id": "AFSTA3"}
+2025-12-06 12:06:22 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 12:06:22 | DEBUG    |     Input: {"tabel_id": "AFSTA3", "variable": [{"kode": "ARBEJDSSTED", "vaerdier": ["000"]}, {"kode": "SOCIO", "vaerdier": ["05", "10", "15", "20", "25", "30", "35", "40"]}, {"kode": "KOEN", "vaerdier": ["TOT"]}...
+2025-12-06 12:06:39 | INFO     |   Iterationer: 5
+2025-12-06 12:06:39 | INFO     |   Tool-kald: 4
+2025-12-06 12:06:39 | INFO     |   Tid: 43.5s
+2025-12-06 12:06:39 | INFO     |   Tokens: 31614 (input: 30546, output: 1068)
+2025-12-06 12:06:39 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 12:06:39 | DEBUG    |     1. soeg_tabeller({"soegeord": "pendling arbejde"})
+2025-12-06 12:06:39 | DEBUG    |     2. hent_tabel_info({"tabel_id": "PEND101"})
+2025-12-06 12:06:39 | DEBUG    |     3. hent_tabel_info({"tabel_id": "AFSTA3"})
+2025-12-06 12:06:39 | DEBUG    |     4. hent_data({"tabel_id": "AFSTA3", "variable": [{"kode": "ARBEJDSSTED", "vaerdier": ["000"]}, {"kode": "SOCIO", ...)
+2025-12-06 12:06:39 | INFO     |   SVAR: Perfekt! Nu har jeg detaljerede data om pendling i Danmark. Lad mig analysere og sammenfatte:
+
+## Pendling til arbejde i Danmark
+
+**I 2023 var der 3.112.462 beskæftigede personer i alt** (ultimo november).
+
+### Fordeling efter pendlingsafstand:
+
+- **Ingen pendling** (bor og arbejder samme sted): 181.949 personer (5,8%)
+- **Indtil 5 km**: 877.155 personer (28,2%)
+- **5-10 km**: 564.790 personer (18,1%)
+- **10-20 km**: 578.676 personer (18,6%)
+- **20-30 km**: 321.189 personer (10,3%)
+- **30-40 km*...
+2025-12-06 12:06:39 | INFO     | ================================================================================
+2025-12-06 12:06:39 | INFO     | SAMMENFATNING
+2025-12-06 12:06:39 | INFO     | ================================================================================
+2025-12-06 12:06:39 | INFO     | Total spørgsmål kørt: 10
+2025-12-06 12:06:39 | INFO     | Succesfulde: 10 (100.0%)
+2025-12-06 12:06:39 | INFO     | Fejlede: 0
+2025-12-06 12:06:39 | INFO     | 
+2025-12-06 12:06:39 | INFO     | Total iterationer: 47
+2025-12-06 12:06:39 | INFO     | Gennemsnit iterationer: 4.70
+2025-12-06 12:06:39 | INFO     | 
+2025-12-06 12:06:39 | INFO     | Total tool-kald: 39
+2025-12-06 12:06:39 | INFO     | Gennemsnit tool-kald: 3.90
+2025-12-06 12:06:39 | INFO     | 
+2025-12-06 12:06:39 | INFO     | Total tokens: 233,155
+2025-12-06 12:06:39 | INFO     | 
+2025-12-06 12:06:39 | INFO     | Total tid: 386.9s (6.4 min)
+2025-12-06 12:06:39 | INFO     | Gennemsnit tid pr. spørgsmål: 38.7s
+2025-12-06 12:06:39 | INFO     | ----------------------------------------
+2025-12-06 12:06:39 | INFO     | OUTLIERS:
+2025-12-06 12:06:39 | INFO     |   Flest iterationer: #1 med 6 iterationer
+2025-12-06 12:06:39 | INFO     |     "Hvor mange turister besøger Danmark?"
+2025-12-06 12:06:39 | INFO     |   Længst tid: #7 med 91.3s
+2025-12-06 12:06:39 | INFO     |     "Hvad er forbruget af medicin i Danmark?"
+2025-12-06 12:06:39 | INFO     |   Flest tokens: #9 med 33,217
+2025-12-06 12:06:39 | INFO     |     "Hvad er renten på boliglån?"
+2025-12-06 12:06:39 | INFO     | ----------------------------------------
+2025-12-06 12:06:39 | INFO     | ITERATION FORDELING:
+2025-12-06 12:06:39 | INFO     |   4 iterationer:  5 █████
+2025-12-06 12:06:39 | INFO     |   5 iterationer:  3 ███
+2025-12-06 12:06:39 | INFO     |   6 iterationer:  2 ██
+2025-12-06 12:06:39 | INFO     | Resultater gemt til: C:\Users\krist\My Drive\Master\Business Continuity Management\OneDrive\Dst\web\test-questions-results.json
+2025-12-06 12:06:39 | INFO     | ================================================================================

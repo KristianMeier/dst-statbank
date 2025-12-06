@@ -1,14 +1,130 @@
 {
-  "run_timestamp": "2025-12-06T11:52:59.346216",
-  "total_questions": 13,
-  "successes": 13,
-  "total_iterations": 62,
-  "total_tokens": 279481,
-  "total_duration_seconds": 484.426563,
+  "run_timestamp": "2025-12-06T12:06:39.202603",
+  "total_questions": 10,
+  "successes": 10,
+  "total_iterations": 47,
+  "total_tokens": 233155,
+  "total_duration_seconds": 386.85541,
   "results": [
     {
       "idx": 1,
-      "question": "Hvad er huspriser i Danmark?",
+      "question": "Hvor mange turister besøger Danmark?",
+      "success": true,
+      "error": null,
+      "iterations": 6,
+      "tool_calls": 5,
+      "tool_call_details": [
+        {
+          "tool": "soeg_tabeller",
+          "input": {
+            "soegeord": "turister"
+          }
+        },
+        {
+          "tool": "soeg_tabeller",
+          "input": {
+            "soegeord": "turisme"
+          }
+        },
+        {
+          "tool": "hent_tabel_info",
+          "input": {
+            "tabel_id": "TURIST"
+          }
+        },
+        {
+          "tool": "hent_data",
+          "input": {
+            "tabel_id": "TURIST",
+            "variable": [
+              {
+                "kode": "OVERNATF",
+                "vaerdier": [
+                  "100"
+                ]
+              },
+              {
+                "kode": "OMRÅDE",
+                "vaerdier": [
+                  "000"
+                ]
+              },
+              {
+                "kode": "NATION1",
+                "vaerdier": [
+                  "UDLAN"
+                ]
+              },
+              {
+                "kode": "PERIODE",
+                "vaerdier": [
+                  "1"
+                ]
+              },
+              {
+                "kode": "Tid",
+                "vaerdier": [
+                  "(1)"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tool": "hent_data",
+          "input": {
+            "tabel_id": "TURIST",
+            "variable": [
+              {
+                "kode": "OVERNATF",
+                "vaerdier": [
+                  "100"
+                ]
+              },
+              {
+                "kode": "OMRÅDE",
+                "vaerdier": [
+                  "000"
+                ]
+              },
+              {
+                "kode": "NATION1",
+                "vaerdier": [
+                  "UDLAN",
+                  "DAN",
+                  "TOT"
+                ]
+              },
+              {
+                "kode": "PERIODE",
+                "vaerdier": [
+                  "1"
+                ]
+              },
+              {
+                "kode": "Tid",
+                "vaerdier": [
+                  "2023",
+                  "2024",
+                  "2025"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "tokens": {
+        "input": 21613,
+        "output": 926,
+        "total": 22539
+      },
+      "duration_seconds": 35.922365,
+      "answer": "## Turister i Danmark\n\nBaseret på data om **overnatninger** i Danmark:\n\n**2024** (seneste hele år):\n- **34,3 millioner overnatninger** fra udenlandske turister\n- 31,0 millioner overnatninger fra danskere\n- **I alt 65,3 millioner overnatninger**\n\n**2023:**\n- 32,6 millioner overnatninger fra udlandet\n- 31,3 millioner overnatninger fra danskere\n- I alt 63,8 millioner overnatninger\n\nDette viser en **stigning på 5,2%** i udenlandske overnatninger fra 2023 til 2024.\n\n**Bemærk:** Disse tal er overnatninger, ikke antallet af personer. En turist kan have flere overnatninger, så det faktiske antal turister er lavere. 2025-tallene er kun for årets første måneder, så de kan ikke sammenlignes direkte.\n\n**Kilde:** Tabel TURIST (Overnatninger), Danmarks Statistik - omfatter alle typer overnatning (hoteller, feriecentre, camping, feriehuse, vandrerhjem mv.)",
+      "timestamp": "2025-12-06T12:00:12.206044"
+    },
+    {
+      "idx": 2,
+      "question": "Hvad er boligpriserne i København?",
       "success": true,
       "error": null,
       "iterations": 5,
@@ -17,7 +133,7 @@
         {
           "tool": "soeg_tabeller",
           "input": {
-            "soegeord": "huspriser"
+            "soegeord": "boligpriser København"
           }
         },
         {
@@ -34,14 +150,15 @@
               {
                 "kode": "OMRÅDE",
                 "vaerdier": [
-                  "00"
+                  "01"
                 ]
               },
               {
                 "kode": "BOLTYP",
                 "vaerdier": [
                   "0111",
-                  "2104"
+                  "2104",
+                  "0100"
                 ]
               },
               {
@@ -68,14 +185,15 @@
               {
                 "kode": "OMRÅDE",
                 "vaerdier": [
-                  "00"
+                  "01"
                 ]
               },
               {
                 "kode": "BOLTYP",
                 "vaerdier": [
                   "0111",
-                  "2104"
+                  "2104",
+                  "0100"
                 ]
               },
               {
@@ -88,7 +206,7 @@
               {
                 "kode": "Tid",
                 "vaerdier": [
-                  "(-n+8)"
+                  "2024K3"
                 ]
               }
             ]
@@ -96,17 +214,17 @@
         }
       ],
       "tokens": {
-        "input": 19144,
-        "output": 913,
-        "total": 20057
+        "input": 17541,
+        "output": 809,
+        "total": 18350
       },
-      "duration_seconds": 34.738521,
-      "answer": "## Huspriser i Danmark (2025K2)\n\nHer er de seneste data om huspriser fra Danmarks Statistik:\n\n### **Enfamiliehuse** (parcelhuse):\n- **Prisindeks:** 105,9 (2. kvartal 2025)\n- **Udvikling:** Steget **4,5%** sammenlignet med samme periode året før\n- **Trend:** Priserne er i stabil stigning efter et fald i 2022-2023\n\n### **Ejerlejligheder:**\n- **Prisindeks:** 110,1 (2. kvartal 2025)\n- **Udvikling:** Steget **9,7%** sammenlignet med samme periode året før\n- **Trend:** Kraftig prisstigning - ejerlejligheder stiger hurtigere end huse\n\n### Udvikling over tid:\n- **2024:** Begge boligtyper oplevede prisstigning gennem hele året\n- **2025:** Accelererende prisvækst, især for ejerlejligheder\n- Ejerlejligheder voksede fra indeks 100,4 til 110,1 på blot 1 år (2024K2-2025K2)\n\n**Kilde:** Danmarks Statistik, tabel EJ99 - Prisindeks for andelsboliger og ejerboliger (2025K2)\n\n*Bemærk: Indekset er baseret på 2015=100, så værdier over 100 betyder højere priser end i 2015.*",
-      "timestamp": "2025-12-06T11:44:54.803193"
+      "duration_seconds": 27.232826,
+      "answer": "## Boligpriser i København (3. kvartal 2024)\n\nHer er den seneste prisudvikling for boliger i Byen København:\n\n### Prisindeks (basis 2015 = 100):\n- **Enfamiliehuse**: 103,5\n- **Ejerlejligheder**: 105,0\n- **Andelsboliger**: 105,1\n\n### Årlig prisstigning (i forhold til 3. kvartal 2023):\n- **Enfamiliehuse**: +5,9%\n- **Ejerlejligheder**: +6,3%\n- **Andelsboliger**: +2,9%\n\nAlle tre boligtyper viser stigende priser i København. Ejerlejligheder har haft den største prisstigning på 6,3%, mens andelsboliger er steget mere moderat med 2,9%.\n\n*Kilde: Danmarks Statistik, tabel EJ99 (Prisindeks for andelsboliger og ejerboliger), 3. kvartal 2024*\n\n**Bemærk:** Data for 3. kvartal 2025 er endnu ikke tilgængelig for enfamiliehuse og ejerlejligheder i København, men andelsboliger viser en stigning på 6,4% i forhold til året før.",
+      "timestamp": "2025-12-06T12:00:48.134308"
     },
     {
-      "idx": 2,
-      "question": "Hvor mange er i arbejde?",
+      "idx": 3,
+      "question": "Hvor mange studerer på universitetet?",
       "success": true,
       "error": null,
       "iterations": 4,
@@ -115,24 +233,54 @@
         {
           "tool": "soeg_tabeller",
           "input": {
-            "soegeord": "beskæftigelse"
+            "soegeord": "universitet studerende"
           }
         },
         {
           "tool": "hent_tabel_info",
           "input": {
-            "tabel_id": "AKU100K"
+            "tabel_id": "INST20"
           }
         },
         {
           "tool": "hent_data",
           "input": {
-            "tabel_id": "AKU100K",
+            "tabel_id": "INST20",
             "variable": [
               {
-                "kode": "BESKSTATUS",
+                "kode": "FSTATUS",
                 "vaerdier": [
-                  "BESTOT"
+                  "B"
+                ]
+              },
+              {
+                "kode": "INSTI",
+                "vaerdier": [
+                  "TOT"
+                ]
+              },
+              {
+                "kode": "UDDANNELSE",
+                "vaerdier": [
+                  "TOT"
+                ]
+              },
+              {
+                "kode": "HERKOMST",
+                "vaerdier": [
+                  "TOT"
+                ]
+              },
+              {
+                "kode": "KØN",
+                "vaerdier": [
+                  "10"
+                ]
+              },
+              {
+                "kode": "ALDER",
+                "vaerdier": [
+                  "TOT"
                 ]
               },
               {
@@ -146,17 +294,17 @@
         }
       ],
       "tokens": {
-        "input": 15600,
-        "output": 365,
-        "total": 15965
+        "input": 24019,
+        "output": 598,
+        "total": 24617
       },
-      "duration_seconds": 17.435208,
-      "answer": "Der er **2.938.000 beskæftigede** i Danmark i 3. kvartal 2025.\n\nDette tal kommer fra Danmarks Statistiks Arbejdskraftundersøgelse (AKU), som er sæsonkorrigeret.\n\n**Kilde:** Tabel AKU100K - Sæsonkorrigeret arbejdsmarkedstilknytning, 3. kvartal 2025",
-      "timestamp": "2025-12-06T11:45:29.550154"
+      "duration_seconds": 29.196945,
+      "answer": "## Antal studerende på danske universiteter\n\n**I 2024 er der 144.277 studerende** på danske universiteter (pr. 1. oktober 2024).\n\nDette tal dækker over alle universitetsstuderende på:\n- Københavns Universitet\n- Aarhus Universitet  \n- Syddansk Universitet\n- Aalborg Universitet\n- Danmarks Tekniske Universitet (DTU)\n- Copenhagen Business School (CBS)\n- Roskilde Universitet\n- IT-Universitetet i København\n- Og andre universiteter\n\nTallet inkluderer studerende på både bachelor-, kandidat-, og ph.d.-uddannelser.\n\n**Kilde:** Danmarks Statistik, tabel INST20 (Universiteter), 2024",
+      "timestamp": "2025-12-06T12:01:15.373519"
     },
     {
-      "idx": 3,
-      "question": "Hvad er ledigheden?",
+      "idx": 4,
+      "question": "Hvor mange tager gymnasiet?",
       "success": true,
       "error": null,
       "iterations": 4,
@@ -165,7 +313,330 @@
         {
           "tool": "soeg_tabeller",
           "input": {
-            "soegeord": "ledighed"
+            "soegeord": "gymnasium"
+          }
+        },
+        {
+          "tool": "hent_tabel_info",
+          "input": {
+            "tabel_id": "UDDAKT30"
+          }
+        },
+        {
+          "tool": "hent_data",
+          "input": {
+            "tabel_id": "UDDAKT30",
+            "variable": [
+              {
+                "kode": "UDDANNELSE",
+                "vaerdier": [
+                  "H20"
+                ]
+              },
+              {
+                "kode": "BOPREG",
+                "vaerdier": [
+                  "000"
+                ]
+              },
+              {
+                "kode": "HERKOMST",
+                "vaerdier": [
+                  "TOT"
+                ]
+              },
+              {
+                "kode": "HERKOMST1",
+                "vaerdier": [
+                  "TOT"
+                ]
+              },
+              {
+                "kode": "KØN",
+                "vaerdier": [
+                  "10"
+                ]
+              },
+              {
+                "kode": "FSTATUS",
+                "vaerdier": [
+                  "B"
+                ]
+              },
+              {
+                "kode": "Tid",
+                "vaerdier": [
+                  "2024"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "tokens": {
+        "input": 13141,
+        "output": 541,
+        "total": 13682
+      },
+      "duration_seconds": 26.58295,
+      "answer": "**141.144 personer gik i gymnasiet i 2024** (pr. 1. oktober).\n\nDette omfatter alle gymnasiale uddannelser:\n- Almene gymnasiale uddannelser (STX, HF, Studenterkursus)\n- Erhvervsrettede gymnasiale uddannelser (HHX, HTX)\n- Internationale gymnasiale uddannelser (IB, Europæisk Bacalaureate m.fl.)\n\n**Kilde:** Danmarks Statistik, tabel UDDAKT30 (Uddannelsesaktivitet på gymnasiale uddannelser), 2024.\n\nVil du vide mere om fordelingen på de forskellige gymnasietyper eller se udviklingen over tid?",
+      "timestamp": "2025-12-06T12:01:44.575455"
+    },
+    {
+      "idx": 5,
+      "question": "Hvad er den gennemsnitlige husstandsindkomst?",
+      "success": true,
+      "error": null,
+      "iterations": 6,
+      "tool_calls": 5,
+      "tool_call_details": [
+        {
+          "tool": "soeg_tabeller",
+          "input": {
+            "soegeord": "husstandsindkomst"
+          }
+        },
+        {
+          "tool": "soeg_tabeller",
+          "input": {
+            "soegeord": "indkomst gennemsnit"
+          }
+        },
+        {
+          "tool": "soeg_tabeller",
+          "input": {
+            "soegeord": "husstand"
+          }
+        },
+        {
+          "tool": "hent_tabel_info",
+          "input": {
+            "tabel_id": "FU19"
+          }
+        },
+        {
+          "tool": "hent_data",
+          "input": {
+            "tabel_id": "FU19",
+            "variable": [
+              {
+                "kode": "INDKOMSTTYPE",
+                "vaerdier": [
+                  "540",
+                  "510"
+                ]
+              },
+              {
+                "kode": "Tid",
+                "vaerdier": [
+                  "(1)"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "tokens": {
+        "input": 25046,
+        "output": 653,
+        "total": 25699
+      },
+      "duration_seconds": 28.778091,
+      "answer": "**Den gennemsnitlige husstandsindkomst i Danmark (2023):**\n\n- **Disponibel indkomst**: 525.089 kr. pr. husstand\n  (Dette er den indkomst, husstanden har til rådighed efter skat og renteudgifter)\n\n- **Samlet indkomst**: 760.134 kr. pr. husstand\n  (Dette er før skat og renteudgifter)\n\nDen disponible indkomst på ca. **525.000 kr.** er det mest relevante tal, da det viser, hvad en husstand faktisk har til rådighed til forbrug og opsparing.\n\n**Kilde:** Danmarks Statistik, tabel FU19 (Forbrugsundersøgelsen), 2023.",
+      "timestamp": "2025-12-06T12:02:11.162190"
+    },
+    {
+      "idx": 6,
+      "question": "Hvor mange er på kontanthjælp?",
+      "success": true,
+      "error": null,
+      "iterations": 4,
+      "tool_calls": 3,
+      "tool_call_details": [
+        {
+          "tool": "soeg_tabeller",
+          "input": {
+            "soegeord": "kontanthjælp"
+          }
+        },
+        {
+          "tool": "hent_tabel_info",
+          "input": {
+            "tabel_id": "KY12"
+          }
+        },
+        {
+          "tool": "hent_data",
+          "input": {
+            "tabel_id": "KY12",
+            "variable": [
+              {
+                "kode": "YDELSESTYPE",
+                "vaerdier": [
+                  "10050"
+                ]
+              },
+              {
+                "kode": "ALDER",
+                "vaerdier": [
+                  "TOT"
+                ]
+              },
+              {
+                "kode": "KØN",
+                "vaerdier": [
+                  "TOT"
+                ]
+              },
+              {
+                "kode": "Tid",
+                "vaerdier": [
+                  "(1)"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "tokens": {
+        "input": 19178,
+        "output": 513,
+        "total": 19691
+      },
+      "duration_seconds": 29.076234,
+      "answer": "**Der var 43.460 personer på kontanthjælp i juni 2025** (seneste måned).\n\nDette tal dækker kontanthjælp i alt for alle aldersgrupper og begge køn.\n\n**Kilde:** Danmarks Statistik, tabel KY12 (Kontanthjælp - personer), juni 2025\n\nBemærk at dette er det samlede antal på kontanthjælp. Der findes også andre relaterede ydelser som uddannelseshjælp, kontantydelse og arbejdsmarkedsydelse, som også fremgår af statistikken.",
+      "timestamp": "2025-12-06T12:02:39.945298"
+    },
+    {
+      "idx": 7,
+      "question": "Hvad er forbruget af medicin i Danmark?",
+      "success": true,
+      "error": null,
+      "iterations": 5,
+      "tool_calls": 4,
+      "tool_call_details": [
+        {
+          "tool": "soeg_tabeller",
+          "input": {
+            "soegeord": "medicin"
+          }
+        },
+        {
+          "tool": "hent_tabel_info",
+          "input": {
+            "tabel_id": "MEDICIN4"
+          }
+        },
+        {
+          "tool": "hent_data",
+          "input": {
+            "tabel_id": "MEDICIN4",
+            "variable": [
+              {
+                "kode": "MEDICINTYPE",
+                "vaerdier": [
+                  "TOT"
+                ]
+              },
+              {
+                "kode": "BNØGLE",
+                "vaerdier": [
+                  "02000",
+                  "02005"
+                ]
+              },
+              {
+                "kode": "KØN",
+                "vaerdier": [
+                  "00"
+                ]
+              },
+              {
+                "kode": "AGEBYGROUP",
+                "vaerdier": [
+                  "TOT"
+                ]
+              },
+              {
+                "kode": "Tid",
+                "vaerdier": [
+                  "2021",
+                  "2020",
+                  "2019",
+                  "2018",
+                  "2017",
+                  "2016"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tool": "hent_data",
+          "input": {
+            "tabel_id": "MEDICIN4",
+            "variable": [
+              {
+                "kode": "MEDICINTYPE",
+                "vaerdier": [
+                  "N",
+                  "C",
+                  "A",
+                  "R",
+                  "M",
+                  "J",
+                  "L"
+                ]
+              },
+              {
+                "kode": "BNØGLE",
+                "vaerdier": [
+                  "02005"
+                ]
+              },
+              {
+                "kode": "KØN",
+                "vaerdier": [
+                  "00"
+                ]
+              },
+              {
+                "kode": "AGEBYGROUP",
+                "vaerdier": [
+                  "TOT"
+                ]
+              },
+              {
+                "kode": "Tid",
+                "vaerdier": [
+                  "2021"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "tokens": {
+        "input": 24607,
+        "output": 1171,
+        "total": 25778
+      },
+      "duration_seconds": 91.313676,
+      "answer": "## Medicinforbrug i Danmark\n\nBaseret på Danmarks Statistiks data om salg af receptpligtig medicin (tabel MEDICIN4) kan jeg give dig dette overblik:\n\n### Seneste tal (2021):\n\n**Samlet forbrug:**\n- **69.612 personer** brugte receptpligtig medicin i løbet af året\n- Der blev indløst **918.100 recepter** i alt\n\n### Udvikling over tid:\n- 2016: 934.000 recepter\n- 2017: 919.793 recepter\n- 2018: 900.985 recepter\n- 2019: 902.542 recepter\n- 2020: 910.646 recepter\n- 2021: 918.100 recepter\n\nReceptforbruget faldt fra 2016 til 2018, men er derefter steget igen.\n\n### De mest brugte medicintyper (2021):\n\n1. **Nervesystemet** (N) - 229.508 recepter\n   - Bl.a. smertestillende, antidepressiva, søvnmedicin\n   \n2. **Kardiovaskulære system** (C) - 202.172 recepter\n   - Bl.a. blodtryksmedicin, hjertemedicin, kolesterolsænkende\n\n3. **Fordøjelsesorganer og stofskifte** (A) - 123.328 recepter\n   - Bl.a. diabetes-medicin, mavesyrehæmmere\n\n4. **Respirationssystemet** (R) - 76.264 recepter\n   - Bl.a. astma- og KOL-medicin\n\n5. **Infektionssygdomme** (J) - 45.182 recepter\n   - Bl.a. antibiotika\n\n**Kilde:** Danmarks Statistik, tabel MEDICIN4 (eksperimentel statistik), 2016-2021\n\n*Bemærk: Dette er eksperimentel statistik om receptpligtig medicin og viser ikke håndkøbsmedicin.*",
+      "timestamp": "2025-12-06T12:03:09.033521"
+    },
+    {
+      "idx": 8,
+      "question": "Hvor mange får dagpenge?",
+      "success": true,
+      "error": null,
+      "iterations": 4,
+      "tool_calls": 3,
+      "tool_call_details": [
+        {
+          "tool": "soeg_tabeller",
+          "input": {
+            "soegeord": "dagpenge"
           }
         },
         {
@@ -188,7 +659,7 @@
               {
                 "kode": "YDELSESTYPE",
                 "vaerdier": [
-                  "TOT"
+                  "LDP"
                 ]
               },
               {
@@ -220,440 +691,141 @@
         }
       ],
       "tokens": {
-        "input": 17510,
-        "output": 517,
-        "total": 18027
+        "input": 17394,
+        "output": 574,
+        "total": 17968
       },
-      "duration_seconds": 25.902794,
-      "answer": "## Ledigheden i Danmark\n\nDer var **87.084 fuldtidsledige** (bruttoledige) i Danmark i 2024.\n\nDette tal dækker over:\n- **Nettoledige dagpengemodtagere**: Ledige på dagpenge\n- **Nettoledige kontanthjælpsmodtagere**: Ledige på kontanthjælp  \n- **Aktiverede**: Personer i aktivering (både dagpengeberettigede og kontanthjælpsmodtagere)\n\n**Kilde:** Danmarks Statistik, tabel AUL01 (Fuldtidsledige), 2024\n\n---\n\nVil du have tal for en bestemt periode, region, aldersgruppe eller kønsopdelt? Jeg kan også vise udviklingen over tid.",
-      "timestamp": "2025-12-06T11:45:46.990444"
-    },
-    {
-      "idx": 4,
-      "question": "Hvor mange børn bliver født om året?",
-      "success": true,
-      "error": null,
-      "iterations": 4,
-      "tool_calls": 3,
-      "tool_call_details": [
-        {
-          "tool": "soeg_tabeller",
-          "input": {
-            "soegeord": "fødsler"
-          }
-        },
-        {
-          "tool": "hent_tabel_info",
-          "input": {
-            "tabel_id": "FOD"
-          }
-        },
-        {
-          "tool": "hent_data",
-          "input": {
-            "tabel_id": "FOD",
-            "variable": [
-              {
-                "kode": "Tid",
-                "vaerdier": [
-                  "(-n+5)"
-                ]
-              }
-            ]
-          }
-        }
-      ],
-      "tokens": {
-        "input": 13003,
-        "output": 475,
-        "total": 13478
-      },
-      "duration_seconds": 21.697576,
-      "answer": "I Danmark bliver der født **ca. 57.000 børn om året** (seneste data).\n\nHer er antallet af levendefødte de seneste år:\n\n- **2024**: 57.079 børn\n- **2023**: 57.469 børn\n- **2022**: 58.430 børn\n- **2021**: 63.473 børn\n- **2020**: 60.937 børn\n\nDer er altså sket et fald i fødselstallet fra toppunktet i 2021, og i 2024 blev der født det laveste antal børn i de seneste 5 år.\n\n**Kilde:** Danmarks Statistik, tabel FOD (Levendefødte)",
-      "timestamp": "2025-12-06T11:46:12.897763"
-    },
-    {
-      "idx": 5,
-      "question": "Hvad er den gennemsnitlige levealder?",
-      "success": true,
-      "error": null,
-      "iterations": 9,
-      "tool_calls": 8,
-      "tool_call_details": [
-        {
-          "tool": "soeg_tabeller",
-          "input": {
-            "soegeord": "levealder"
-          }
-        },
-        {
-          "tool": "hent_tabel_info",
-          "input": {
-            "tabel_id": "HISB7"
-          }
-        },
-        {
-          "tool": "hent_data",
-          "input": {
-            "tabel_id": "HISB7",
-            "variable": [
-              {
-                "kode": "Tid",
-                "vaerdier": [
-                  "(1)"
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "tool": "hent_data",
-          "input": {
-            "tabel_id": "HISB7",
-            "variable": [
-              {
-                "kode": "Tid",
-                "vaerdier": [
-                  "2023:2024"
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "tool": "hent_data",
-          "input": {
-            "tabel_id": "HISB7"
-          }
-        },
-        {
-          "tool": "hent_tabel_info",
-          "input": {
-            "tabel_id": "HISBR"
-          }
-        },
-        {
-          "tool": "hent_data",
-          "input": {
-            "tabel_id": "HISBR",
-            "variable": [
-              {
-                "kode": "OMRÅDE",
-                "vaerdier": [
-                  "000"
-                ]
-              },
-              {
-                "kode": "Tid",
-                "vaerdier": [
-                  "2023:2024"
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "tool": "hent_data",
-          "input": {
-            "tabel_id": "HISBR",
-            "variable": [
-              {
-                "kode": "OMRÅDE",
-                "vaerdier": [
-                  "000"
-                ]
-              },
-              {
-                "kode": "KØN",
-                "vaerdier": [
-                  "TOT",
-                  "M",
-                  "K"
-                ]
-              },
-              {
-                "kode": "Tid",
-                "vaerdier": [
-                  "2023:2024"
-                ]
-              }
-            ]
-          }
-        }
-      ],
-      "tokens": {
-        "input": 38613,
-        "output": 998,
-        "total": 39611
-      },
-      "duration_seconds": 47.956493,
-      "answer": "## Gennemsnitlig levealder i Danmark\n\nDen **gennemsnitlige levealder** (middellevetid) for et barn født i Danmark i 2023-2024 er:\n\n- **I alt: 81,8 år**\n- **Mænd: 79,9 år**\n- **Kvinder: 83,7 år**\n\nKvinder lever altså i gennemsnit 3,8 år længere end mænd.\n\n**Kilde:** Danmarks Statistik, tabel HISBR (Middellevetid for 0-årige), 2023:2024",
-      "timestamp": "2025-12-06T11:46:34.599327"
-    },
-    {
-      "idx": 6,
-      "question": "Hvor mange indvandrere bor i Danmark?",
-      "success": true,
-      "error": null,
-      "iterations": 4,
-      "tool_calls": 3,
-      "tool_call_details": [
-        {
-          "tool": "soeg_tabeller",
-          "input": {
-            "soegeord": "indvandrere"
-          }
-        },
-        {
-          "tool": "hent_tabel_info",
-          "input": {
-            "tabel_id": "FOLK1C"
-          }
-        },
-        {
-          "tool": "hent_data",
-          "input": {
-            "tabel_id": "FOLK1C",
-            "variable": [
-              {
-                "kode": "OMRÅDE",
-                "vaerdier": [
-                  "000"
-                ]
-              },
-              {
-                "kode": "KØN",
-                "vaerdier": [
-                  "TOT"
-                ]
-              },
-              {
-                "kode": "ALDER",
-                "vaerdier": [
-                  "IALT"
-                ]
-              },
-              {
-                "kode": "HERKOMST",
-                "vaerdier": [
-                  "4"
-                ]
-              },
-              {
-                "kode": "IELAND",
-                "vaerdier": [
-                  "0000"
-                ]
-              },
-              {
-                "kode": "Tid",
-                "vaerdier": [
-                  "(1)"
-                ]
-              }
-            ]
-          }
-        }
-      ],
-      "tokens": {
-        "input": 21098,
-        "output": 560,
-        "total": 21658
-      },
-      "duration_seconds": 66.714416,
-      "answer": "## Antal indvandrere i Danmark\n\n**Per 1. oktober 2025 (4. kvartal 2025) bor der 774.968 indvandrere i Danmark.**\n\nDette er personer, der er født i udlandet og hvor ingen af forældrene er danske statsborgere født i Danmark.\n\n**Kilde:** Danmarks Statistik, tabel FOLK1C (Befolkningen den 1. i kvartalet)\n\nSkal jeg finde mere detaljeret information om indvandrerne - for eksempel fordelt efter oprindelsesland, køn eller aldersgrupper?",
-      "timestamp": "2025-12-06T11:47:22.571051"
-    },
-    {
-      "idx": 7,
-      "question": "Hvor mange får folkepension?",
-      "success": true,
-      "error": null,
-      "iterations": 4,
-      "tool_calls": 3,
-      "tool_call_details": [
-        {
-          "tool": "soeg_tabeller",
-          "input": {
-            "soegeord": "folkepension"
-          }
-        },
-        {
-          "tool": "hent_tabel_info",
-          "input": {
-            "tabel_id": "PEN114"
-          }
-        },
-        {
-          "tool": "hent_data",
-          "input": {
-            "tabel_id": "PEN114",
-            "variable": [
-              {
-                "kode": "OMRÅDE",
-                "vaerdier": [
-                  "000"
-                ]
-              },
-              {
-                "kode": "KON",
-                "vaerdier": [
-                  "MOK"
-                ]
-              },
-              {
-                "kode": "ALDER",
-                "vaerdier": [
-                  "TOT"
-                ]
-              },
-              {
-                "kode": "YDELSESTYPE",
-                "vaerdier": [
-                  "46"
-                ]
-              },
-              {
-                "kode": "MODTAG1",
-                "vaerdier": [
-                  "80"
-                ]
-              },
-              {
-                "kode": "Tid",
-                "vaerdier": [
-                  "(1)"
-                ]
-              }
-            ]
-          }
-        }
-      ],
-      "tokens": {
-        "input": 15284,
-        "output": 494,
-        "total": 15778
-      },
-      "duration_seconds": 25.196069,
-      "answer": "**Der er 1.102.494 folkepensionister i Danmark** (juni 2025).\n\nDette er det samlede antal personer, der modtager folkepension, uanset om de får fuld pension, reduceret pension eller brøkpension.\n\n**Kilde:** Danmarks Statistik, tabel PEN114 (Folkepensionister), juni 2025.",
-      "timestamp": "2025-12-06T11:48:29.296459"
-    },
-    {
-      "idx": 8,
-      "question": "Hvad er kriminaliteten i Danmark?",
-      "success": true,
-      "error": null,
-      "iterations": 5,
-      "tool_calls": 4,
-      "tool_call_details": [
-        {
-          "tool": "soeg_tabeller",
-          "input": {
-            "soegeord": "kriminalitet"
-          }
-        },
-        {
-          "tool": "hent_tabel_info",
-          "input": {
-            "tabel_id": "STRAF10"
-          }
-        },
-        {
-          "tool": "hent_data",
-          "input": {
-            "tabel_id": "STRAF10",
-            "variable": [
-              {
-                "kode": "OVERTRÆD",
-                "vaerdier": [
-                  "TOT"
-                ]
-              },
-              {
-                "kode": "Tid",
-                "vaerdier": [
-                  "(-n+8)"
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "tool": "hent_data",
-          "input": {
-            "tabel_id": "STRAF10",
-            "variable": [
-              {
-                "kode": "OVERTRÆD",
-                "vaerdier": [
-                  "12",
-                  "13",
-                  "11"
-                ]
-              },
-              {
-                "kode": "Tid",
-                "vaerdier": [
-                  "2024K4",
-                  "2025K3"
-                ]
-              }
-            ]
-          }
-        }
-      ],
-      "tokens": {
-        "input": 25476,
-        "output": 990,
-        "total": 26466
-      },
-      "duration_seconds": 32.648879,
-      "answer": "## Kriminalitet i Danmark\n\nHer er et overblik over de **anmeldte forbrydelser** i Danmark baseret på de seneste tal:\n\n### Seneste udvikling (kvartalsvis):\n- **2025K3** (3. kvartal 2025): **103.457** anmeldte forbrydelser\n- **2025K2** (2. kvartal 2025): 102.752 anmeldte forbrydelser  \n- **2025K1** (1. kvartal 2025): 104.078 anmeldte forbrydelser\n- **2024K4** (4. kvartal 2024): 110.141 anmeldte forbrydelser\n\n### Hovedkategorier (seneste kvartal - 2025K3):\n\n**Ejendomsforbrydelser** udgør den største andel:\n- 64.464 anmeldte ejendomsforbrydelser (ca. 62% af alle forbrydelser)\n- Dette inkluderer indbrud, tyverier, hærværk, bedrageri, røveri mm.\n\n**Voldsforbrydelser:**\n- 7.482 anmeldte voldsforbrydelser (ca. 7% af alle forbrydelser)\n- Dette inkluderer simpel vold, alvorlig vold, trusler mm.\n\n**Seksualforbrydelser:**\n- 1.923 anmeldte seksualforbrydelser (ca. 2% af alle forbrydelser)\n\n### Trend:\nDer ses en lille **stigning** i voldsforbrydelser fra 4. kvartal 2024 til 3. kvartal 2025 (fra 6.743 til 7.482), mens ejendomsforbrydelser er **faldet** (fra 70.215 til 64.464) i samme periode.\n\n**Kilde:** Danmarks Statistik, tabel STRAF10 (Anmeldte forbrydelser), seneste data 3. kvartal 2025",
-      "timestamp": "2025-12-06T11:48:54.502540"
+      "duration_seconds": 22.516675,
+      "answer": "**67.748 personer** modtog arbejdsløshedsdagpenge i 2024 (nettoledige dagpengemodtagere).\n\nDette tal dækker nettoledige dagpengemodtagere, dvs. fuldtidsledige som modtager dagpenge og ikke er i aktivering.\n\n**Kilde:** Danmarks Statistik, tabel AUL01 (Fuldtidsledige), 2024.\n\n---\n\n**Bemærk:** Dette er nettoledige dagpengemodtagere. Hvis man medregner aktiverede dagpengeberettigede (personer på dagpenge i aktivering), er tallet højere. Ønsker du også at se det samlede antal dagpengeberettigede inklusive aktiverede?",
+      "timestamp": "2025-12-06T12:04:40.387209"
     },
     {
       "idx": 9,
-      "question": "Hvor mange indbrud sker der om året?",
+      "question": "Hvad er renten på boliglån?",
       "success": true,
       "error": null,
-      "iterations": 5,
-      "tool_calls": 4,
+      "iterations": 4,
+      "tool_calls": 5,
       "tool_call_details": [
         {
           "tool": "soeg_tabeller",
           "input": {
-            "soegeord": "indbrud"
-          }
-        },
-        {
-          "tool": "soeg_tabeller",
-          "input": {
-            "soegeord": "kriminalitet"
+            "soegeord": "boliglån rente"
           }
         },
         {
           "tool": "hent_tabel_info",
           "input": {
-            "tabel_id": "STRAF10"
+            "tabel_id": "DNRNURI"
+          }
+        },
+        {
+          "tool": "hent_tabel_info",
+          "input": {
+            "tabel_id": "DNRNUPI"
           }
         },
         {
           "tool": "hent_data",
           "input": {
-            "tabel_id": "STRAF10",
+            "tabel_id": "DNRNURI",
             "variable": [
               {
-                "kode": "OVERTRÆD",
+                "kode": "DATA",
                 "vaerdier": [
-                  "1316",
-                  "1320",
-                  "1324"
+                  "AL50AAOP"
+                ]
+              },
+              {
+                "kode": "INDSEK",
+                "vaerdier": [
+                  "1430"
+                ]
+              },
+              {
+                "kode": "VALUTA",
+                "vaerdier": [
+                  "DKK"
+                ]
+              },
+              {
+                "kode": "LØBETID1",
+                "vaerdier": [
+                  "ALLE"
+                ]
+              },
+              {
+                "kode": "RENTFIX",
+                "vaerdier": [
+                  "ALLE"
+                ]
+              },
+              {
+                "kode": "LAANSTR",
+                "vaerdier": [
+                  "ALLE"
                 ]
               },
               {
                 "kode": "Tid",
                 "vaerdier": [
-                  "(-n+4)"
+                  "(1)"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tool": "hent_data",
+          "input": {
+            "tabel_id": "DNRNUPI",
+            "variable": [
+              {
+                "kode": "FORMÅL",
+                "vaerdier": [
+                  "B"
+                ]
+              },
+              {
+                "kode": "DATA",
+                "vaerdier": [
+                  "AAOP"
+                ]
+              },
+              {
+                "kode": "INDSEK",
+                "vaerdier": [
+                  "1430"
+                ]
+              },
+              {
+                "kode": "VALUTA",
+                "vaerdier": [
+                  "DKK"
+                ]
+              },
+              {
+                "kode": "LØBETID1",
+                "vaerdier": [
+                  "ALLE"
+                ]
+              },
+              {
+                "kode": "RENTFIX",
+                "vaerdier": [
+                  "ALLE"
+                ]
+              },
+              {
+                "kode": "LAANSTRREPO",
+                "vaerdier": [
+                  "ALLEAL00"
+                ]
+              },
+              {
+                "kode": "Tid",
+                "vaerdier": [
+                  "(1)"
                 ]
               }
             ]
@@ -661,17 +833,17 @@
         }
       ],
       "tokens": {
-        "input": 21170,
-        "output": 797,
-        "total": 21967
+        "input": 32164,
+        "output": 1053,
+        "total": 33217
       },
-      "duration_seconds": 59.787921,
-      "answer": "Baseret på de seneste data fra Danmarks Statistik kan jeg give dig et overblik over indbrud i Danmark:\n\n## Indbrud i Danmark (seneste helår: 2024K4-2025K3)\n\n**Indbrud i beboelser:** ca. **14.600** anmeldte indbrud\n- 2025K1: 3.705\n- 2025K2: 2.730  \n- 2025K3: 3.671\n- 2024K4: 4.492\n\n**Indbrud i forretninger/virksomheder:** ca. **7.450** anmeldte indbrud\n- 2025K1: 1.701\n- 2025K2: 1.792\n- 2025K3: 1.895\n- 2024K4: 2.066\n\n**Indbrud i ubeboede bebyggelser:** ca. **7.850** anmeldte indbrud\n- 2025K1: 2.163\n- 2025K2: 1.811\n- 2025K3: 1.773\n- 2024K4: 2.122\n\n**I alt:** Cirka **30.000 indbrud** årligt på tværs af alle typer.\n\nTallene er kvartalsvise, så der er naturlige variationer - f.eks. sker der flere indbrud i beboelser i vinterhalvåret (4. kvartal), når det bliver mørkt tidligt.\n\n*Kilde: Danmarks Statistik, tabel STRAF10 (Anmeldte forbrydelser), seneste 4 kvartaler*",
-      "timestamp": "2025-12-06T11:49:27.156324"
+      "duration_seconds": 52.739126,
+      "answer": "Baseret på de seneste data fra Danmarks Statistik (oktober 2025) er renten på boliglån:\n\n## Boliglånsrenter for husholdninger (ÅOP):\n\n**Realkreditlån:** 3,65%\n- Dette er den årlige omkostning i procent (ÅOP) for nye realkreditlån fra realkreditinstitutter\n- Dækker alle rentefikseringsperioder og løbetider\n\n**Banklån til boligformål:** 3,78%\n- Dette er ÅOP for nye banklån til boligformål fra pengeinstitutter\n- Lidt højere end realkreditlån, da banklån typisk har højere renter\n\n### Hvad er ÅOP?\nÅOP (Årlige Omkostninger i Procent) inkluderer både renten og alle omkostninger forbundet med lånet, så det er den reelle omkostning for låntager.\n\n**Kilde:** Danmarks Statistik, tabeller DNRNURI (realkreditlån) og DNRNUPI (banklån), oktober 2025.\n\n**Bemærk:** Dette er gennemsnit for alle nye lån. Den konkrete rente afhænger af faktorer som:\n- Rentefiksering (variabel, kort eller lang fast rente)\n- Belåningsgrad\n- Din kreditværdighed\n- Det konkrete låneinstitut",
+      "timestamp": "2025-12-06T12:05:02.911867"
     },
     {
       "idx": 10,
-      "question": "Hvad er elprisen?",
+      "question": "Hvor mange pendler til arbejde?",
       "success": true,
       "error": null,
       "iterations": 5,
@@ -680,48 +852,70 @@
         {
           "tool": "soeg_tabeller",
           "input": {
-            "soegeord": "elpris"
-          }
-        },
-        {
-          "tool": "soeg_tabeller",
-          "input": {
-            "soegeord": "elektricitet"
+            "soegeord": "pendling arbejde"
           }
         },
         {
           "tool": "hent_tabel_info",
           "input": {
-            "tabel_id": "ENERGI1"
+            "tabel_id": "PEND101"
+          }
+        },
+        {
+          "tool": "hent_tabel_info",
+          "input": {
+            "tabel_id": "AFSTA3"
           }
         },
         {
           "tool": "hent_data",
           "input": {
-            "tabel_id": "ENERGI1",
+            "tabel_id": "AFSTA3",
             "variable": [
               {
-                "kode": "AARSFORBRUG",
+                "kode": "ARBEJDSSTED",
                 "vaerdier": [
-                  "2"
+                  "000"
                 ]
               },
               {
-                "kode": "PRISDEFINITION",
+                "kode": "SOCIO",
                 "vaerdier": [
-                  "22"
+                  "05",
+                  "10",
+                  "15",
+                  "20",
+                  "25",
+                  "30",
+                  "35",
+                  "40"
                 ]
               },
               {
-                "kode": "ENERGIENHED",
+                "kode": "KOEN",
                 "vaerdier": [
-                  "KWH"
+                  "TOT"
+                ]
+              },
+              {
+                "kode": "PENDAFST",
+                "vaerdier": [
+                  "000",
+                  "010",
+                  "020",
+                  "030",
+                  "040",
+                  "045",
+                  "050",
+                  "060",
+                  "070",
+                  "080"
                 ]
               },
               {
                 "kode": "Tid",
                 "vaerdier": [
-                  "(1)"
+                  "2023"
                 ]
               }
             ]
@@ -729,227 +923,13 @@
         }
       ],
       "tokens": {
-        "input": 14760,
-        "output": 623,
-        "total": 15383
+        "input": 30546,
+        "output": 1068,
+        "total": 31614
       },
-      "duration_seconds": 27.747322,
-      "answer": "**Elpris for husholdninger (2025, 1. halvår):**\n\nFor et typisk husholdningsforbrug på 1,0-2,4 MWh om året er elprisen:\n- **2,80 kr. pr. kWh** (inkl. afgifter og moms)\n\nDette er den samlede pris, som forbrugeren betaler, inklusiv energipris, transmission, distribution, afgifter og moms.\n\n**Kilde:** Danmarks Statistik, tabel ENERGI1 (2025H1)\n\nBemærk at denne pris er et halvårsgennemsnit. De faktiske elpriser kan variere betydeligt fra time til time afhængigt af markedsforholdene. Hvis du ønsker priser for andre forbrugsniveauer eller kun energiselskabets pris (uden afgifter), så sig endelig til!",
-      "timestamp": "2025-12-06T11:50:26.950157"
-    },
-    {
-      "idx": 11,
-      "question": "Hvor meget affald producerer Danmark?",
-      "success": true,
-      "error": null,
-      "iterations": 5,
-      "tool_calls": 4,
-      "tool_call_details": [
-        {
-          "tool": "soeg_tabeller",
-          "input": {
-            "soegeord": "affald"
-          }
-        },
-        {
-          "tool": "hent_tabel_info",
-          "input": {
-            "tabel_id": "AFFALD01"
-          }
-        },
-        {
-          "tool": "hent_data",
-          "input": {
-            "tabel_id": "AFFALD01",
-            "variable": [
-              {
-                "kode": "ERHVERV",
-                "vaerdier": [
-                  "ETOT"
-                ]
-              },
-              {
-                "kode": "AFFFRAK",
-                "vaerdier": [
-                  "TOTAFFALD"
-                ]
-              },
-              {
-                "kode": "Tid",
-                "vaerdier": [
-                  "(1)"
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "tool": "hent_data",
-          "input": {
-            "tabel_id": "AFFALD01",
-            "variable": [
-              {
-                "kode": "ERHVERV",
-                "vaerdier": [
-                  "ETOT"
-                ]
-              },
-              {
-                "kode": "AFFFRAK",
-                "vaerdier": [
-                  "TOTAFFALDX"
-                ]
-              },
-              {
-                "kode": "Tid",
-                "vaerdier": [
-                  "(1)"
-                ]
-              }
-            ]
-          }
-        }
-      ],
-      "tokens": {
-        "input": 32972,
-        "output": 717,
-        "total": 33689
-      },
-      "duration_seconds": 75.880558,
-      "answer": "## Danmarks affaldsproduktion i 2023\n\nDanmark producerede i **2023** i alt:\n\n- **21,1 millioner tons affald** (inkl. jord)\n- **12,5 millioner tons affald** (ekskl. jord)\n\nForskellen på ca. 8,6 millioner tons udgøres af jord, primært fra bygge- og anlægsaktiviteter.\n\nAffaldet kommer fra både erhvervslivet (industri, byggeri, landbrug mv.) og husholdninger.\n\n---\n\n**Kilde:** Danmarks Statistik, tabel AFFALD01 (Affaldsproduktion), 2023\n\nVil du vide mere om, hvordan affaldet fordeler sig på forskellige typer (fx madaffald, plast, papir) eller hvilke brancher der producerer mest affald?",
-      "timestamp": "2025-12-06T11:50:54.702478"
-    },
-    {
-      "idx": 12,
-      "question": "Hvor mange svin er der i Danmark?",
-      "success": true,
-      "error": null,
-      "iterations": 4,
-      "tool_calls": 3,
-      "tool_call_details": [
-        {
-          "tool": "soeg_tabeller",
-          "input": {
-            "soegeord": "svin"
-          }
-        },
-        {
-          "tool": "hent_tabel_info",
-          "input": {
-            "tabel_id": "SVIN"
-          }
-        },
-        {
-          "tool": "hent_data",
-          "input": {
-            "tabel_id": "SVIN",
-            "variable": [
-              {
-                "kode": "TYPE",
-                "vaerdier": [
-                  "D29"
-                ]
-              },
-              {
-                "kode": "Tid",
-                "vaerdier": [
-                  "(1)"
-                ]
-              }
-            ]
-          }
-        }
-      ],
-      "tokens": {
-        "input": 14128,
-        "output": 409,
-        "total": 14537
-      },
-      "duration_seconds": 17.496353,
-      "answer": "**Der er 12.015.000 svin i Danmark** pr. 1. januar i 4. kvartal 2025 (det seneste tilgængelige tal).\n\nDet vil sige, at der er mere end dobbelt så mange svin som mennesker i Danmark! 🐷\n\n**Kilde:** Danmarks Statistik, tabel SVIN (Svinebestanden den 1. i kvartalet), 2025K4",
-      "timestamp": "2025-12-06T11:52:10.590771"
-    },
-    {
-      "idx": 13,
-      "question": "Hvad eksporterer Danmark mest af?",
-      "success": true,
-      "error": null,
-      "iterations": 4,
-      "tool_calls": 3,
-      "tool_call_details": [
-        {
-          "tool": "soeg_tabeller",
-          "input": {
-            "soegeord": "eksport"
-          }
-        },
-        {
-          "tool": "hent_tabel_info",
-          "input": {
-            "tabel_id": "UHM"
-          }
-        },
-        {
-          "tool": "hent_data",
-          "input": {
-            "tabel_id": "UHM",
-            "variable": [
-              {
-                "kode": "POST",
-                "vaerdier": [
-                  "1.A.A.1.0-4X2-3",
-                  "1.A.A.1.2",
-                  "1.A.A.1.3",
-                  "1.A.A.1.5",
-                  "1.A.A.1.6",
-                  "1.A.A.1.7X78-79",
-                  "1.A.A.1.78-79",
-                  "1.A.A.1.SOGF",
-                  "1.A.A.1.8-9"
-                ]
-              },
-              {
-                "kode": "INDUD",
-                "vaerdier": [
-                  "2"
-                ]
-              },
-              {
-                "kode": "LAND",
-                "vaerdier": [
-                  "W1"
-                ]
-              },
-              {
-                "kode": "ENHED",
-                "vaerdier": [
-                  "93"
-                ]
-              },
-              {
-                "kode": "SÆSON",
-                "vaerdier": [
-                  "1"
-                ]
-              },
-              {
-                "kode": "Tid",
-                "vaerdier": [
-                  "(1)"
-                ]
-              }
-            ]
-          }
-        }
-      ],
-      "tokens": {
-        "input": 21956,
-        "output": 909,
-        "total": 22865
-      },
-      "duration_seconds": 31.224453,
-      "answer": "Perfekt! Baseret på de seneste data fra september 2025 kan jeg nu svare på dit spørgsmål:\n\n## Danmarks største eksportvarer\n\n**Danmark eksporterer mest af kemikalier og kemiske produkter** - langt det største eksportsegment.\n\nHer er de største eksportkategorier (september 2025):\n\n1. **Kemikalier og kemiske produkter**: 20.870 mio. kr.\n   - Dette inkluderer især medicin (Danmark er verdenskendt for medicinalindustrien med virksomheder som Novo Nordisk)\n\n2. **Maskiner (undtagen transportmidler)**: 17.435 mio. kr.\n   - Industrielt udstyr, vindmøller, pumper mv.\n\n3. **Næringsmidler, drikkevarer og tobak**: 14.498 mio. kr.\n   - Især svinekød, mejeriprodukter, fisk og fødevarer\n\n4. **Færdigvarer og andre varer**: 13.329 mio. kr.\n   - Møbler, tøj, legetøj mv.\n\n5. **Forarbejdede varer (primært halvfabrikata)**: 7.527 mio. kr.\n\nKemiske produkter (især medicin) udgør altså den klart største eksportsektor og er en hjørnesten i dansk eksport.\n\n**Kilde:** Tabel UHM (Udenrigshandel månedlig), Danmarks Statistik, september 2025",
-      "timestamp": "2025-12-06T11:52:28.094548"
+      "duration_seconds": 43.496522,
+      "answer": "Perfekt! Nu har jeg detaljerede data om pendling i Danmark. Lad mig analysere og sammenfatte:\n\n## Pendling til arbejde i Danmark\n\n**I 2023 var der 3.112.462 beskæftigede personer i alt** (ultimo november).\n\n### Fordeling efter pendlingsafstand:\n\n- **Ingen pendling** (bor og arbejder samme sted): 181.949 personer (5,8%)\n- **Indtil 5 km**: 877.155 personer (28,2%)\n- **5-10 km**: 564.790 personer (18,1%)\n- **10-20 km**: 578.676 personer (18,6%)\n- **20-30 km**: 321.189 personer (10,3%)\n- **30-40 km**: 185.998 personer (6,0%)\n- **40-50 km**: 114.419 personer (3,7%)\n- **Over 50 km**: 283.726 personer (9,1%)\n- **Ikke beregnet**: 4.560 personer (0,1%)\n\n### Hovedresultater:\n\n🚗 **Cirka 2,93 millioner danskere pendler til arbejde** - det vil sige, at 94% af de beskæftigede arbejder på et andet sted end de bor.\n\n📍 **Næsten halvdelen (46,3%) pendler under 10 km** til arbejde\n\n🛣️ **Omkring 283.700 personer (9,1%) er langpendlere** med over 50 km til arbejde\n\nDe beskæftigede med længst pendlingsafstand er typisk lønmodtagere på højeste niveau og lønmodtagere med ledelsesarbejde, hvor der er større andele med lange afstande til arbejde.\n\n**Kilde:** Danmarks Statistik, tabel AFSTA3 (Beskæftigede ultimo november 2023)",
+      "timestamp": "2025-12-06T12:05:55.658034"
     }
   ]
 }

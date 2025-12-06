@@ -3,7 +3,7 @@
  * 
  * Features:
  * - Streaming via Server-Sent Events (SSE)
- * - Live tool-kald visning
+ * - Live tool-kald visning med narrative beskeder
  * - Markdown rendering
  * - Samtalehukommelse (max 3 udvekslinger)
  */
@@ -15,6 +15,9 @@ const sendBtn = document.getElementById('send-btn');
 
 // Generer unik session-ID for denne browser-session
 const sessionId = 'session_' + Math.random().toString(36).substring(2, 15);
+
+// Track tool calls for narrative context
+let toolCallCount = 0;
 
 // Configure marked for safe rendering
 marked.setOptions({
@@ -30,7 +33,7 @@ function renderMarkdown(text) {
 }
 
 /**
- * Format tool arguments for display
+ * Format tool arguments for display (fallback)
  */
 function formatToolArgs(input) {
     if (!input) return '';
@@ -53,15 +56,76 @@ function formatToolArgs(input) {
 }
 
 /**
- * Create a tool call element
+ * Generate a friendly, narrative message for a tool call
  */
-function createToolCallElement(tool, input) {
+function getToolNarrative(tool, input, callNumber) {
+    switch (tool) {
+        case 'soeg_tabeller':
+            const soegeord = input.soegeord || '';
+            // Vary the message based on whether it's the first search or a follow-up
+            if (callNumber === 1) {
+                return {
+                    icon: '🔍',
+                    message: `Søger efter tabeller om "${soegeord}"`,
+                    detail: `i Danmarks Statistiks database`
+                };
+            } else {
+                return {
+                    icon: '🔍',
+                    message: `Prøver at søge på "${soegeord}"`,
+                    detail: `for at finde bedre match`
+                };
+            }
+        
+        case 'hent_tabel_info':
+            const tabelId = input.tabel_id || '';
+            return {
+                icon: '📋',
+                message: `Undersøger tabel ${tabelId}`,
+                detail: `henter variable og gyldige værdier`
+            };
+        
+        case 'hent_data':
+            const dataTabeId = input.tabel_id || '';
+            const hasFilters = input.variable && input.variable.length > 0;
+            if (hasFilters) {
+                // Try to make a nice summary of filters
+                const filterSummary = input.variable.map(v => v.kode).join(', ');
+                return {
+                    icon: '📊',
+                    message: `Henter data fra ${dataTabeId}`,
+                    detail: `filtrerer på: ${filterSummary}`
+                };
+            }
+            return {
+                icon: '📊',
+                message: `Henter seneste data fra ${dataTabeId}`,
+                detail: `fra Danmarks Statistik API`
+            };
+        
+        default:
+            return {
+                icon: '🔧',
+                message: `${tool}`,
+                detail: formatToolArgs(input)
+            };
+    }
+}
+
+/**
+ * Create a tool call element with narrative styling
+ */
+function createToolCallElement(tool, input, callNumber) {
+    const narrative = getToolNarrative(tool, input, callNumber);
+    
     const toolDiv = document.createElement('div');
     toolDiv.className = 'tool-call';
     toolDiv.innerHTML = `
-        <span class="tool-icon">🔧</span>
-        <span class="tool-name">${tool}</span>
-        <span class="tool-args">(${formatToolArgs(input)})</span>
+        <span class="tool-icon">${narrative.icon}</span>
+        <div class="tool-content">
+            <span class="tool-message">${narrative.message}</span>
+            <span class="tool-detail">${narrative.detail}</span>
+        </div>
     `;
     return toolDiv;
 }
@@ -82,8 +146,8 @@ function addMessage(content, type, options = {}) {
         toolsDiv.className = 'tool-calls';
         if (isStreaming) toolsDiv.id = 'streaming-tools';
         
-        toolCalls.forEach(tool => {
-            toolsDiv.appendChild(createToolCallElement(tool.tool, tool.input));
+        toolCalls.forEach((tool, idx) => {
+            toolsDiv.appendChild(createToolCallElement(tool.tool, tool.input, idx + 1));
         });
         
         if (toolCalls.length > 0 || isStreaming) {
@@ -102,7 +166,7 @@ function addMessage(content, type, options = {}) {
     }
     
     if (isStreaming && !content) {
-        contentDiv.innerHTML = '<span class="typing-indicator">Agenten arbejder<span class="dots"><span>.</span><span>.</span><span>.</span></span></span>';
+        contentDiv.innerHTML = '<span class="typing-indicator">Analyserer dit spørgsmål<span class="dots"><span>.</span><span>.</span><span>.</span></span></span>';
     }
     
     messageDiv.appendChild(contentDiv);
@@ -125,6 +189,8 @@ function addMessage(content, type, options = {}) {
  * Add a tool call to the streaming message
  */
 function addStreamingToolCall(tool, input) {
+    toolCallCount++;
+    
     let toolsDiv = document.getElementById('streaming-tools');
     
     if (!toolsDiv) {
@@ -138,9 +204,16 @@ function addStreamingToolCall(tool, input) {
     }
     
     if (toolsDiv) {
-        const toolEl = createToolCallElement(tool, input);
+        const toolEl = createToolCallElement(tool, input, toolCallCount);
         toolEl.classList.add('tool-call-animate');
         toolsDiv.appendChild(toolEl);
+        
+        // Update the typing indicator to show we're working
+        const typingIndicator = document.querySelector('.typing-indicator');
+        if (typingIndicator) {
+            typingIndicator.innerHTML = 'Arbejder<span class="dots"><span>.</span><span>.</span><span>.</span></span>';
+        }
+        
         messagesContainer.scrollTop = messagesContainer.scrollHeight;
     }
 }
@@ -192,6 +265,11 @@ function finalizeStreamingMessage(result) {
 function setLoading(isLoading) {
     messageInput.disabled = isLoading;
     sendBtn.disabled = isLoading;
+    
+    // Reset tool call counter when starting new query
+    if (isLoading) {
+        toolCallCount = 0;
+    }
     
     const btnText = sendBtn.querySelector('.btn-text');
     const btnLoading = sendBtn.querySelector('.btn-loading');
