@@ -84,13 +84,13 @@ def soeg_tabeller(soegeord: str) -> dict:
     
     # Tjek først om vi har direkte hints for søgeordet
     soegeord_lower = soegeord.lower().strip()
+    soegeord_list = soegeord_lower.split()
     hint_tabeller = []
     for hint_key, tabel_ids in hints.get("søgetips", {}).items():
-        if hint_key in soegeord_lower or soegeord_lower in hint_key:
+        # Match på hele ord (case-insensitive) for at undgå at "bil" matcher "stabilitet"
+        hint_key_lower = hint_key.lower()
+        if hint_key_lower == soegeord_lower or hint_key_lower in soegeord_list:
             hint_tabeller.extend(tabel_ids)
-    
-    # Søg i alle ord i søgestrengen
-    soegeord_list = soegeord_lower.split()
     
     matches = []
     
@@ -107,7 +107,7 @@ def soeg_tabeller(soegeord: str) -> dict:
                     "anbefalet": True
                 })
     
-    # Derefter søg i tabel-navne
+    # Derefter søg i tabel-navne og variables
     for t in tabeller:
         # Skip hvis allerede tilføjet via hints
         if any(m["id"] == t["id"] for m in matches):
@@ -115,9 +115,10 @@ def soeg_tabeller(soegeord: str) -> dict:
             
         text_lower = t.get("text", "").lower()
         tabel_id_lower = t.get("id", "").lower()
+        variables_lower = " ".join(t.get("variables", [])).lower()
         
-        # Match hvis MINDST ÉT søgeord findes i teksten eller ID
-        if any(word in text_lower or word in tabel_id_lower for word in soegeord_list):
+        # Match hvis MINDST ÉT søgeord findes i teksten, ID eller variables
+        if any(word in text_lower or word in tabel_id_lower or word in variables_lower for word in soegeord_list):
             matches.append({
                 "id": t["id"], 
                 "navn": t["text"],
@@ -159,19 +160,37 @@ def hent_tabel_info(tabel_id: str) -> dict:
         return result
     response = result
     
+    if response.status_code == 400:
+        return {"status": "error", "besked": f"Tabel '{tabel_id}' findes ikke eller er ugyldig. Brug soeg_tabeller() for at finde korrekt ID."}
+    if response.status_code == 404:
+        return {"status": "error", "besked": f"Tabel '{tabel_id}' findes ikke. Brug soeg_tabeller() for at finde korrekt ID."}
     if response.status_code != 200:
         return {"status": "error", "besked": f"API fejl: {response.status_code}"}
     
     info = response.json()
     
-    # Simplificer output
+    # Simplificer output - inkluder ALLE værdier så Claude kan søge i dem
     variable = []
     for v in info.get("variables", []):
-        variable.append({
-            "kode": v["id"],
-            "navn": v["text"],
-            "værdier_eksempel": [val["id"] for val in v.get("values", [])[:5]]
-        })
+        values = v.get("values", [])
+        
+        # For variable med mange værdier (fx lande), lav en søgbar liste
+        if len(values) > 20:
+            # Giv et par eksempler + søgbar tekst-liste
+            variable.append({
+                "kode": v["id"],
+                "navn": v["text"],
+                "antal_værdier": len(values),
+                "værdier_eksempel": [f"{val['id']}={val['text']}" for val in values[:10]],
+                "alle_værdier": {val["text"].lower(): val["id"] for val in values}
+            })
+        else:
+            # For få værdier, vis alle direkte
+            variable.append({
+                "kode": v["id"],
+                "navn": v["text"],
+                "værdier": [f"{val['id']}={val['text']}" for val in values]
+            })
     
     return {
         "status": "success",
@@ -217,6 +236,10 @@ def hent_data(tabel_id: str, variable: list = None) -> dict:
         return result
     response = result
     
+    if response.status_code == 400:
+        return {"status": "error", "besked": f"Ugyldige variable for tabel '{tabel_id}'. Kald hent_tabel_info() først for at se gyldige koder."}
+    if response.status_code == 404:
+        return {"status": "error", "besked": f"Tabel '{tabel_id}' findes ikke. Brug soeg_tabeller() for at finde korrekt ID."}
     if response.status_code != 200:
         return {"status": "error", "besked": f"API fejl: {response.status_code}"}
     

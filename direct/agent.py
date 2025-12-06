@@ -227,7 +227,7 @@ Hvis du refererer til noget fra tidligere, så stil gerne spørgsmålet igen."""
                 messages.append({"role": "user", "content": tool_results})
         
         return self._make_result(
-            "Max iterationer nået.", iteration, tool_kald,
+            "Max iterationer nået. Det er ikke gratis at spørge Anthropics A.I. Jeg var ikke god nok til at kunne besvare spørgsmålet på det givne antal iterationer.", iteration, tool_kald,
             total_input_tokens, total_output_tokens
         )
     
