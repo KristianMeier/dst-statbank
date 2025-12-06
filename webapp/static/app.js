@@ -268,7 +268,18 @@ chatForm.addEventListener('submit', async (e) => {
         if (streamingMsg) {
             const contentDiv = streamingMsg.querySelector('.message-content');
             if (contentDiv) {
-                contentDiv.innerHTML = '<span class="error-message">Beklager, der opstod en fejl. Prøv igen.</span>';
+                // Determine error type for styling
+                const isTimeout = error.message.toLowerCase().includes('timeout') || 
+                                  error.message.toLowerCase().includes('forbindelse');
+                const errorClass = isTimeout ? 'api-error api-error-timeout' : 'api-error';
+                const icon = isTimeout ? '⏱️' : '⚠️';
+                
+                contentDiv.innerHTML = `
+                    <div class="${errorClass}">
+                        <span class="error-icon">${icon}</span>
+                        <strong>Ups!</strong> ${error.message || 'Der opstod en fejl. Prøv igen.'}
+                    </div>
+                `;
             }
             streamingMsg.removeAttribute('id');
         }

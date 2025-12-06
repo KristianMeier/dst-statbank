@@ -219,6 +219,32 @@ main {
     font-style: italic;
 }
 
+/* API Error callout */
+.api-error {
+    background: linear-gradient(135deg, #fed7d7 0%, #feb2b2 100%);
+    border-left: 4px solid #e53e3e;
+    padding: 1rem 1.25rem;
+    margin: 0.75rem 0;
+    border-radius: 0 12px 12px 0;
+    color: #742a2a;
+}
+
+.api-error .error-icon {
+    font-size: 1.2rem;
+    margin-right: 0.5rem;
+}
+
+.api-error-timeout {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-left: 4px solid #d97706;
+    color: #92400e;
+}
+
+.api-error a {
+    color: #744210;
+    text-decoration: underline;
+}
+
 /* Chat form */
 .chat-form {
     display: flex;
