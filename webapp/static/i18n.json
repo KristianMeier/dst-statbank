@@ -1,0 +1,34 @@
+{
+  "thinking": {
+    "initial": "Tænker over passende søgeord",
+    "done": "Tænker over passende søgeord ✓"
+  },
+  "messages": {
+    "thinker": "Tænker over passende søgeord",
+    "metadata": "Søger i API metadata https://api.statbank.dk/v1/tables for at lære om kolonner og indhold i de +2000 tabeller",
+    "search-word": "Jeg søger efter \"{soegeord}\"",
+    "nothing-found": "\"{soegeord}\" gav mig ikke lige noget",
+    "found-table": "Jeg har fundet tabellen {tabel_id} ✅. Jeg undersøger dens indhold https://api.statbank.dk/v1/tableinfo",
+    "getting-data": "Henter data fra {tabel_id} i https://api.statbank.dk/v1/data",
+    "api-no-answer": "API'et svarer ikke. Prøv igen om lidt.",
+    "no-result": "Jeg blev lavet d. 6. december 2025 og er meget uerfaren til at søge. Kan du hjælpe mig lidt på vej med en omformulering af spørgsmålet?"
+  },
+  "tools": {
+    "soeg_tabeller": "Søger i API metadata efter \"{soegeord}\" – finder relevante tabeller",
+    "hent_tabel_info": "Henter struktur for tabel {tabel_id} – undersøger variable og værdier",
+    "hent_data": "Henter data fra {tabel_id} fra kolonnerne: {kolonner}",
+    "default": "{tool}"
+  },
+  "errors": {
+    "timeout": "Forbindelse mistet",
+    "generic": "Der opstod en fejl. Prøv igen.",
+    "prefix": "Ups!"
+  },
+  "meta": {
+    "iteration": "iteration",
+    "iterations": "iterationer"
+  },
+  "config": {
+    "maxSearchAttempts": 5
+  }
+}

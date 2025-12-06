@@ -153,6 +153,8 @@ Hvis du refererer til noget fra tidligere, så stil gerne spørgsmålet igen."""
         messages.append({"role": "user", "content": spørgsmål})
         iteration = 0
         tool_kald = []
+        search_attempts = 0  # Tæller for soeg_tabeller kald
+        max_search_attempts = 5  # Max antal søgninger før vi beder om hjælp
         
         # Token tracking
         total_input_tokens = 0
@@ -202,6 +204,18 @@ Hvis du refererer til noget fra tidligere, så stil gerne spørgsmålet igen."""
                     if block.type == "tool_use":
                         tool_name = block.name
                         tool_input = block.input
+                        
+                        # Tæl søgeforsøg
+                        if tool_name == "soeg_tabeller":
+                            search_attempts += 1
+                            
+                            # Afbryd hvis vi har nået max søgninger
+                            if search_attempts >= max_search_attempts:
+                                no_result_msg = "Jeg blev lavet d. 6. december 2025 og er meget uerfaren til at søge. Kan du hjælpe mig lidt på vej med en omformulering af spørgsmålet?"
+                                return self._make_result(
+                                    no_result_msg, iteration, tool_kald,
+                                    total_input_tokens, total_output_tokens
+                                )
                         
                         tool_kald.append({"tool": tool_name, "input": tool_input})
                         

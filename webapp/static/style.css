@@ -150,10 +150,30 @@ main {
     font-size: 0.9em;
 }
 
-/* Tool-kald visning - NYT NARRATIVE DESIGN */
+/* Tool-kald visning - THOUGHT STREAM DESIGN */
 .tool-calls {
     max-width: 85%;
     margin-bottom: 0.75rem;
+}
+
+/* Thought steps - tankestrøm */
+.thought-step {
+    padding: 0.4rem 0;
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+.thought-step-animate {
+    animation: fadeInThought 0.3s ease-out;
+}
+
+@keyframes fadeInThought {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.thought-text {
+    color: #64748b;
 }
 
 .tool-call {
@@ -213,19 +233,15 @@ main {
     word-break: break-all;
 }
 
-/* Typing indicator */
-.typing-indicator {
-    color: #718096;
-    font-style: italic;
-}
-
-.typing-indicator .dots span {
+/* Typing indicator - bruges i thought-steps */
+.typing-indicator,
+.thought-step .dots span {
     animation: blink 1.4s infinite;
     animation-fill-mode: both;
 }
 
-.typing-indicator .dots span:nth-child(2) { animation-delay: 0.2s; }
-.typing-indicator .dots span:nth-child(3) { animation-delay: 0.4s; }
+.thought-step .dots span:nth-child(2) { animation-delay: 0.2s; }
+.thought-step .dots span:nth-child(3) { animation-delay: 0.4s; }
 
 @keyframes blink {
     0%, 80%, 100% { opacity: 0.3; }
