@@ -233,12 +233,8 @@ Hvis du refererer til noget fra tidligere, så stil gerne spørgsmålet igen."""
     
     def _make_result(self, svar: str, iterationer: int, tool_kald: list,
                      input_tokens: int, output_tokens: int) -> dict:
-        """Lav resultat-dict med token-info og pris."""
+        """Lav resultat-dict med token-info."""
         total_tokens = input_tokens + output_tokens
-        
-        # Pris: 20 DKK per 1 million tokens (gennemsnit input/output)
-        pris_per_million = 20.0
-        pris_dkk = (total_tokens / 1_000_000) * pris_per_million
         
         return {
             "svar": svar,
@@ -248,8 +244,7 @@ Hvis du refererer til noget fra tidligere, så stil gerne spørgsmålet igen."""
                 "input": input_tokens,
                 "output": output_tokens,
                 "total": total_tokens
-            },
-            "pris_dkk": round(pris_dkk, 4)
+            }
         }
 
 

@@ -177,8 +177,7 @@ class TestRunner:
                 "svar": f"FEJL: {str(e)}",
                 "iterationer": 0,
                 "tool_kald": [],
-                "tokens": {"input": 0, "output": 0, "total": 0},
-                "pris_dkk": 0
+                "tokens": {"input": 0, "output": 0, "total": 0}
             }
             success = False
             error = str(e)
@@ -192,7 +191,6 @@ class TestRunner:
         self.logger.info(f"  Tool-kald: {len(result['tool_kald'])}")
         self.logger.info(f"  Tid: {duration:.1f}s")
         self.logger.info(f"  Tokens: {result['tokens']['total']} (input: {result['tokens']['input']}, output: {result['tokens']['output']})")
-        self.logger.info(f"  Pris: {result['pris_dkk']:.4f} DKK")
         
         # Log tool-kald detaljer
         if result['tool_kald']:
@@ -222,7 +220,6 @@ class TestRunner:
             "tool_calls": len(result['tool_kald']),
             "tool_call_details": result['tool_kald'],
             "tokens": result['tokens'],
-            "price_dkk": result['pris_dkk'],
             "duration_seconds": duration,
             "answer": result['svar'],
             "timestamp": start_time.isoformat()
@@ -283,7 +280,6 @@ class TestRunner:
         avg_tool_calls = total_tool_calls / total if total > 0 else 0
         
         total_tokens = sum(r['tokens']['total'] for r in self.results)
-        total_price = sum(r['price_dkk'] for r in self.results)
         
         total_duration = sum(r['duration_seconds'] for r in self.results)
         avg_duration = total_duration / total if total > 0 else 0
@@ -300,7 +296,6 @@ class TestRunner:
         self.logger.info(f"Gennemsnit tool-kald: {avg_tool_calls:.2f}")
         self.logger.info("")
         self.logger.info(f"Total tokens: {total_tokens:,}")
-        self.logger.info(f"Total pris: {total_price:.4f} DKK")
         self.logger.info("")
         self.logger.info(f"Total tid: {total_duration:.1f}s ({total_duration/60:.1f} min)")
         self.logger.info(f"Gennemsnit tid pr. spørgsmål: {avg_duration:.1f}s")
@@ -360,7 +355,6 @@ class TestRunner:
             "successes": sum(1 for r in self.results if r['success']),
             "total_iterations": sum(r['iterations'] for r in self.results),
             "total_tokens": sum(r['tokens']['total'] for r in self.results),
-            "total_price_dkk": sum(r['price_dkk'] for r in self.results),
             "total_duration_seconds": sum(r['duration_seconds'] for r in self.results),
             "results": self.results
         }
