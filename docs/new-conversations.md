@@ -19,12 +19,6 @@
 "message-search-word"
 
 ## Agent
-"message-nothing-found"
-
-## Agent
-"message-search-word"
-
-## Agent
 "message-found-table":
 
 ## Agent

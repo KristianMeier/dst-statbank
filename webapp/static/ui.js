@@ -23,29 +23,6 @@ function renderMarkdown(text) {
 }
 
 /**
- * Format tool arguments for display (fallback)
- */
-function formatToolArgs(input) {
-    if (!input) return '';
-    
-    const parts = [];
-    for (const [key, value] of Object.entries(input)) {
-        let displayValue = value;
-        if (typeof value === 'string') {
-            displayValue = `"${value}"`;
-        } else if (Array.isArray(value)) {
-            displayValue = JSON.stringify(value).substring(0, 50);
-            if (JSON.stringify(value).length > 50) displayValue += '...';
-        } else if (typeof value === 'object') {
-            displayValue = JSON.stringify(value).substring(0, 50);
-            if (JSON.stringify(value).length > 50) displayValue += '...';
-        }
-        parts.push(`${key}: ${displayValue}`);
-    }
-    return parts.join(', ');
-}
-
-/**
  * Replace placeholders in message template
  */
 function formatMessage(template, data) {
@@ -55,34 +32,19 @@ function formatMessage(template, data) {
 }
 
 /**
- * Generate narrative for a tool call
- */
-function getToolNarrative(tool, input) {
-    const template = i18n?.tools?.[tool] || i18n?.tools?.default || tool;
-    
-    // Build data object for placeholders
-    const data = { tool, ...input };
-    
-    // Handle kolonner for hent_data
-    if (tool === 'hent_data' && input.variable && Array.isArray(input.variable)) {
-        data.kolonner = input.variable.map(v => v.kode).join(', ');
-    }
-    
-    return formatMessage(template, data);
-}
-
-/**
  * Create a thought step element
+ * Supports markdown in text (bold, links, etc.)
+ * @param {string} text - The text to display
+ * @param {boolean} isAnimating - Whether to show animation (spinner)
+ * @param {string} type - Type of thought: 'thinker', 'search', 'found', 'loading', 'nothing'
  */
-function createThoughtElement(text, isAnimating = false) {
+function createThoughtElement(text, isAnimating = false, type = 'search') {
     const div = document.createElement('div');
-    div.className = 'thought-step' + (isAnimating ? '' : ' thought-step-animate');
+    div.className = 'thought-step thought-' + type + (isAnimating ? '' : ' thought-step-done');
     
-    if (isAnimating) {
-        div.innerHTML = `<span class="thought-text">${text}<span class="dots"><span>.</span><span>.</span><span>.</span></span></span>`;
-    } else {
-        div.innerHTML = `<span class="thought-text">${text}</span>`;
-    }
+    // Parse markdown inline (for bold, links, etc.)
+    const parsedText = marked.parseInline(text);
+    div.innerHTML = `<span class="thought-text">${parsedText}</span>`;
     
     return div;
 }

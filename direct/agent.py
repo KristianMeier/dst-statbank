@@ -14,11 +14,33 @@ Kræver:
 
 import json
 import os
+import logging
+from datetime import datetime
 from anthropic import Anthropic
 from tools import TOOL_DEFINITIONS, TOOL_FUNCTIONS
 
 # API key: brug env var hvis tilgængelig (Replit), ellers fallback til hardcoded (lokal dev)
 API_KEY = os.environ.get("ANTHROPIC_API_KEY", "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")
+
+# Setup logging - both console and file
+log_dir = os.path.dirname(os.path.abspath(__file__))
+log_file = os.path.join(log_dir, 'agent.log')
+
+# Create file handler
+file_handler = logging.FileHandler(log_file, encoding='utf-8')
+file_handler.setLevel(logging.DEBUG)
+file_handler.setFormatter(logging.Formatter('%(asctime)s | %(levelname)-8s | %(message)s', datefmt='%Y-%m-%d %H:%M:%S'))
+
+# Create console handler
+console_handler = logging.StreamHandler()
+console_handler.setLevel(logging.INFO)
+console_handler.setFormatter(logging.Formatter('%(asctime)s | %(levelname)-8s | %(message)s', datefmt='%H:%M:%S'))
+
+# Setup logger
+logger = logging.getLogger("DST-Agent")
+logger.setLevel(logging.DEBUG)
+logger.addHandler(file_handler)
+logger.addHandler(console_handler)
 
 
 class StatistikAgent:
@@ -41,23 +63,14 @@ Du har adgang til følgende tools:
 - hent_tabel_info(tabel_id): Hent metadata om en tabel (variable og gyldige værdier)
 - hent_data(tabel_id, variable): Hent data fra en tabel
 
-## VIGTIG ARBEJDSGANG
+## VIGTIG ARBEJDSGANG - FØLG DENNE RÆKKEFØLGE!
 
-1. **ALTID kald hent_tabel_info FØR hent_data** for at finde de korrekte variabelkoder
-2. Brug soeg_tabeller hvis du ikke kender tabel-ID'et
-3. Læs variabelkoderne fra hent_tabel_info - brug de PRÆCISE koder (fx "000" for hele landet, ikke "Hele landet")
-4. Kald hent_data med de korrekte koder
+1. **ALTID START MED soeg_tabeller** - søg efter relevante tabeller med et passende søgeord
+2. Kald derefter hent_tabel_info for at finde de korrekte variabelkoder
+3. Kald til sidst hent_data med de korrekte koder
 
-## VIGTIGE TABELLER
-
-| Tabel | Indhold | Nøglevariable |
-|-------|---------|---------------|
-| FOLK1A | Befolkningstal (kvartal) | OMRÅDE, KØN, ALDER, TID |
-| FOLK1AM | Befolkningstal (måned) | OMRÅDE, KØN, ALDER, TID |
-| BY1 | Befolkning pr. by/kommune | BYER, ALDER, KØN, TID |
-| PRIS111 | Forbrugerprisindeks/inflation | VAREGR, ENHED, TID |
-| NAN1 | BNP og nationalregnskab | TRANSAKT, PRISENHED, TID |
-| AUL01 | Arbejdsløshed | OMRÅDE, YDELSESTYPE, ALDER, KØN, TID |
+**DU SKAL ALTID SØGE FØRST!** Også selvom du tror du kender tabel-ID'et.
+Søgningen er hurtig (lokal cache) og viser brugeren at du arbejder.
 
 ## VARIABLE SYNTAKS
 
@@ -143,6 +156,11 @@ Hvis du refererer til noget fra tidligere, så stil gerne spørgsmålet igen."""
             historik: Liste af tidligere beskeder [{"role": "user"/"assistant", "content": "..."}]
         """
         
+        # Log start
+        logger.info("=" * 60)
+        logger.info(f"NY FORESPØRGSEL: {spørgsmål}")
+        logger.info("=" * 60)
+        
         if verbose:
             print(f"\n{'='*60}")
             print(f"SPØRGSMÅL: {spørgsmål}")
@@ -163,6 +181,7 @@ Hvis du refererer til noget fra tidligere, så stil gerne spørgsmålet igen."""
         while iteration < self.max_iterations:
             iteration += 1
             
+            logger.debug(f"--- Iteration {iteration} ---")
             if verbose:
                 print(f"--- Iteration {iteration} ---")
             
@@ -178,7 +197,9 @@ Hvis du refererer til noget fra tidligere, så stil gerne spørgsmålet igen."""
             if hasattr(response, 'usage'):
                 total_input_tokens += response.usage.input_tokens
                 total_output_tokens += response.usage.output_tokens
+                logger.debug(f"Tokens denne iteration: input={response.usage.input_tokens}, output={response.usage.output_tokens}")
             
+            logger.debug(f"LLM beslutning: {response.stop_reason}")
             if verbose:
                 print(f"Claude beslutter: {response.stop_reason}")
             
@@ -186,6 +207,8 @@ Hvis du refererer til noget fra tidligere, så stil gerne spørgsmålet igen."""
             if response.stop_reason == "end_turn":
                 for block in response.content:
                     if hasattr(block, "text"):
+                        logger.info(f"SVAR GENERERET ({len(block.text)} tegn)")
+                        logger.debug(f"Svar: {block.text[:200]}...")
                         return self._make_result(
                             block.text, iteration, tool_kald,
                             total_input_tokens, total_output_tokens
@@ -205,12 +228,18 @@ Hvis du refererer til noget fra tidligere, så stil gerne spørgsmålet igen."""
                         tool_name = block.name
                         tool_input = block.input
                         
+                        # Log tool-kald
+                        logger.info(f"TOOL CALL: {tool_name}")
+                        logger.info(f"  Input: {json.dumps(tool_input, ensure_ascii=False)}")
+                        
                         # Tæl søgeforsøg
                         if tool_name == "soeg_tabeller":
                             search_attempts += 1
+                            logger.debug(f"  Søgeforsøg #{search_attempts}")
                             
                             # Afbryd hvis vi har nået max søgninger
                             if search_attempts >= max_search_attempts:
+                                logger.warning(f"Max søgeforsøg nået ({max_search_attempts})")
                                 no_result_msg = "Jeg blev lavet d. 6. december 2025 og er meget uerfaren til at søge. Kan du hjælpe mig lidt på vej med en omformulering af spørgsmålet?"
                                 return self._make_result(
                                     no_result_msg, iteration, tool_kald,
@@ -229,8 +258,10 @@ Hvis du refererer til noget fra tidligere, så stil gerne spørgsmålet igen."""
                         # Kald tool
                         if tool_name in TOOL_FUNCTIONS:
                             result = TOOL_FUNCTIONS[tool_name](**tool_input)
+                            logger.debug(f"  Tool resultat: {json.dumps(result, ensure_ascii=False)[:200]}...")
                         else:
                             result = {"error": f"Ukendt tool: {tool_name}"}
+                            logger.error(f"  Ukendt tool: {tool_name}")
                         
                         tool_results.append({
                             "type": "tool_result",
@@ -240,6 +271,7 @@ Hvis du refererer til noget fra tidligere, så stil gerne spørgsmålet igen."""
                 
                 messages.append({"role": "user", "content": tool_results})
         
+        logger.warning(f"Max iterationer nået ({self.max_iterations})")
         return self._make_result(
             "Max iterationer nået. Det er ikke gratis at spørge Anthropics A.I. Jeg var ikke god nok til at kunne besvare spørgsmålet på det givne antal iterationer.", iteration, tool_kald,
             total_input_tokens, total_output_tokens
@@ -249,6 +281,9 @@ Hvis du refererer til noget fra tidligere, så stil gerne spørgsmålet igen."""
                      input_tokens: int, output_tokens: int) -> dict:
         """Lav resultat-dict med token-info."""
         total_tokens = input_tokens + output_tokens
+        
+        logger.info(f"FÆRDIG: {iterationer} iterationer, {len(tool_kald)} tool-kald, {total_tokens} tokens")
+        logger.info("-" * 60)
         
         return {
             "svar": svar,

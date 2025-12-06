@@ -3,7 +3,7 @@
  * 
  * Features:
  * - Streaming via Server-Sent Events (SSE)
- * - Live tool-kald visning med narrative beskeder
+ * - Intelligent thought-stream: viser agentens tankeproces
  * - Markdown rendering
  * - Samtalehukommelse (max 3 udvekslinger)
  */
@@ -16,7 +16,8 @@ const sendBtn = document.getElementById('send-btn');
 
 // Session og state
 const sessionId = 'session_' + Math.random().toString(36).substring(2, 15);
-let toolCallCount = 0;
+let lastSearchWord = null;  // Tracker sidste søgeord for nothing-found logik
+let hasShownSearch = false; // Tracker om vi har vist en søgning
 
 // Configure marked for safe rendering
 marked.setOptions({
@@ -36,11 +37,16 @@ async function init() {
  * Add a message to the chat
  */
 function addMessage(content, type, options = {}) {
-    const { iterations = null, isStreaming = false } = options;
+    const { isStreaming = false } = options;
     
     const messageDiv = document.createElement('div');
     messageDiv.className = `message ${type}`;
     if (isStreaming) messageDiv.id = 'streaming-message';
+    
+    // Thought container (for tool steps)
+    const thoughtContainer = document.createElement('div');
+    thoughtContainer.className = 'thought-container';
+    messageDiv.appendChild(thoughtContainer);
     
     // Message content
     const contentDiv = document.createElement('div');
@@ -53,23 +59,23 @@ function addMessage(content, type, options = {}) {
     }
     
     if (isStreaming && !content) {
-        // Tilføj "Tænker" som permanent thought element
-        const thinkingText = i18n?.thinking?.initial || 'Tænker over passende søgeord';
-        const thinkingDiv = createThoughtElement(thinkingText, true);
-        thinkingDiv.id = 'thinking-step';
-        messageDiv.appendChild(thinkingDiv);
+        // Tilføj "Tænker" som første thought element
+        const thinkerText = i18n?.messages?.thinker || 'Tænker...';
+        const thinkerDiv = createThoughtElement(thinkerText, false, 'thinker');
+        thoughtContainer.appendChild(thinkerDiv);
+        
+        // Tilføj standalone spinner under thought container
+        const spinnerDiv = document.createElement('div');
+        spinnerDiv.className = 'standalone-spinner';
+        spinnerDiv.id = 'active-spinner';
+        spinnerDiv.innerHTML = '<span class="spinner-circle"></span>';
+        messageDiv.appendChild(spinnerDiv);
+        
+        // Skjul content div indtil vi har indhold
+        contentDiv.style.display = 'none';
     }
     
     messageDiv.appendChild(contentDiv);
-    
-    // Iterations badge
-    if (iterations) {
-        const iterDiv = document.createElement('div');
-        iterDiv.className = 'iterations';
-        iterDiv.textContent = `${iterations} iteration${iterations > 1 ? 'er' : ''}`;
-        messageDiv.appendChild(iterDiv);
-    }
-    
     messagesContainer.appendChild(messageDiv);
     messagesContainer.scrollTop = messagesContainer.scrollHeight;
     
@@ -77,33 +83,100 @@ function addMessage(content, type, options = {}) {
 }
 
 /**
- * Add a tool call to the streaming message
+ * Add a thought step to the streaming message
+ * @param {string} type - 'thinker', 'search', 'found', 'loading', 'nothing'
  */
-function addStreamingToolCall(tool, input) {
-    toolCallCount++;
+function addThoughtStep(text, isAnimating = false, type = 'search') {
+    const streamingMsg = document.getElementById('streaming-message');
+    if (!streamingMsg) return null;
     
+    const thoughtContainer = streamingMsg.querySelector('.thought-container');
+    if (!thoughtContainer) return null;
+    
+    const thoughtDiv = createThoughtElement(text, isAnimating, type);
+    thoughtContainer.appendChild(thoughtDiv);
+    
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    return thoughtDiv;
+}
+
+/**
+ * Stop thinker animation - ikke længere nødvendig med standalone spinner
+ */
+function stopThinkerAnimation() {
+    // Spinner er nu separat - denne funktion er kun for bagudkompatibilitet
+}
+
+/**
+ * Handle tool call - viser intelligent thought stream
+ */
+function handleToolCall(tool, input) {
     const streamingMsg = document.getElementById('streaming-message');
     if (!streamingMsg) return;
     
-    // Stop tænke-animationen og marker som færdig
-    const thinkingStep = document.getElementById('thinking-step');
-    if (thinkingStep) {
-        thinkingStep.removeAttribute('id');
-        const doneText = i18n?.thinking?.done || 'Tænker over passende søgeord ✓';
-        thinkingStep.querySelector('.thought-text').innerHTML = doneText;
+    // Stop thinker animation ved første tool call
+    stopThinkerAnimation();
+    
+    if (tool === 'soeg_tabeller') {
+        const soegeord = input.soegeord || '';
+        
+        // Hvis vi havde et tidligere søgeord, vis "nothing-found" for det
+        if (lastSearchWord !== null) {
+            const nothingFoundText = formatMessage(
+                i18n?.messages?.['nothing-found'] || '"{soegeord}" gav mig ikke lige noget',
+                { soegeord: lastSearchWord }
+            );
+            addThoughtStep(nothingFoundText, false, 'nothing');
+        }
+        
+        // Vis det nye søgeord
+        const searchText = formatMessage(
+            i18n?.messages?.['search-word'] || 'Søger efter "{soegeord}"',
+            { soegeord }
+        );
+        addThoughtStep(searchText, true, 'search');
+        
+        // Gem dette søgeord til næste gang
+        lastSearchWord = soegeord;
+        hasShownSearch = true;
+        
+    } else if (tool === 'hent_tabel_info') {
+        // hent_tabel_info: Marker sidste step som done
+        const thoughtContainer = streamingMsg.querySelector('.thought-container');
+        const lastThought = thoughtContainer?.querySelector('.thought-step:last-child');
+        if (lastThought) {
+            lastThought.classList.add('thought-step-done');
+        }
+        
+        // hent_tabel_info viser ingenting mere - vi venter på hent_data
+        
+    } else if (tool === 'hent_data') {
+        const tabelId = input.tabel_id || '';
+        
+        // Ryd "nothing-found" state - vi fandt noget!
+        lastSearchWord = null;
+        
+        // Marker sidste step som done
+        const thoughtContainer = streamingMsg.querySelector('.thought-container');
+        const lastThought = thoughtContainer?.querySelector('.thought-step:last-child');
+        if (lastThought) {
+            lastThought.classList.add('thought-step-done');
+        }
+        
+        // Vis found-table
+        const foundText = formatMessage(
+            i18n?.messages?.['found-table'] || 'Fandt tabellen {tabel_id}',
+            { tabel_id: tabelId }
+        );
+        addThoughtStep(foundText, false, 'found');
+        
+        // Vis getting-data med animation
+        const gettingText = formatMessage(
+            i18n?.messages?.['getting-data'] || 'Henter data fra {tabel_id}',
+            { tabel_id: tabelId }
+        );
+        addThoughtStep(gettingText, true, 'loading');
     }
-    
-    // Find content div (vi indsætter før den)
-    const contentDiv = streamingMsg.querySelector('.message-content');
-    
-    // Opret thought-step for dette tool-kald
-    const message = getToolNarrative(tool, input);
-    const thoughtDiv = createThoughtElement(message, false);
-    
-    // Indsæt før content div
-    streamingMsg.insertBefore(thoughtDiv, contentDiv);
-    
-    messagesContainer.scrollTop = messagesContainer.scrollHeight;
 }
 
 /**
@@ -115,16 +188,21 @@ function finalizeStreamingMessage(result) {
     
     streamingMsg.removeAttribute('id');
     
-    // Marker sidste thought-step som færdig
-    const thinkingStep = document.getElementById('thinking-step');
-    if (thinkingStep) {
-        thinkingStep.removeAttribute('id');
-        const doneText = i18n?.thinking?.done || 'Tænker over passende søgeord ✓';
-        thinkingStep.querySelector('.thought-text').innerHTML = doneText;
-    }
+    // Fjern standalone spinner
+    const spinner = streamingMsg.querySelector('.standalone-spinner');
+    if (spinner) spinner.remove();
+    
+    // Marker alle steps som done
+    const allSteps = streamingMsg.querySelectorAll('.thought-step');
+    allSteps.forEach(step => step.classList.add('thought-step-done'));
+    
+    // Reset søgeord state
+    lastSearchWord = null;
+    hasShownSearch = false;
     
     const contentDiv = streamingMsg.querySelector('.message-content');
     if (contentDiv && result.svar) {
+        contentDiv.style.display = '';  // Vis content div igen
         contentDiv.innerHTML = renderMarkdown(result.svar);
     }
     
@@ -141,13 +219,17 @@ function finalizeStreamingMessage(result) {
  * Send message using SSE streaming
  */
 async function sendMessageStreaming(message) {
+    // Reset state
+    lastSearchWord = null;
+    hasShownSearch = false;
+    
     return new Promise((resolve, reject) => {
         const encodedMessage = encodeURIComponent(message);
         const eventSource = new EventSource(`/chat/stream?message=${encodedMessage}&session_id=${sessionId}`);
         
         eventSource.addEventListener('tool_call', (e) => {
             const data = JSON.parse(e.data);
-            addStreamingToolCall(data.tool, data.input);
+            handleToolCall(data.tool, data.input);
         });
         
         eventSource.addEventListener('result', (e) => {
@@ -162,13 +244,13 @@ async function sendMessageStreaming(message) {
                 const error = JSON.parse(e.data);
                 reject(new Error(error.message));
             } else {
-                reject(new Error(i18n?.errors?.timeout || 'Forbindelse mistet'));
+                reject(new Error(i18n?.messages?.['api-no-answer'] || 'Forbindelse mistet'));
             }
         });
         
         eventSource.onerror = () => {
             eventSource.close();
-            reject(new Error(i18n?.errors?.timeout || 'Forbindelse mistet'));
+            reject(new Error(i18n?.messages?.['api-no-answer'] || 'Forbindelse mistet'));
         };
     });
 }
@@ -184,7 +266,6 @@ chatForm.addEventListener('submit', async (e) => {
     
     // Disable input
     setLoading(true, messageInput, sendBtn);
-    toolCallCount = 0;
     
     // Show user message
     addMessage(message, 'user');
@@ -204,19 +285,8 @@ chatForm.addEventListener('submit', async (e) => {
         if (streamingMsg) {
             const contentDiv = streamingMsg.querySelector('.message-content');
             if (contentDiv) {
-                const isTimeout = error.message.toLowerCase().includes('timeout') || 
-                                  error.message.toLowerCase().includes('forbindelse');
-                const errorClass = isTimeout ? 'api-error api-error-timeout' : 'api-error';
-                const icon = isTimeout ? '⏱️' : '⚠️';
-                const prefix = i18n?.errors?.prefix || 'Ups!';
-                const fallback = i18n?.errors?.generic || 'Der opstod en fejl. Prøv igen.';
-                
-                contentDiv.innerHTML = `
-                    <div class="${errorClass}">
-                        <span class="error-icon">${icon}</span>
-                        <strong>${prefix}</strong> ${error.message || fallback}
-                    </div>
-                `;
+                const errorText = i18n?.messages?.['api-no-answer'] || 'Der opstod en fejl. Prøv igen.';
+                contentDiv.innerHTML = `<div class="api-error"><span class="error-icon">⏱️</span> ${errorText}</div>`;
             }
             streamingMsg.removeAttribute('id');
         }

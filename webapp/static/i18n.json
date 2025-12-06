@@ -1,14 +1,15 @@
 {
   "messages": {
-    "thinker": "Tænker over passende søgeord til at søge i metadata for de +2000 tabeller vba. https://api.statbank.dk/v1/tables",
-    "search-word": "Jeg søger efter \"{soegeord}\"",
-    "nothing-found": "\"{soegeord}\" gav mig ikke lige noget",
-    "found-table": "Jeg har fundet tabellen {tabel_id}. Jeg undersøger dens indhold vba. https://api.statbank.dk/v1/tableinfo",
-    "getting-data": "Henter data fra {tabel_id} vba. https://api.statbank.dk/v1/data",
-    "api-no-answer": "API'et svarer ikke. Prøv igen om lidt.",
-    "no-result": "Jeg blev lavet d. 6. december 2025 og er meget uerfaren til at søge. Kan du hjælpe mig lidt på vej med en omformulering af spørgsmålet?"
+    "thinker": "**Tænker** over passende søgeord til at søge i metadata for de +2000 tabeller via https://api.statbank.dk/v1/tables",
+    "search-word": "**Søger** efter \"{soegeord}\"",
+    "nothing-found": "\"{soegeord}\" gav mig ikke noget",
+    "found-table": "**Fandt tabellen** {tabel_id}. Undersøger dens indhold vba. https://api.statbank.dk/v1/tableinfo",
+    "getting-data": "**Henter data** fra {tabel_id} via https://api.statbank.dk/v1/data",
+    "api-no-answer": "API'et **svarer ikke**. Prøv igen om lidt.",
+    "no-result": "Jeg blev lavet d. 6. december 2025 og er **meget uerfaren** til at søge. Kan du hjælpe mig lidt på vej med en omformulering af spørgsmålet?"
   },
-  "config": {
-    "maxSearchAttempts": 5
+  "meta": {
+    "iteration": "iteration",
+    "iterations": "iterationer"
   }
 }

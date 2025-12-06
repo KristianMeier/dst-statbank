@@ -1,4 +1,35 @@
-/* Reset og base */
+/* ============================================
+   DST Statistik Agent - Clean CSS
+   Med afdæmpet farvepalet
+   ============================================ */
+
+:root {
+    /* Brand colors */
+    --color-primary: #0f78c8;
+    --color-primary-hover: #0c5fa0;
+    
+    /* Text colors */
+    --color-text-main: #333333;
+    --color-text-secondary: #555555;
+    --color-text-light: #999999;
+    
+    /* Backgrounds */
+    --color-background: #fafafa;
+    --color-surface: #ffffff;
+    
+    /* Borders */
+    --color-border: #e0e0e0;
+    --color-border-light: #f0f0f0;
+
+    /* Font */
+    --font-family-main: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    --font-size-main: 1rem;
+    --font-size-h1: 1.6rem;
+    --font-weight-main: 400;
+    --font-weight-bold: 600;
+}
+
+/* Reset */
 * {
     margin: 0;
     padding: 0;
@@ -6,15 +37,19 @@
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    background-attachment: fixed;
-    color: #333;
+    font-family: var(--font-family-main);
+    font-size: var(--font-size-main);
+    font-weight: var(--font-weight-main);
+    background: var(--color-background);
+    color: var(--color-text-main);
     line-height: 1.6;
     min-height: 100vh;
 }
 
-/* Container */
+/* ============================================
+   Layout
+   ============================================ */
+
 .container {
     max-width: 900px;
     margin: 0 auto;
@@ -26,27 +61,25 @@ body {
 
 /* Header */
 header {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    border-radius: 16px;
+    background: var(--color-surface);
+    border-radius: 12px;
     padding: 1.5rem 2rem;
     margin-bottom: 1rem;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-}
-
-.header-content {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--color-border);
     text-align: center;
 }
 
 header h1 {
-    font-size: 1.8rem;
-    color: #1a365d;
+    font-size: var(--font-size-h1);
+    color: var(--color-text-main);
     margin-bottom: 0.3rem;
+    font-weight: 600;
 }
 
 header p {
-    color: #4a5568;
-    font-size: 1rem;
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
 }
 
 /* Main */
@@ -56,12 +89,15 @@ main {
     flex-direction: column;
 }
 
-/* Chat container */
+/* ============================================
+   Chat Container
+   ============================================ */
+
 .chat-container {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    border-radius: 16px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    background: var(--color-surface);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--color-border);
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -69,7 +105,6 @@ main {
     overflow: hidden;
 }
 
-/* Messages */
 .messages {
     flex: 1;
     overflow-y: auto;
@@ -77,10 +112,12 @@ main {
     scroll-behavior: smooth;
 }
 
+/* ============================================
+   Messages - User & Assistant
+   ============================================ */
+
 .message {
     margin-bottom: 1.5rem;
-    display: flex;
-    flex-direction: column;
     animation: fadeIn 0.3s ease-out;
 }
 
@@ -90,257 +127,340 @@ main {
 }
 
 .message.user {
+    display: flex;
+    flex-direction: column;
     align-items: flex-end;
 }
 
 .message.assistant {
+    display: flex;
+    flex-direction: column;
     align-items: flex-start;
 }
 
-.message-content {
-    max-width: 85%;
-    padding: 1rem 1.25rem;
-    border-radius: 16px;
-    line-height: 1.6;
-}
-
+/* Chat bubble - bruger */
 .message.user .message-content {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    max-width: 85%;
+    padding: 0.875rem 1.125rem;
+    background: var(--color-primary);
     color: white;
+    border-radius: 12px;
     border-bottom-right-radius: 4px;
-    box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
 }
 
+/* Chat bubble - assistent */
 .message.assistant .message-content {
-    background: #f7fafc;
-    color: #1a202c;
-    border: 1px solid #e2e8f0;
+    max-width: 85%;
+    padding: 0.875rem 1.125rem;
+    background: var(--color-surface);
+    color: var(--color-text-main);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
     border-bottom-left-radius: 4px;
 }
 
-/* Markdown styling in messages */
-.message-content h1, .message-content h2, .message-content h3 {
-    margin: 0.5em 0 0.3em 0;
-    color: #1a365d;
+/* ============================================
+   Thought Steps (Agent tankeproces)
+   ============================================ */
+
+.thought-container {
+    max-width: 85%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    margin-bottom: 0.75rem;
 }
 
-.message-content h2 { font-size: 1.2em; }
-.message-content h3 { font-size: 1.1em; }
+.thought-container:empty {
+    display: none;
+}
+
+.thought-step {
+    padding: 0.875rem 1.125rem;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-primary);
+    border-radius: 8px;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    animation: fadeInThought 0.4s ease-out;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    position: relative;
+}
+
+/* Ikon før tekst */
+.thought-step::before {
+    content: '🔍';
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+/* Forskellige ikoner baseret på indhold */
+.thought-step.thought-thinker::before {
+    content: '🧠';
+}
+
+.thought-step.thought-search::before {
+    content: '🔍';
+}
+
+.thought-step.thought-found::before {
+    content: '✅';
+}
+
+.thought-step.thought-loading::before {
+    content: '📊';
+}
+
+.thought-step.thought-nothing::before {
+    content: '❌';
+}
+
+.thought-step-done {
+    animation: none;
+    opacity: 0.9;
+}
+
+/* Checkmark kun på søge-steps der er færdige */
+.thought-step.thought-search.thought-step-done::after,
+.thought-step.thought-thinker.thought-step-done::after {
+    content: '✓';
+    position: absolute;
+    right: 0.75rem;
+    color: #4caf50;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+/* Ingen checkmark på found, loading, nothing - de har allerede ikoner */
+.thought-step.thought-found::after,
+.thought-step.thought-loading::after,
+.thought-step.thought-nothing::after {
+    content: none;
+}
+
+/* Aktiv thought step (med animation) */
+.thought-step:not(.thought-step-done) {
+    background: linear-gradient(135deg, #e3f2fd 0%, #f8f9fa 100%);
+    border-left-color: var(--color-primary);
+}
+
+@keyframes fadeInThought {
+    from { 
+        opacity: 0; 
+        transform: translateX(-15px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateX(0); 
+    }
+}
+
+/* Pulserende effekt på aktiv thought */
+.thought-step:not(.thought-step-done)::before {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.thought-step a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.thought-step a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================
+   Standalone Spinner - Under thought bubbles
+   ============================================ */
+
+.standalone-spinner {
+    padding: 0.5rem 0 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.spinner-circle {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    border: 3px solid #e0e0e0;
+    border-top-color: #0f78c8;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ============================================
+   Message Meta (iterations, tokens, pris)
+   ============================================ */
+
+.message-meta {
+    font-size: 0.75rem;
+    color: var(--color-text-light);
+    margin-top: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    background: var(--color-border-light);
+    border-radius: 10px;
+    display: inline-block;
+}
+
+/* ============================================
+   Markdown Content Styling
+   ============================================ */
 
 .message-content p {
     margin: 0.5em 0;
 }
 
-.message-content ul, .message-content ol {
+.message-content p:first-child {
+    margin-top: 0;
+}
+
+.message-content p:last-child {
+    margin-bottom: 0;
+}
+
+.message-content ul,
+.message-content ol {
     margin: 0.5rem 0 0.5rem 1.5rem;
 }
 
 .message-content li {
-    margin: 0.3rem 0;
+    margin: 0.25rem 0;
 }
 
 .message-content strong {
-    color: #2d3748;
+    font-weight: var(--font-weight-bold);
 }
 
 .message-content code {
-    background: #edf2f7;
+    background: var(--color-border-light);
     padding: 0.1em 0.4em;
     border-radius: 4px;
     font-size: 0.9em;
 }
 
-/* Tool-kald visning - THOUGHT STREAM DESIGN */
-.tool-calls {
-    max-width: 85%;
-    margin-bottom: 0.75rem;
+.message-content pre {
+    background: #2d3748;
+    color: #e2e8f0;
+    padding: 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 0.5rem 0;
 }
 
-/* Thought steps - tankestrøm */
-.thought-step {
-    padding: 0.4rem 0;
-    color: #64748b;
-    font-size: 0.85rem;
+.message-content pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
 }
 
-.thought-step-animate {
-    animation: fadeInThought 0.3s ease-out;
+.message-content a {
+    color: var(--color-primary);
+    text-decoration: none;
 }
 
-@keyframes fadeInThought {
-    from { opacity: 0; transform: translateY(-5px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.thought-text {
-    color: #64748b;
-}
-
-.tool-call {
-    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
-    border-left: 3px solid #0ea5e9;
-    padding: 0.6rem 1rem;
-    margin: 0.4rem 0;
-    border-radius: 0 12px 12px 0;
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    box-shadow: 0 2px 8px rgba(14, 165, 233, 0.15);
-}
-
-.tool-call-animate {
-    animation: slideIn 0.3s ease-out;
-}
-
-@keyframes slideIn {
-    from { opacity: 0; transform: translateX(-20px); }
-    to { opacity: 1; transform: translateX(0); }
-}
-
-.tool-call .tool-icon {
-    font-size: 1.1rem;
-    flex-shrink: 0;
-    margin-top: 0.1rem;
-}
-
-.tool-call .tool-content {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-}
-
-.tool-call .tool-message {
-    color: #0c4a6e;
-    font-weight: 600;
-    font-size: 0.9rem;
-}
-
-.tool-call .tool-detail {
-    color: #64748b;
-    font-size: 0.8rem;
-    font-style: italic;
-}
-
-/* Legacy support for old format */
-.tool-call .tool-name {
-    color: #0c4a6e;
-    font-weight: 700;
-}
-
-.tool-call .tool-args {
-    color: #64748b;
-    font-size: 0.8rem;
-    word-break: break-all;
-}
-
-/* Typing indicator - bruges i thought-steps */
-.typing-indicator,
-.thought-step .dots span {
-    animation: blink 1.4s infinite;
-    animation-fill-mode: both;
-}
-
-.thought-step .dots span:nth-child(2) { animation-delay: 0.2s; }
-.thought-step .dots span:nth-child(3) { animation-delay: 0.4s; }
-
-@keyframes blink {
-    0%, 80%, 100% { opacity: 0.3; }
-    40% { opacity: 1; }
-}
-
-/* Error message */
-.error-message {
-    color: #c53030;
-    font-style: italic;
-}
-
-/* API Error callout */
-.api-error {
-    background: linear-gradient(135deg, #fed7d7 0%, #feb2b2 100%);
-    border-left: 4px solid #e53e3e;
-    padding: 1rem 1.25rem;
-    margin: 0.75rem 0;
-    border-radius: 0 12px 12px 0;
-    color: #742a2a;
-}
-
-.api-error .error-icon {
-    font-size: 1.2rem;
-    margin-right: 0.5rem;
-}
-
-.api-error-timeout {
-    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-    border-left: 4px solid #d97706;
-    color: #92400e;
-}
-
-.api-error a {
-    color: #744210;
+.message-content a:hover {
     text-decoration: underline;
 }
 
-/* Chat form */
+/* ============================================
+   Error Messages
+   ============================================ */
+
+.api-error {
+    background: #fef3c7;
+    border-left: 4px solid #d97706;
+    padding: 1rem 1.125rem;
+    border-radius: 0 8px 8px 0;
+    color: #92400e;
+}
+
+.api-error .error-icon {
+    font-size: 1.1rem;
+    margin-right: 0.5rem;
+}
+
+/* ============================================
+   Chat Form
+   ============================================ */
+
 .chat-form {
     display: flex;
     gap: 0.75rem;
-    padding: 1.25rem;
-    border-top: 1px solid #e2e8f0;
-    background: #f7fafc;
-    border-radius: 0 0 16px 16px;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+    border-radius: 0 0 12px 12px;
 }
 
 .chat-form input {
     flex: 1;
-    padding: 0.875rem 1.25rem;
-    border: 2px solid #e2e8f0;
-    border-radius: 12px;
-    font-size: 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 0.95rem;
     transition: all 0.2s;
-    background: white;
+    background: var(--color-surface);
+    color: var(--color-text-main);
 }
 
 .chat-form input:focus {
     outline: none;
-    border-color: #667eea;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(15, 120, 200, 0.1);
 }
 
 .chat-form input:disabled {
-    background: #edf2f7;
+    background: var(--color-background);
+}
+
+.chat-form input::placeholder {
+    color: var(--color-text-light);
 }
 
 .chat-form button {
-    padding: 0.875rem 2rem;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 0.75rem 1.5rem;
+    background: var(--color-primary);
     color: white;
     border: none;
-    border-radius: 12px;
-    font-size: 1rem;
-    font-weight: 600;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
     cursor: pointer;
     transition: all 0.2s;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-width: 100px;
+    min-width: 90px;
 }
 
 .chat-form button:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    background: var(--color-primary-hover);
 }
 
 .chat-form button:disabled {
-    opacity: 0.7;
+    opacity: 0.6;
     cursor: not-allowed;
-    transform: none;
 }
 
 /* Button spinner */
 .spinner {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     border: 2px solid rgba(255, 255, 255, 0.3);
     border-top-color: white;
     border-radius: 50%;
@@ -357,47 +477,30 @@ main {
     justify-content: center;
 }
 
-/* Footer */
+/* ============================================
+   Footer
+   ============================================ */
+
 footer {
     text-align: center;
     padding: 1rem;
-    color: rgba(255, 255, 255, 0.9);
+    color: var(--color-text-light);
     font-size: 0.85rem;
 }
 
 footer a {
-    color: white;
+    color: var(--color-primary);
     text-decoration: none;
-    font-weight: 500;
 }
 
 footer a:hover {
     text-decoration: underline;
 }
 
-/* Message meta info (iterations, tokens, cost) */
-.message-meta {
-    font-size: 0.75rem;
-    color: #718096;
-    margin-top: 0.5rem;
-    padding: 0.25rem 0.75rem;
-    background: #edf2f7;
-    border-radius: 12px;
-    display: inline-block;
-}
+/* ============================================
+   Responsive
+   ============================================ */
 
-/* Keep .iterations for backwards compatibility */
-.iterations {
-    font-size: 0.75rem;
-    color: #718096;
-    margin-top: 0.5rem;
-    padding: 0.25rem 0.75rem;
-    background: #edf2f7;
-    border-radius: 12px;
-    display: inline-block;
-}
-
-/* Responsive */
 @media (max-width: 640px) {
     .container {
         padding: 0.5rem;
@@ -405,27 +508,32 @@ footer a:hover {
     
     header {
         padding: 1rem;
-        border-radius: 12px;
+        border-radius: 8px;
     }
     
     header h1 {
-        font-size: 1.4rem;
+        font-size: 1.3rem;
     }
     
     .chat-container {
-        border-radius: 12px;
+        border-radius: 8px;
     }
     
-    .message-content {
+    .message.user .message-content,
+    .message.assistant .message-content {
+        max-width: 90%;
+    }
+    
+    .thought-container {
         max-width: 90%;
     }
     
     .chat-form {
-        padding: 1rem;
+        padding: 0.75rem 1rem;
     }
     
     .chat-form button {
-        padding: 0.75rem 1.25rem;
+        padding: 0.75rem 1rem;
         min-width: auto;
     }
 }
