@@ -1,0 +1,166 @@
+2025-12-06 04:06:00 | INFO     | ================================================================================
+2025-12-06 04:06:00 | INFO     | DST STATISTIK AGENT - TEST RUN
+2025-12-06 04:06:00 | INFO     | ================================================================================
+2025-12-06 04:06:00 | INFO     | Tidspunkt: 2025-12-06 04:06:00
+2025-12-06 04:06:00 | INFO     | Antal spørgsmål: 5
+2025-12-06 04:06:00 | INFO     | Start fra: #1
+2025-12-06 04:06:00 | INFO     | Limit: 5
+2025-12-06 04:06:00 | INFO     | ================================================================================
+2025-12-06 04:06:00 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 04:06:00 | INFO     | SPØRGSMÅL 1/38: Hvor mange bor der i Danmark?
+2025-12-06 04:06:00 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 04:06:04 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 04:06:04 | DEBUG    |     Input: {"tabel_id": "FOLK1A"}
+2025-12-06 04:06:08 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 04:06:08 | DEBUG    |     Input: {"tabel_id": "FOLK1A", "variable": [{"kode": "OMRÅDE", "vaerdier": ["000"]}, {"kode": "KØN", "vaerdier": ["TOT"]}, {"kode": "ALDER", "vaerdier": ["IALT"]}, {"kode": "Tid", "vaerdier": ["(1)"]}]}
+2025-12-06 04:06:16 | INFO     |   Iterationer: 3
+2025-12-06 04:06:16 | INFO     |   Tool-kald: 2
+2025-12-06 04:06:16 | INFO     |   Tid: 15.2s
+2025-12-06 04:06:16 | INFO     |   Tokens: 14312 (input: 14001, output: 311)
+2025-12-06 04:06:16 | INFO     |   Pris: 0.2862 DKK
+2025-12-06 04:06:16 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 04:06:16 | DEBUG    |     1. hent_tabel_info({"tabel_id": "FOLK1A"})
+2025-12-06 04:06:16 | DEBUG    |     2. hent_data({"tabel_id": "FOLK1A", "variable": [{"kode": "OMRÅDE", "vaerdier": ["000"]}, {"kode": "KØN", "vaerdi...)
+2025-12-06 04:06:16 | INFO     |   SVAR: **Der bor 6.019.866 mennesker i Danmark** pr. 1. oktober 2024 (4. kvartal 2025).
+
+Det vil sige lige over 6 millioner danskere.
+
+*Kilde: Danmarks Statistik, tabel FOLK1A (Befolkningen den 1. i kvartalet)*
+2025-12-06 04:06:16 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 04:06:16 | INFO     | SPØRGSMÅL 2/38: Hvad er arbejdsløsheden lige nu?
+2025-12-06 04:06:16 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 04:06:19 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 04:06:19 | DEBUG    |     Input: {"soegeord": "arbejdsløshed"}
+2025-12-06 04:06:22 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 04:06:22 | DEBUG    |     Input: {"tabel_id": "AUS09"}
+2025-12-06 04:06:28 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 04:06:28 | DEBUG    |     Input: {"tabel_id": "AUS09", "variable": [{"kode": "YDELSESTYPE", "vaerdier": ["TOT"]}, {"kode": "SAESONFAK", "vaerdier": ["9"]}, {"kode": "Tid", "vaerdier": ["(1)"]}]}
+2025-12-06 04:06:35 | INFO     |   Iterationer: 4
+2025-12-06 04:06:35 | INFO     |   Tool-kald: 3
+2025-12-06 04:06:35 | INFO     |   Tid: 19.3s
+2025-12-06 04:06:35 | INFO     |   Tokens: 16942 (input: 16564, output: 378)
+2025-12-06 04:06:35 | INFO     |   Pris: 0.3388 DKK
+2025-12-06 04:06:35 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 04:06:35 | DEBUG    |     1. soeg_tabeller({"soegeord": "arbejdsløshed"})
+2025-12-06 04:06:35 | DEBUG    |     2. hent_tabel_info({"tabel_id": "AUS09"})
+2025-12-06 04:06:35 | DEBUG    |     3. hent_data({"tabel_id": "AUS09", "variable": [{"kode": "YDELSESTYPE", "vaerdier": ["TOT"]}, {"kode": "SAESONFAK...)
+2025-12-06 04:06:35 | INFO     |   SVAR: **Arbejdsløsheden i Danmark er på 2,9%** (oktober 2025)
+
+Dette er det sæsonkorrigerede bruttoledige tal i procent af arbejdsstyrken, som er den mest anvendte ledighedsindikator.
+
+**Kilde:** Danmarks Statistik, tabel AUS09 (Ledighedsindikator), seneste måling oktober 2025.
+2025-12-06 04:06:35 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 04:06:35 | INFO     | SPØRGSMÅL 3/38: Hvor mange biler er der i Danmark?
+2025-12-06 04:06:35 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 04:06:38 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 04:06:38 | DEBUG    |     Input: {"soegeord": "biler"}
+2025-12-06 04:06:42 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 04:06:42 | DEBUG    |     Input: {"tabel_id": "BIL52"}
+2025-12-06 04:06:52 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 04:06:52 | DEBUG    |     Input: {"tabel_id": "BIL52", "variable": [{"kode": "EJER", "vaerdier": ["1000"]}, {"kode": "DRIV", "vaerdier": ["20200"]}, {"kode": "Tid", "vaerdier": ["(1)"]}]}
+2025-12-06 04:07:00 | INFO     |   Iterationer: 4
+2025-12-06 04:07:00 | INFO     |   Tool-kald: 3
+2025-12-06 04:07:00 | INFO     |   Tid: 25.2s
+2025-12-06 04:07:00 | INFO     |   Tokens: 18327 (input: 17895, output: 432)
+2025-12-06 04:07:00 | INFO     |   Pris: 0.3665 DKK
+2025-12-06 04:07:00 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 04:07:00 | DEBUG    |     1. soeg_tabeller({"soegeord": "biler"})
+2025-12-06 04:07:00 | DEBUG    |     2. hent_tabel_info({"tabel_id": "BIL52"})
+2025-12-06 04:07:00 | DEBUG    |     3. hent_data({"tabel_id": "BIL52", "variable": [{"kode": "EJER", "vaerdier": ["1000"]}, {"kode": "DRIV", "vaerdie...)
+2025-12-06 04:07:00 | INFO     |   SVAR: **Der er 2.908.909 personbiler i Danmark** (oktober 2025).
+
+Dette tal dækker alle personbiler uanset ejerforhold (både privatejede og erhvervsbiler) og drivmiddel.
+
+**Kilde:** Danmarks Statistik, tabel BIL52 - Bestanden af personbiler, oktober 2025.
+2025-12-06 04:07:00 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 04:07:00 | INFO     | SPØRGSMÅL 4/38: Hvad tjener en gennemsnitsdansker?
+2025-12-06 04:07:00 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 04:07:03 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 04:07:03 | DEBUG    |     Input: {"soegeord": "indkomst løn gennemsnit"}
+2025-12-06 04:07:07 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 04:07:07 | DEBUG    |     Input: {"tabel_id": "INDKP201"}
+2025-12-06 04:07:13 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 04:07:13 | DEBUG    |     Input: {"tabel_id": "INDKP201", "variable": [{"kode": "INDKOMSTTYPE", "vaerdier": ["100", "115"]}, {"kode": "KOEN", "vaerdier": ["MOK"]}, {"kode": "ALDER", "vaerdier": ["14TOT"]}, {"kode": "POPU", "vaerdier"...
+2025-12-06 04:07:26 | INFO     |   Iterationer: 4
+2025-12-06 04:07:26 | INFO     |   Tool-kald: 3
+2025-12-06 04:07:26 | INFO     |   Tid: 26.1s
+2025-12-06 04:07:26 | INFO     |   Tokens: 17825 (input: 17103, output: 722)
+2025-12-06 04:07:26 | INFO     |   Pris: 0.3565 DKK
+2025-12-06 04:07:26 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 04:07:26 | DEBUG    |     1. soeg_tabeller({"soegeord": "indkomst løn gennemsnit"})
+2025-12-06 04:07:26 | DEBUG    |     2. hent_tabel_info({"tabel_id": "INDKP201"})
+2025-12-06 04:07:26 | DEBUG    |     3. hent_data({"tabel_id": "INDKP201", "variable": [{"kode": "INDKOMSTTYPE", "vaerdier": ["100", "115"]}, {"kode":...)
+2025-12-06 04:07:26 | INFO     |   SVAR: Baseret på de nyeste data fra Danmarks Statistik for 2024:
+
+## Gennemsnitsdanskerens indkomst:
+
+**Disponibel indkomst: 287.700 kr. om året**
+- Dette er den gennemsnitlige indkomst efter skat for alle danskere på 15 år og derover
+- Det svarer til ca. **24.000 kr. om måneden**
+
+**Gennemsnitsløn: 268.700 kr. om året**
+- Dette er den gennemsnitlige løn før skat
+- Det svarer til ca. **22.400 kr. om måneden**
+
+Det er vigtigt at bemærke, at **medianen** ofte giver et bedre billede af "normaldanskeren" ...
+2025-12-06 04:07:26 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 04:07:26 | INFO     | SPØRGSMÅL 5/38: Hvor mange flygtninge fra Ukraine er kommet til DK?
+2025-12-06 04:07:26 | INFO     | --------------------------------------------------------------------------------
+2025-12-06 04:07:30 | DEBUG    |   TOOL CALL: soeg_tabeller
+2025-12-06 04:07:30 | DEBUG    |     Input: {"soegeord": "Ukraine flygtninge"}
+2025-12-06 04:07:32 | DEBUG    |   TOOL CALL: hent_tabel_info
+2025-12-06 04:07:32 | DEBUG    |     Input: {"tabel_id": "FOLK1C"}
+2025-12-06 04:07:47 | DEBUG    |   TOOL CALL: hent_data
+2025-12-06 04:07:47 | DEBUG    |     Input: {"tabel_id": "FOLK1C", "variable": [{"kode": "OMRÅDE", "vaerdier": ["000"]}, {"kode": "KØN", "vaerdier": ["TOT"]}, {"kode": "ALDER", "vaerdier": ["IALT"]}, {"kode": "HERKOMST", "vaerdier": ["4"]}, {"k...
+2025-12-06 04:08:04 | INFO     |   Iterationer: 4
+2025-12-06 04:08:04 | INFO     |   Tool-kald: 3
+2025-12-06 04:08:04 | INFO     |   Tid: 37.7s
+2025-12-06 04:08:04 | INFO     |   Tokens: 21616 (input: 20822, output: 794)
+2025-12-06 04:08:04 | INFO     |   Pris: 0.4323 DKK
+2025-12-06 04:08:04 | DEBUG    |   Tool-kald detaljer:
+2025-12-06 04:08:04 | DEBUG    |     1. soeg_tabeller({"soegeord": "Ukraine flygtninge"})
+2025-12-06 04:08:04 | DEBUG    |     2. hent_tabel_info({"tabel_id": "FOLK1C"})
+2025-12-06 04:08:04 | DEBUG    |     3. hent_data({"tabel_id": "FOLK1C", "variable": [{"kode": "OMRÅDE", "vaerdier": ["000"]}, {"kode": "KØN", "vaerdi...)
+2025-12-06 04:08:04 | INFO     |   SVAR: Baseret på data fra Danmarks Statistik kan jeg se følgende udvikling i antallet af ukrainske indvandrere i Danmark:
+
+**Udviklingen siden krigens begyndelse:**
+
+- **2022K1 (1. januar 2022):** 13.363 personer - før invasionen
+- **2022K2 (1. april 2022):** 14.770 personer - lige efter invasionen (24. feb)
+- **2022K3 (1. juli 2022):** 35.147 personer - kraftig stigning
+- **2022K4 (1. oktober 2022):** 37.477 personer
+
+- **2023:** Stigningen fortsatte mere moderat til omkring 40.300 personer
+- **2024K...
+2025-12-06 04:08:04 | INFO     | ================================================================================
+2025-12-06 04:08:04 | INFO     | SAMMENFATNING
+2025-12-06 04:08:04 | INFO     | ================================================================================
+2025-12-06 04:08:04 | INFO     | Total spørgsmål kørt: 5
+2025-12-06 04:08:04 | INFO     | Succesfulde: 5 (100.0%)
+2025-12-06 04:08:04 | INFO     | Fejlede: 0
+2025-12-06 04:08:04 | INFO     | 
+2025-12-06 04:08:04 | INFO     | Total iterationer: 19
+2025-12-06 04:08:04 | INFO     | Gennemsnit iterationer: 3.80
+2025-12-06 04:08:04 | INFO     | 
+2025-12-06 04:08:04 | INFO     | Total tool-kald: 14
+2025-12-06 04:08:04 | INFO     | Gennemsnit tool-kald: 2.80
+2025-12-06 04:08:04 | INFO     | 
+2025-12-06 04:08:04 | INFO     | Total tokens: 89,022
+2025-12-06 04:08:04 | INFO     | Total pris: 1.7803 DKK
+2025-12-06 04:08:04 | INFO     | 
+2025-12-06 04:08:04 | INFO     | Total tid: 123.5s (2.1 min)
+2025-12-06 04:08:04 | INFO     | Gennemsnit tid pr. spørgsmål: 24.7s
+2025-12-06 04:08:04 | INFO     | ----------------------------------------
+2025-12-06 04:08:04 | INFO     | OUTLIERS:
+2025-12-06 04:08:04 | INFO     |   Flest iterationer: #2 med 4 iterationer
+2025-12-06 04:08:04 | INFO     |     "Hvad er arbejdsløsheden lige nu?"
+2025-12-06 04:08:04 | INFO     |   Længst tid: #5 med 37.7s
+2025-12-06 04:08:04 | INFO     |     "Hvor mange flygtninge fra Ukraine er kommet til DK?"
+2025-12-06 04:08:04 | INFO     |   Flest tokens: #5 med 21,616
+2025-12-06 04:08:04 | INFO     |     "Hvor mange flygtninge fra Ukraine er kommet til DK?"
+2025-12-06 04:08:04 | INFO     | ----------------------------------------
+2025-12-06 04:08:04 | INFO     | ITERATION FORDELING:
+2025-12-06 04:08:04 | INFO     |   3 iterationer:  1 █
+2025-12-06 04:08:04 | INFO     |   4 iterationer:  4 ████
+2025-12-06 04:08:04 | INFO     | Resultater gemt til: C:\Users\krist\My Drive\Master\Business Continuity Management\OneDrive\Dst\web\test-questions-results.json
+2025-12-06 04:08:04 | INFO     | ================================================================================

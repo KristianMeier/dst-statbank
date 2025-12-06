@@ -1,0 +1,350 @@
+{
+  "run_timestamp": "2025-12-06T04:08:04.465788",
+  "total_questions": 5,
+  "successes": 5,
+  "total_iterations": 19,
+  "total_tokens": 89022,
+  "total_price_dkk": 1.7803,
+  "total_duration_seconds": 123.519586,
+  "results": [
+    {
+      "idx": 1,
+      "question": "Hvor mange bor der i Danmark?",
+      "success": true,
+      "error": null,
+      "iterations": 3,
+      "tool_calls": 2,
+      "tool_call_details": [
+        {
+          "tool": "hent_tabel_info",
+          "input": {
+            "tabel_id": "FOLK1A"
+          }
+        },
+        {
+          "tool": "hent_data",
+          "input": {
+            "tabel_id": "FOLK1A",
+            "variable": [
+              {
+                "kode": "OMRÅDE",
+                "vaerdier": [
+                  "000"
+                ]
+              },
+              {
+                "kode": "KØN",
+                "vaerdier": [
+                  "TOT"
+                ]
+              },
+              {
+                "kode": "ALDER",
+                "vaerdier": [
+                  "IALT"
+                ]
+              },
+              {
+                "kode": "Tid",
+                "vaerdier": [
+                  "(1)"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "tokens": {
+        "input": 14001,
+        "output": 311,
+        "total": 14312
+      },
+      "price_dkk": 0.2862,
+      "duration_seconds": 15.239665,
+      "answer": "**Der bor 6.019.866 mennesker i Danmark** pr. 1. oktober 2024 (4. kvartal 2025).\n\nDet vil sige lige over 6 millioner danskere.\n\n*Kilde: Danmarks Statistik, tabel FOLK1A (Befolkningen den 1. i kvartalet)*",
+      "timestamp": "2025-12-06T04:06:00.900708"
+    },
+    {
+      "idx": 2,
+      "question": "Hvad er arbejdsløsheden lige nu?",
+      "success": true,
+      "error": null,
+      "iterations": 4,
+      "tool_calls": 3,
+      "tool_call_details": [
+        {
+          "tool": "soeg_tabeller",
+          "input": {
+            "soegeord": "arbejdsløshed"
+          }
+        },
+        {
+          "tool": "hent_tabel_info",
+          "input": {
+            "tabel_id": "AUS09"
+          }
+        },
+        {
+          "tool": "hent_data",
+          "input": {
+            "tabel_id": "AUS09",
+            "variable": [
+              {
+                "kode": "YDELSESTYPE",
+                "vaerdier": [
+                  "TOT"
+                ]
+              },
+              {
+                "kode": "SAESONFAK",
+                "vaerdier": [
+                  "9"
+                ]
+              },
+              {
+                "kode": "Tid",
+                "vaerdier": [
+                  "(1)"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "tokens": {
+        "input": 16564,
+        "output": 378,
+        "total": 16942
+      },
+      "price_dkk": 0.3388,
+      "duration_seconds": 19.303813,
+      "answer": "**Arbejdsløsheden i Danmark er på 2,9%** (oktober 2025)\n\nDette er det sæsonkorrigerede bruttoledige tal i procent af arbejdsstyrken, som er den mest anvendte ledighedsindikator.\n\n**Kilde:** Danmarks Statistik, tabel AUS09 (Ledighedsindikator), seneste måling oktober 2025.",
+      "timestamp": "2025-12-06T04:06:16.146325"
+    },
+    {
+      "idx": 3,
+      "question": "Hvor mange biler er der i Danmark?",
+      "success": true,
+      "error": null,
+      "iterations": 4,
+      "tool_calls": 3,
+      "tool_call_details": [
+        {
+          "tool": "soeg_tabeller",
+          "input": {
+            "soegeord": "biler"
+          }
+        },
+        {
+          "tool": "hent_tabel_info",
+          "input": {
+            "tabel_id": "BIL52"
+          }
+        },
+        {
+          "tool": "hent_data",
+          "input": {
+            "tabel_id": "BIL52",
+            "variable": [
+              {
+                "kode": "EJER",
+                "vaerdier": [
+                  "1000"
+                ]
+              },
+              {
+                "kode": "DRIV",
+                "vaerdier": [
+                  "20200"
+                ]
+              },
+              {
+                "kode": "Tid",
+                "vaerdier": [
+                  "(1)"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "tokens": {
+        "input": 17895,
+        "output": 432,
+        "total": 18327
+      },
+      "price_dkk": 0.3665,
+      "duration_seconds": 25.185962,
+      "answer": "**Der er 2.908.909 personbiler i Danmark** (oktober 2025).\n\nDette tal dækker alle personbiler uanset ejerforhold (både privatejede og erhvervsbiler) og drivmiddel.\n\n**Kilde:** Danmarks Statistik, tabel BIL52 - Bestanden af personbiler, oktober 2025.",
+      "timestamp": "2025-12-06T04:06:35.455227"
+    },
+    {
+      "idx": 4,
+      "question": "Hvad tjener en gennemsnitsdansker?",
+      "success": true,
+      "error": null,
+      "iterations": 4,
+      "tool_calls": 3,
+      "tool_call_details": [
+        {
+          "tool": "soeg_tabeller",
+          "input": {
+            "soegeord": "indkomst løn gennemsnit"
+          }
+        },
+        {
+          "tool": "hent_tabel_info",
+          "input": {
+            "tabel_id": "INDKP201"
+          }
+        },
+        {
+          "tool": "hent_data",
+          "input": {
+            "tabel_id": "INDKP201",
+            "variable": [
+              {
+                "kode": "INDKOMSTTYPE",
+                "vaerdier": [
+                  "100",
+                  "115"
+                ]
+              },
+              {
+                "kode": "KOEN",
+                "vaerdier": [
+                  "MOK"
+                ]
+              },
+              {
+                "kode": "ALDER",
+                "vaerdier": [
+                  "14TOT"
+                ]
+              },
+              {
+                "kode": "POPU",
+                "vaerdier": [
+                  "5000"
+                ]
+              },
+              {
+                "kode": "PRISENHED",
+                "vaerdier": [
+                  "006"
+                ]
+              },
+              {
+                "kode": "ENHED",
+                "vaerdier": [
+                  "0050"
+                ]
+              },
+              {
+                "kode": "Tid",
+                "vaerdier": [
+                  "(1)"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "tokens": {
+        "input": 17103,
+        "output": 722,
+        "total": 17825
+      },
+      "price_dkk": 0.3565,
+      "duration_seconds": 26.111705,
+      "answer": "Baseret på de nyeste data fra Danmarks Statistik for 2024:\n\n## Gennemsnitsdanskerens indkomst:\n\n**Disponibel indkomst: 287.700 kr. om året**\n- Dette er den gennemsnitlige indkomst efter skat for alle danskere på 15 år og derover\n- Det svarer til ca. **24.000 kr. om måneden**\n\n**Gennemsnitsløn: 268.700 kr. om året**\n- Dette er den gennemsnitlige løn før skat\n- Det svarer til ca. **22.400 kr. om måneden**\n\nDet er vigtigt at bemærke, at **medianen** ofte giver et bedre billede af \"normaldanskeren\" end gennemsnittet, fordi meget høje indkomster kan trække gennemsnittet op. Skal jeg også finde median-indkomsten for dig?\n\n**Kilde:** Danmarks Statistik, tabel INDKP201 (Hovedtabel personindkomster), 2024",
+      "timestamp": "2025-12-06T04:07:00.644194"
+    },
+    {
+      "idx": 5,
+      "question": "Hvor mange flygtninge fra Ukraine er kommet til DK?",
+      "success": true,
+      "error": null,
+      "iterations": 4,
+      "tool_calls": 3,
+      "tool_call_details": [
+        {
+          "tool": "soeg_tabeller",
+          "input": {
+            "soegeord": "Ukraine flygtninge"
+          }
+        },
+        {
+          "tool": "hent_tabel_info",
+          "input": {
+            "tabel_id": "FOLK1C"
+          }
+        },
+        {
+          "tool": "hent_data",
+          "input": {
+            "tabel_id": "FOLK1C",
+            "variable": [
+              {
+                "kode": "OMRÅDE",
+                "vaerdier": [
+                  "000"
+                ]
+              },
+              {
+                "kode": "KØN",
+                "vaerdier": [
+                  "TOT"
+                ]
+              },
+              {
+                "kode": "ALDER",
+                "vaerdier": [
+                  "IALT"
+                ]
+              },
+              {
+                "kode": "HERKOMST",
+                "vaerdier": [
+                  "4"
+                ]
+              },
+              {
+                "kode": "IELAND",
+                "vaerdier": [
+                  "5704"
+                ]
+              },
+              {
+                "kode": "Tid",
+                "vaerdier": [
+                  "2022K1",
+                  "2022K2",
+                  "2022K3",
+                  "2022K4",
+                  "2023K1",
+                  "2023K2",
+                  "2023K3",
+                  "2023K4",
+                  "2024K1",
+                  "2024K2",
+                  "2024K3",
+                  "2024K4"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "tokens": {
+        "input": 20822,
+        "output": 794,
+        "total": 21616
+      },
+      "price_dkk": 0.4323,
+      "duration_seconds": 37.678441,
+      "answer": "Baseret på data fra Danmarks Statistik kan jeg se følgende udvikling i antallet af ukrainske indvandrere i Danmark:\n\n**Udviklingen siden krigens begyndelse:**\n\n- **2022K1 (1. januar 2022):** 13.363 personer - før invasionen\n- **2022K2 (1. april 2022):** 14.770 personer - lige efter invasionen (24. feb)\n- **2022K3 (1. juli 2022):** 35.147 personer - kraftig stigning\n- **2022K4 (1. oktober 2022):** 37.477 personer\n\n- **2023:** Stigningen fortsatte mere moderat til omkring 40.300 personer\n- **2024K4 (1. oktober 2024):** **43.820 personer** - det seneste tal\n\n**Det betyder:**\n\nDer er kommet **ca. 30.500 ukrainske flygtninge til Danmark** siden krigens start (forskel mellem 2022K1 og 2024K4). Det samlede antal ukrainske indvandrere i Danmark er nu 43.820.\n\nDen største tilstrømning skete i 2. og 3. kvartal 2022 lige efter Ruslands invasion, hvorefter antallet er steget mere langsomt.\n\n**Kilde:** Danmarks Statistik, tabel FOLK1C (Befolkningen efter oprindelse og oprindelsesland), per 1. oktober 2024.",
+      "timestamp": "2025-12-06T04:07:26.759899"
+    }
+  ]
+}
