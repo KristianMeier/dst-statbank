@@ -5,12 +5,16 @@
  * - Streaming via Server-Sent Events (SSE)
  * - Live tool-kald visning
  * - Markdown rendering
+ * - Samtalehukommelse (max 3 udvekslinger)
  */
 
 const messagesContainer = document.getElementById('messages');
 const chatForm = document.getElementById('chat-form');
 const messageInput = document.getElementById('message-input');
 const sendBtn = document.getElementById('send-btn');
+
+// Generer unik session-ID for denne browser-session
+const sessionId = 'session_' + Math.random().toString(36).substring(2, 15);
 
 // Configure marked for safe rendering
 marked.setOptions({
@@ -204,7 +208,7 @@ function setLoading(isLoading) {
 async function sendMessageStreaming(message) {
     return new Promise((resolve, reject) => {
         const encodedMessage = encodeURIComponent(message);
-        const eventSource = new EventSource(`/chat/stream?message=${encodedMessage}`);
+        const eventSource = new EventSource(`/chat/stream?message=${encodedMessage}&session_id=${sessionId}`);
         
         eventSource.addEventListener('tool_call', (e) => {
             const data = JSON.parse(e.data);

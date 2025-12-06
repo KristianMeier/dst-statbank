@@ -39,6 +39,11 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 # Opret agent (én gang)
 agent = StatistikAgent()
 
+# Session storage for samtalehistorik (in-memory)
+# Key: session_id, Value: list of {role, content}
+MAX_HISTORY = 3  # Max antal udvekslinger (user+assistant par)
+sessions: dict[str, list] = {}
+
 
 class ChatRequest(BaseModel):
     message: str
@@ -83,7 +88,7 @@ def chat(request: ChatRequest):
 
 
 @app.get("/chat/stream")
-async def chat_stream(message: str):
+async def chat_stream(message: str, session_id: str = "default"):
     """
     SSE endpoint - sender tool-kald live mens agenten arbejder.
     
@@ -92,6 +97,11 @@ async def chat_stream(message: str):
     - result: {svar, iterationer, tool_kald} - endeligt svar
     - error: {message} - ved fejl
     """
+    
+    # Hent eller opret session historik
+    if session_id not in sessions:
+        sessions[session_id] = []
+    historik = sessions[session_id]
     
     def generate():
         event_queue = queue.Queue()
@@ -107,8 +117,17 @@ async def chat_stream(message: str):
         def run_agent():
             """Kør agent i separat tråd"""
             try:
-                result = agent.kør(message, verbose=False, on_tool_call=on_tool_call)
+                result = agent.kør(message, verbose=False, on_tool_call=on_tool_call, historik=historik)
                 result_holder["result"] = result
+                
+                # Gem i historik (user + assistant)
+                historik.append({"role": "user", "content": message})
+                historik.append({"role": "assistant", "content": result["svar"]})
+                
+                # Behold kun de seneste MAX_HISTORY udvekslinger (2 beskeder per udveksling)
+                while len(historik) > MAX_HISTORY * 2:
+                    historik.pop(0)
+                
                 event_queue.put({"type": "done"})
             except Exception as e:
                 event_queue.put({"type": "error", "data": {"message": str(e)}})

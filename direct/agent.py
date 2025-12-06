@@ -117,9 +117,17 @@ Sig: "Danmarks Statistik API svarer desværre ikke lige nu. Prøv venligst igen 
 Lad være med at prøve igen - brugeren kan selv stille spørgsmålet igen.
 
 **ALDRIG opfind tal** - hvis du ikke kan finde data, sig det ærligt.
-**ALDRIG gæt på koder** - brug hent_tabel_info for at finde de rigtige koder."""
+**ALDRIG gæt på koder** - brug hent_tabel_info for at finde de rigtige koder.
 
-    def kør(self, spørgsmål: str, verbose: bool = True, on_tool_call: callable = None) -> dict:
+## SAMTALEHUKOMMELSE
+
+Du kan se de seneste 3 beskeder i samtalen. Hvis brugeren spørger til noget du sagde tidligere,
+og det ikke er i historikken, så forklar venligt:
+"Jeg kan kun huske de seneste 3 udvekslinger i vores samtale for at holde omkostningerne nede.
+Hvis du refererer til noget fra tidligere, så stil gerne spørgsmålet igen."""
+
+    def kør(self, spørgsmål: str, verbose: bool = True, on_tool_call: callable = None, 
+             historik: list = None) -> dict:
         """
         Kør agenten med et spørgsmål.
         
@@ -127,6 +135,7 @@ Lad være med at prøve igen - brugeren kan selv stille spørgsmålet igen.
             spørgsmål: Brugerens spørgsmål
             verbose: Print debug info til terminal
             on_tool_call: Callback function(tool_name, tool_input) der kaldes for hvert tool-kald
+            historik: Liste af tidligere beskeder [{"role": "user"/"assistant", "content": "..."}]
         """
         
         if verbose:
@@ -134,7 +143,9 @@ Lad være med at prøve igen - brugeren kan selv stille spørgsmålet igen.
             print(f"SPØRGSMÅL: {spørgsmål}")
             print(f"{'='*60}\n")
         
-        messages = [{"role": "user", "content": spørgsmål}]
+        # Start med historik hvis den findes, ellers tom liste
+        messages = list(historik) if historik else []
+        messages.append({"role": "user", "content": spørgsmål})
         iteration = 0
         tool_kald = []
         
