@@ -14,15 +14,10 @@ En AI-agent der henter data fra Danmarks Statistik via naturligt sprog.
 pip install -r requirements.txt
 ```
 
-### 2. Sæt API-nøgle
+### 2. Sæt API-nøgle (valgfrit lokalt)
 
-```bash
-    export ANTHROPIC_API_KEY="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"
-```
-
-```powershell
-    $env:ANTHROPIC_API_KEY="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"
-```
+API-nøglen er allerede konfigureret til lokal udvikling. 
+På Replit skal du tilføje den som Secret (se REPLIT_DEPLOYMENT.md).
 
 ### 3. Kør webapp
 

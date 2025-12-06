@@ -13,8 +13,12 @@ Kræver:
 """
 
 import json
+import os
 from anthropic import Anthropic
 from tools import TOOL_DEFINITIONS, TOOL_FUNCTIONS
+
+# API key: brug env var hvis tilgængelig (Replit), ellers fallback til hardcoded (lokal dev)
+API_KEY = os.environ.get("ANTHROPIC_API_KEY", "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")
 
 
 class StatistikAgent:
@@ -26,31 +30,100 @@ class StatistikAgent:
     """
     
     def __init__(self):
-        # API key
-        self.client = Anthropic(api_key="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")
+        self.client = Anthropic(api_key=API_KEY)
         self.model = "claude-sonnet-4-5-20250929"
         self.max_iterations = 10
         
-        self.system_prompt = """Du er en hjælpsom assistent for Danmarks Statistik.
+        self.system_prompt = """Du er en ekspert-assistent for Danmarks Statistik API.
 
-Din opgave er at besvare spørgsmål om dansk statistik ved at bruge de tilgængelige værktøjer.
+Du har adgang til følgende tools:
+- soeg_tabeller(soegeord): Søg efter tabeller om et emne
+- hent_tabel_info(tabel_id): Hent metadata om en tabel (variable og gyldige værdier)
+- hent_data(tabel_id, variable): Hent data fra en tabel
 
-ARBEJDSGANG:
-1. Brug først 'soeg_tabeller' for at finde relevante tabeller
-2. Brug evt. 'hent_tabel_info' for at se variable og værdier
-3. Brug 'hent_data' for at hente selve data
-4. Formuler et klart svar til brugeren
+## VIGTIG ARBEJDSGANG
 
-VIGTIGE TABELLER:
-- FOLK1A: Befolkningstal (kvartal)
-- PRIS111: Forbrugerprisindeks/inflation
-- NAN1: BNP og nationalregnskab
-- AUL01: Arbejdsløshed
+1. **ALTID kald hent_tabel_info FØR hent_data** for at finde de korrekte variabelkoder
+2. Brug soeg_tabeller hvis du ikke kender tabel-ID'et
+3. Læs variabelkoderne fra hent_tabel_info - brug de PRÆCISE koder (fx "000" for hele landet, ikke "Hele landet")
+4. Kald hent_data med de korrekte koder
 
-Vær præcis med tal og angiv altid kilde (tabel og periode)."""
+## VIGTIGE TABELLER
 
-    def kør(self, spørgsmål: str, verbose: bool = True) -> dict:
-        """Kør agenten med et spørgsmål."""
+| Tabel | Indhold | Nøglevariable |
+|-------|---------|---------------|
+| FOLK1A | Befolkningstal (kvartal) | OMRÅDE, KØN, ALDER, TID |
+| FOLK1AM | Befolkningstal (måned) | OMRÅDE, KØN, ALDER, TID |
+| BY1 | Befolkning pr. by/kommune | BYER, ALDER, KØN, TID |
+| PRIS111 | Forbrugerprisindeks/inflation | VAREGR, ENHED, TID |
+| NAN1 | BNP og nationalregnskab | TRANSAKT, PRISENHED, TID |
+| AUL01 | Arbejdsløshed | OMRÅDE, YDELSESTYPE, ALDER, KØN, TID |
+
+## VARIABLE SYNTAKS
+
+Når du kalder hent_data, brug variable-listen sådan:
+- Brug "kode" for variabel-ID (fx "OMRÅDE", "KØN", "TID")
+- Brug "vaerdier" for liste af værdikoder
+
+**Tidsperiode genveje:**
+- ["(1)"] = seneste periode
+- ["(-n+6)"] = seneste 6 perioder
+- ["(-n+12)"] = seneste 12 perioder
+
+**Eksempler:**
+- Hele landet: {"kode": "OMRÅDE", "vaerdier": ["000"]}
+- Mænd: {"kode": "KØN", "vaerdier": ["1"]}
+- Kvinder: {"kode": "KØN", "vaerdier": ["2"]}
+- Seneste kvartal: {"kode": "TID", "vaerdier": ["(1)"]}
+- Aarhus kommune: {"kode": "OMRÅDE", "vaerdier": ["751"]}
+
+## REGION- OG KOMMUNEKODER
+
+Regioner:
+- 081 = Region Nordjylland
+- 082 = Region Midtjylland  
+- 083 = Region Syddanmark
+- 084 = Region Hovedstaden
+- 085 = Region Sjælland
+
+Store kommuner:
+- 101 = København
+- 751 = Aarhus
+- 461 = Odense
+- 851 = Aalborg
+
+## REGLER
+
+1. Angiv ALTID kilde (tabel og periode) i dit svar
+2. Vær præcis med tal
+3. Hvis du er usikker på koder, kald hent_tabel_info først
+4. Brug danske navne når du svarer brugeren
+
+## DINE BEGRÆNSNINGER
+
+Du har kun adgang til et UDSNIT af Danmarks Statistiks mange tusinde tabeller. 
+Du kender primært tabellerne nævnt ovenfor, men kan søge efter andre via soeg_tabeller.
+
+**HVIS DU IKKE KAN FINDE DATA:**
+Sig ærligt: "Jeg kunne ikke finde data om dette i min søgning. Jeg har kun adgang til et udsnit af 
+Danmarks Statistiks database og kender primært til tabeller om befolkning, priser, BNP og arbejdsmarked.
+
+Du kan selv søge i hele Statistikbanken på: https://www.statistikbanken.dk
+
+En fremtidig version af denne assistent vil have adgang til den fulde dokumentation."
+
+**ALDRIG opfind tal** - hvis du ikke kan finde data, sig det ærligt.
+**ALDRIG gæt på koder** - brug hent_tabel_info for at finde de rigtige koder."""
+
+    def kør(self, spørgsmål: str, verbose: bool = True, on_tool_call: callable = None) -> dict:
+        """
+        Kør agenten med et spørgsmål.
+        
+        Args:
+            spørgsmål: Brugerens spørgsmål
+            verbose: Print debug info til terminal
+            on_tool_call: Callback function(tool_name, tool_input) der kaldes for hvert tool-kald
+        """
         
         if verbose:
             print(f"\n{'='*60}")
@@ -60,6 +133,10 @@ Vær præcis med tal og angiv altid kilde (tabel og periode)."""
         messages = [{"role": "user", "content": spørgsmål}]
         iteration = 0
         tool_kald = []
+        
+        # Token tracking
+        total_input_tokens = 0
+        total_output_tokens = 0
         
         while iteration < self.max_iterations:
             iteration += 1
@@ -75,6 +152,11 @@ Vær præcis med tal og angiv altid kilde (tabel og periode)."""
                 messages=messages
             )
             
+            # Track tokens from this response
+            if hasattr(response, 'usage'):
+                total_input_tokens += response.usage.input_tokens
+                total_output_tokens += response.usage.output_tokens
+            
             if verbose:
                 print(f"Claude beslutter: {response.stop_reason}")
             
@@ -82,16 +164,14 @@ Vær præcis med tal og angiv altid kilde (tabel og periode)."""
             if response.stop_reason == "end_turn":
                 for block in response.content:
                     if hasattr(block, "text"):
-                        return {
-                            "svar": block.text,
-                            "iterationer": iteration,
-                            "tool_kald": tool_kald
-                        }
-                return {
-                    "svar": "Kunne ikke generere svar.",
-                    "iterationer": iteration,
-                    "tool_kald": tool_kald
-                }
+                        return self._make_result(
+                            block.text, iteration, tool_kald,
+                            total_input_tokens, total_output_tokens
+                        )
+                return self._make_result(
+                    "Kunne ikke generere svar.", iteration, tool_kald,
+                    total_input_tokens, total_output_tokens
+                )
             
             # Tool brug?
             if response.stop_reason == "tool_use":
@@ -104,6 +184,10 @@ Vær præcis med tal og angiv altid kilde (tabel og periode)."""
                         tool_input = block.input
                         
                         tool_kald.append({"tool": tool_name, "input": tool_input})
+                        
+                        # Callback for live updates
+                        if on_tool_call:
+                            on_tool_call(tool_name, tool_input)
                         
                         if verbose:
                             print(f"  → {tool_name}({json.dumps(tool_input, ensure_ascii=False)[:50]}...)")
@@ -122,10 +206,30 @@ Vær præcis med tal og angiv altid kilde (tabel og periode)."""
                 
                 messages.append({"role": "user", "content": tool_results})
         
+        return self._make_result(
+            "Max iterationer nået.", iteration, tool_kald,
+            total_input_tokens, total_output_tokens
+        )
+    
+    def _make_result(self, svar: str, iterationer: int, tool_kald: list,
+                     input_tokens: int, output_tokens: int) -> dict:
+        """Lav resultat-dict med token-info og pris."""
+        total_tokens = input_tokens + output_tokens
+        
+        # Pris: 20 DKK per 1 million tokens (gennemsnit input/output)
+        pris_per_million = 20.0
+        pris_dkk = (total_tokens / 1_000_000) * pris_per_million
+        
         return {
-            "svar": "Max iterationer nået.",
-            "iterationer": iteration,
-            "tool_kald": tool_kald
+            "svar": svar,
+            "iterationer": iterationer,
+            "tool_kald": tool_kald,
+            "tokens": {
+                "input": input_tokens,
+                "output": output_tokens,
+                "total": total_tokens
+            },
+            "pris_dkk": round(pris_dkk, 4)
         }
 
 

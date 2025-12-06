@@ -4,7 +4,7 @@ backend.py - Web API til DST Statistik Agent
 
 Starter en webserver der:
 1. Serverer frontend (static/)
-2. Modtager spørgsmål via POST /chat
+2. Modtager spørgsmål via POST /chat (simpel) eller GET /chat/stream (SSE)
 3. Kalder agent.py og returnerer svar + tool-kald
 
 Kør:
@@ -15,14 +15,17 @@ Kør:
 """
 
 import sys
+import json
+import queue
+import threading
 from pathlib import Path
 
 # Tilføj direct/ til path så vi kan importere agent
 sys.path.append(str(Path(__file__).parent.parent / "direct"))
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel
 
 from agent import StatistikAgent
@@ -41,10 +44,18 @@ class ChatRequest(BaseModel):
     message: str
 
 
+class TokenInfo(BaseModel):
+    input: int
+    output: int
+    total: int
+
+
 class ChatResponse(BaseModel):
     svar: str
     iterationer: int
     tool_kald: list
+    tokens: TokenInfo = None
+    pris_dkk: float = None
 
 
 @app.get("/")
@@ -59,13 +70,83 @@ def chat(request: ChatRequest):
     Modtag spørgsmål, kør agent, returner svar.
     
     Request body: {"message": "Hvad er befolkningstallet?"}
-    Response: {"svar": "...", "iterationer": 3, "tool_kald": [...]}
+    Response: {"svar": "...", "iterationer": 3, "tool_kald": [...], "tokens": {...}, "pris_dkk": 0.01}
     """
     resultat = agent.kør(request.message, verbose=False)
     return ChatResponse(
         svar=resultat["svar"],
         iterationer=resultat["iterationer"],
-        tool_kald=resultat["tool_kald"]
+        tool_kald=resultat["tool_kald"],
+        tokens=resultat.get("tokens"),
+        pris_dkk=resultat.get("pris_dkk")
+    )
+
+
+@app.get("/chat/stream")
+async def chat_stream(message: str):
+    """
+    SSE endpoint - sender tool-kald live mens agenten arbejder.
+    
+    Events:
+    - tool_call: {tool, input} - når et tool kaldes
+    - result: {svar, iterationer, tool_kald} - endeligt svar
+    - error: {message} - ved fejl
+    """
+    
+    def generate():
+        event_queue = queue.Queue()
+        result_holder = {}
+        
+        def on_tool_call(tool_name, tool_input):
+            """Callback der køres for hvert tool-kald"""
+            event_queue.put({
+                "type": "tool_call",
+                "data": {"tool": tool_name, "input": tool_input}
+            })
+        
+        def run_agent():
+            """Kør agent i separat tråd"""
+            try:
+                result = agent.kør(message, verbose=False, on_tool_call=on_tool_call)
+                result_holder["result"] = result
+                event_queue.put({"type": "done"})
+            except Exception as e:
+                event_queue.put({"type": "error", "data": {"message": str(e)}})
+        
+        # Start agent i baggrunden
+        thread = threading.Thread(target=run_agent)
+        thread.start()
+        
+        # Stream events til klienten
+        while True:
+            try:
+                event = event_queue.get(timeout=60)  # 60 sek timeout
+                
+                if event["type"] == "tool_call":
+                    yield f"event: tool_call\ndata: {json.dumps(event['data'], ensure_ascii=False)}\n\n"
+                
+                elif event["type"] == "done":
+                    result = result_holder.get("result", {})
+                    yield f"event: result\ndata: {json.dumps(result, ensure_ascii=False)}\n\n"
+                    break
+                
+                elif event["type"] == "error":
+                    yield f"event: error\ndata: {json.dumps(event['data'], ensure_ascii=False)}\n\n"
+                    break
+                    
+            except queue.Empty:
+                yield f"event: error\ndata: {json.dumps({'message': 'Timeout'}, ensure_ascii=False)}\n\n"
+                break
+        
+        thread.join()
+    
+    return StreamingResponse(
+        generate(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+        }
     )
 
 

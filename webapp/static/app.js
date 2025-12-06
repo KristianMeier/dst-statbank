@@ -1,5 +1,10 @@
 /**
  * app.js - Frontend logik til DST Statistik Agent
+ * 
+ * Features:
+ * - Streaming via Server-Sent Events (SSE)
+ * - Live tool-kald visning
+ * - Markdown rendering
  */
 
 const messagesContainer = document.getElementById('messages');
@@ -7,49 +12,99 @@ const chatForm = document.getElementById('chat-form');
 const messageInput = document.getElementById('message-input');
 const sendBtn = document.getElementById('send-btn');
 
+// Configure marked for safe rendering
+marked.setOptions({
+    breaks: true,
+    gfm: true
+});
+
 /**
- * Tilføj besked til chat
+ * Render markdown to HTML safely
  */
-function addMessage(content, type, toolCalls = null, iterations = null) {
+function renderMarkdown(text) {
+    return marked.parse(text);
+}
+
+/**
+ * Format tool arguments for display
+ */
+function formatToolArgs(input) {
+    if (!input) return '';
+    
+    const parts = [];
+    for (const [key, value] of Object.entries(input)) {
+        let displayValue = value;
+        if (typeof value === 'string') {
+            displayValue = `"${value}"`;
+        } else if (Array.isArray(value)) {
+            displayValue = JSON.stringify(value).substring(0, 50);
+            if (JSON.stringify(value).length > 50) displayValue += '...';
+        } else if (typeof value === 'object') {
+            displayValue = JSON.stringify(value).substring(0, 50);
+            if (JSON.stringify(value).length > 50) displayValue += '...';
+        }
+        parts.push(`${key}: ${displayValue}`);
+    }
+    return parts.join(', ');
+}
+
+/**
+ * Create a tool call element
+ */
+function createToolCallElement(tool, input) {
+    const toolDiv = document.createElement('div');
+    toolDiv.className = 'tool-call';
+    toolDiv.innerHTML = `
+        <span class="tool-icon">🔧</span>
+        <span class="tool-name">${tool}</span>
+        <span class="tool-args">(${formatToolArgs(input)})</span>
+    `;
+    return toolDiv;
+}
+
+/**
+ * Add a message to the chat
+ */
+function addMessage(content, type, options = {}) {
+    const { toolCalls = [], iterations = null, isStreaming = false } = options;
+    
     const messageDiv = document.createElement('div');
     messageDiv.className = `message ${type}`;
+    if (isStreaming) messageDiv.id = 'streaming-message';
     
-    // Vis tool-kald hvis det er et assistant-svar
-    if (type === 'assistant' && toolCalls && toolCalls.length > 0) {
+    // Tool calls container (for assistant messages)
+    if (type === 'assistant') {
         const toolsDiv = document.createElement('div');
         toolsDiv.className = 'tool-calls';
+        if (isStreaming) toolsDiv.id = 'streaming-tools';
         
         toolCalls.forEach(tool => {
-            const toolDiv = document.createElement('div');
-            toolDiv.className = 'tool-call';
-            
-            // Formatér argumenter
-            let argsStr = '';
-            if (tool.input) {
-                const args = Object.entries(tool.input)
-                    .map(([k, v]) => `${k}: ${JSON.stringify(v)}`)
-                    .join(', ');
-                argsStr = `(${args})`;
-            }
-            
-            toolDiv.innerHTML = `
-                <span class="tool-name">🔧 ${tool.tool}</span>
-                <span class="tool-args">${argsStr}</span>
-            `;
-            toolsDiv.appendChild(toolDiv);
+            toolsDiv.appendChild(createToolCallElement(tool.tool, tool.input));
         });
         
-        messageDiv.appendChild(toolsDiv);
+        if (toolCalls.length > 0 || isStreaming) {
+            messageDiv.appendChild(toolsDiv);
+        }
     }
     
-    // Selve beskeden
+    // Message content
     const contentDiv = document.createElement('div');
     contentDiv.className = 'message-content';
-    contentDiv.textContent = content;
+    
+    if (type === 'assistant' && content) {
+        contentDiv.innerHTML = renderMarkdown(content);
+    } else {
+        contentDiv.textContent = content || '';
+    }
+    
+    if (isStreaming && !content) {
+        contentDiv.innerHTML = '<span class="typing-indicator">Agenten arbejder<span class="dots"><span>.</span><span>.</span><span>.</span></span></span>';
+    }
+    
     messageDiv.appendChild(contentDiv);
     
-    // Vis antal iterationer
-    if (type === 'assistant' && iterations) {
+    // Iterations badge
+    if (iterations) {
         const iterDiv = document.createElement('div');
         iterDiv.className = 'iterations';
         iterDiv.textContent = `${iterations} iteration${iterations > 1 ? 'er' : ''}`;
@@ -58,63 +113,129 @@ function addMessage(content, type, toolCalls = null, iterations = null) {
     
     messagesContainer.appendChild(messageDiv);
     messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    
+    return messageDiv;
 }
 
 /**
- * Vis "tænker..." indikator
+ * Add a tool call to the streaming message
  */
-function showThinking() {
-    const thinkingDiv = document.createElement('div');
-    thinkingDiv.id = 'thinking';
-    thinkingDiv.className = 'thinking';
-    thinkingDiv.innerHTML = `
-        <span>Agent tænker</span>
-        <div class="dots">
-            <div class="dot"></div>
-            <div class="dot"></div>
-            <div class="dot"></div>
-        </div>
-    `;
-    messagesContainer.appendChild(thinkingDiv);
+function addStreamingToolCall(tool, input) {
+    let toolsDiv = document.getElementById('streaming-tools');
+    
+    if (!toolsDiv) {
+        const streamingMsg = document.getElementById('streaming-message');
+        if (streamingMsg) {
+            toolsDiv = document.createElement('div');
+            toolsDiv.className = 'tool-calls';
+            toolsDiv.id = 'streaming-tools';
+            streamingMsg.insertBefore(toolsDiv, streamingMsg.firstChild);
+        }
+    }
+    
+    if (toolsDiv) {
+        const toolEl = createToolCallElement(tool, input);
+        toolEl.classList.add('tool-call-animate');
+        toolsDiv.appendChild(toolEl);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+}
+
+/**
+ * Update the streaming message with final result
+ */
+function finalizeStreamingMessage(result) {
+    const streamingMsg = document.getElementById('streaming-message');
+    if (!streamingMsg) return;
+    
+    streamingMsg.removeAttribute('id');
+    
+    const contentDiv = streamingMsg.querySelector('.message-content');
+    if (contentDiv && result.svar) {
+        contentDiv.innerHTML = renderMarkdown(result.svar);
+    }
+    
+    // Add meta info (iterations + tokens + cost)
+    const metaDiv = document.createElement('div');
+    metaDiv.className = 'message-meta';
+    
+    let metaText = `${result.iterationer} iteration${result.iterationer > 1 ? 'er' : ''}`;
+    
+    if (result.tokens) {
+        metaText += ` · ${result.tokens.total.toLocaleString('da-DK')} tokens`;
+    }
+    
+    if (result.pris_dkk !== undefined && result.pris_dkk !== null) {
+        const prisFormatted = result.pris_dkk < 0.01 
+            ? '< 0,01' 
+            : result.pris_dkk.toLocaleString('da-DK', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+        metaText += ` · ${prisFormatted} kr`;
+    }
+    
+    metaDiv.textContent = metaText;
+    streamingMsg.appendChild(metaDiv);
+    
+    // Clean up tools div id
+    const toolsDiv = document.getElementById('streaming-tools');
+    if (toolsDiv) toolsDiv.removeAttribute('id');
+    
     messagesContainer.scrollTop = messagesContainer.scrollHeight;
 }
 
 /**
- * Fjern "tænker..." indikator
+ * Set button loading state
  */
-function hideThinking() {
-    const thinking = document.getElementById('thinking');
-    if (thinking) {
-        thinking.remove();
+function setLoading(isLoading) {
+    messageInput.disabled = isLoading;
+    sendBtn.disabled = isLoading;
+    
+    const btnText = sendBtn.querySelector('.btn-text');
+    const btnLoading = sendBtn.querySelector('.btn-loading');
+    
+    if (btnText && btnLoading) {
+        btnText.style.display = isLoading ? 'none' : 'inline';
+        btnLoading.style.display = isLoading ? 'inline-flex' : 'none';
     }
 }
 
 /**
- * Send besked til backend
+ * Send message using SSE streaming
  */
-async function sendMessage(message) {
-    try {
-        const response = await fetch('/chat', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ message: message })
+async function sendMessageStreaming(message) {
+    return new Promise((resolve, reject) => {
+        const encodedMessage = encodeURIComponent(message);
+        const eventSource = new EventSource(`/chat/stream?message=${encodedMessage}`);
+        
+        eventSource.addEventListener('tool_call', (e) => {
+            const data = JSON.parse(e.data);
+            addStreamingToolCall(data.tool, data.input);
         });
         
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
+        eventSource.addEventListener('result', (e) => {
+            const result = JSON.parse(e.data);
+            eventSource.close();
+            resolve(result);
+        });
         
-        return await response.json();
-    } catch (error) {
-        console.error('Fejl ved afsendelse:', error);
-        throw error;
-    }
+        eventSource.addEventListener('error', (e) => {
+            eventSource.close();
+            if (e.data) {
+                const error = JSON.parse(e.data);
+                reject(new Error(error.message));
+            } else {
+                reject(new Error('Forbindelse mistet'));
+            }
+        });
+        
+        eventSource.onerror = () => {
+            eventSource.close();
+            reject(new Error('Forbindelse mistet'));
+        };
+    });
 }
 
 /**
- * Håndtér formular-submit
+ * Handle form submit
  */
 chatForm.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -122,37 +243,41 @@ chatForm.addEventListener('submit', async (e) => {
     const message = messageInput.value.trim();
     if (!message) return;
     
-    // Deaktiver input mens vi venter
-    messageInput.disabled = true;
-    sendBtn.disabled = true;
+    // Disable input
+    setLoading(true);
     
-    // Vis brugerens besked
+    // Show user message
     addMessage(message, 'user');
     messageInput.value = '';
     
-    // Vis "tænker..."
-    showThinking();
+    // Create streaming placeholder
+    addMessage('', 'assistant', { isStreaming: true });
     
     try {
-        // Send til backend
-        const result = await sendMessage(message);
+        // Use streaming endpoint
+        const result = await sendMessageStreaming(message);
         
-        // Fjern "tænker..."
-        hideThinking();
-        
-        // Vis svar med tool-kald
-        addMessage(result.svar, 'assistant', result.tool_kald, result.iterationer);
+        // Update with final result
+        finalizeStreamingMessage(result);
         
     } catch (error) {
-        hideThinking();
-        addMessage('Beklager, der opstod en fejl. Prøv igen.', 'assistant');
+        console.error('Fejl:', error);
+        
+        // Update streaming message with error
+        const streamingMsg = document.getElementById('streaming-message');
+        if (streamingMsg) {
+            const contentDiv = streamingMsg.querySelector('.message-content');
+            if (contentDiv) {
+                contentDiv.innerHTML = '<span class="error-message">Beklager, der opstod en fejl. Prøv igen.</span>';
+            }
+            streamingMsg.removeAttribute('id');
+        }
     }
     
-    // Genaktiver input
-    messageInput.disabled = false;
-    sendBtn.disabled = false;
+    // Re-enable input
+    setLoading(false);
     messageInput.focus();
 });
 
-// Fokuser på input ved load
+// Focus input on load
 messageInput.focus();

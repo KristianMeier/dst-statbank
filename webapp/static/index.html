@@ -5,12 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DST Statistik Agent</title>
     <link rel="stylesheet" href="/static/style.css">
+    <!-- Marked.js for markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>📊 DST Statistik Agent</h1>
-            <p>Spørg om dansk statistik – agenten finder og henter data for dig</p>
+            <div class="header-content">
+                <h1>📊 DST Statistik Agent</h1>
+                <p>Spørg om dansk statistik – agenten finder og henter data for dig</p>
+            </div>
         </header>
 
         <main>
@@ -19,12 +23,12 @@
                     <!-- Beskeder kommer her -->
                     <div class="message assistant">
                         <div class="message-content">
-                            Hej! Jeg kan hjælpe dig med at finde statistik fra Danmarks Statistik. 
-                            Prøv fx at spørge:
+                            <p>Hej! Jeg kan hjælpe dig med at finde statistik fra Danmarks Statistik.</p>
+                            <p>Prøv fx at spørge:</p>
                             <ul>
                                 <li>"Hvad er befolkningstallet i Danmark?"</li>
+                                <li>"Hvor mange mænd over 65 bor i Aarhus?"</li>
                                 <li>"Hvordan har inflationen udviklet sig?"</li>
-                                <li>"Find tabeller om arbejdsløshed"</li>
                             </ul>
                         </div>
                     </div>
@@ -38,7 +42,12 @@
                         autocomplete="off"
                         required
                     >
-                    <button type="submit" id="send-btn">Send</button>
+                    <button type="submit" id="send-btn">
+                        <span class="btn-text">Send</span>
+                        <span class="btn-loading" style="display: none;">
+                            <span class="spinner"></span>
+                        </span>
+                    </button>
                 </form>
             </div>
         </main>
