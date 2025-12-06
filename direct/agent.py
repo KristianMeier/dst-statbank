@@ -32,7 +32,7 @@ class StatistikAgent:
     def __init__(self):
         self.client = Anthropic(api_key=API_KEY)
         self.model = "claude-sonnet-4-5-20250929"
-        self.max_iterations = 10
+        self.max_iterations = 15  # Øget for komplekse spørgsmål
         
         self.system_prompt = """Du er en ekspert-assistent for Danmarks Statistik API.
 

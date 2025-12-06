@@ -17,6 +17,7 @@ API_TIMEOUT = 30.0  # Max ventetid på API-svar
 
 # Load lokal tabel-cache én gang ved opstart
 _TABELLER_CACHE = None
+_HINTS_CACHE = None
 
 def _load_tabeller_cache():
     """Load tabeller fra lokal JSON-fil."""
@@ -29,6 +30,18 @@ def _load_tabeller_cache():
         except (FileNotFoundError, json.JSONDecodeError):
             _TABELLER_CACHE = []
     return _TABELLER_CACHE
+
+def _load_hints():
+    """Load søgetips fra hints-fil."""
+    global _HINTS_CACHE
+    if _HINTS_CACHE is None:
+        hints_path = Path(__file__).parent / "tabel_hints.json"
+        try:
+            with open(hints_path, "r", encoding="utf-8") as f:
+                _HINTS_CACHE = json.load(f)
+        except (FileNotFoundError, json.JSONDecodeError):
+            _HINTS_CACHE = {"søgetips": {}}
+    return _HINTS_CACHE
 
 
 def _handle_api_request(url: str, body: dict, context: str = "") -> tuple:
@@ -64,24 +77,53 @@ def soeg_tabeller(soegeord: str) -> dict:
         Dict med matchende tabeller
     """
     tabeller = _load_tabeller_cache()
+    hints = _load_hints()
     
     if not tabeller:
         return {"status": "error", "besked": "Tabel-cache ikke tilgængelig"}
     
+    # Tjek først om vi har direkte hints for søgeordet
+    soegeord_lower = soegeord.lower().strip()
+    hint_tabeller = []
+    for hint_key, tabel_ids in hints.get("søgetips", {}).items():
+        if hint_key in soegeord_lower or soegeord_lower in hint_key:
+            hint_tabeller.extend(tabel_ids)
+    
     # Søg i alle ord i søgestrengen
-    soegeord_list = soegeord.lower().split()
+    soegeord_list = soegeord_lower.split()
     
     matches = []
+    
+    # Først tilføj hint-tabeller hvis de findes
+    if hint_tabeller:
+        tabeller_dict = {t["id"]: t for t in tabeller}
+        for tabel_id in hint_tabeller:
+            if tabel_id in tabeller_dict:
+                t = tabeller_dict[tabel_id]
+                matches.append({
+                    "id": t["id"], 
+                    "navn": t["text"],
+                    "variable": t.get("variables", []),
+                    "anbefalet": True
+                })
+    
+    # Derefter søg i tabel-navne
     for t in tabeller:
+        # Skip hvis allerede tilføjet via hints
+        if any(m["id"] == t["id"] for m in matches):
+            continue
+            
         text_lower = t.get("text", "").lower()
-        # Match hvis ALLE søgeord findes i teksten
-        if all(word in text_lower for word in soegeord_list):
+        tabel_id_lower = t.get("id", "").lower()
+        
+        # Match hvis MINDST ÉT søgeord findes i teksten eller ID
+        if any(word in text_lower or word in tabel_id_lower for word in soegeord_list):
             matches.append({
                 "id": t["id"], 
                 "navn": t["text"],
                 "variable": t.get("variables", [])
             })
-        if len(matches) >= 15:  # Max 15 resultater
+        if len(matches) >= 20:  # Max 20 resultater
             break
     
     if matches:
@@ -92,7 +134,11 @@ def soeg_tabeller(soegeord: str) -> dict:
             "total_tabeller": len(tabeller)
         }
     else:
-        return {"status": "no_matches", "besked": f"Ingen tabeller fundet om '{soegeord}'. Prøv andre søgeord."}
+        # Foreslå synonymer
+        return {
+            "status": "no_matches", 
+            "besked": f"Ingen tabeller fundet om '{soegeord}'. Prøv andre søgeord eller synonymer."
+        }
 
 
 def hent_tabel_info(tabel_id: str) -> dict:

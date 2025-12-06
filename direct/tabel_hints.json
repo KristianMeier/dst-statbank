@@ -1,0 +1,59 @@
+{
+  "søgetips": {
+    "løn": ["LONS20", "LONS50", "LONS60"],
+    "gennemsnitsløn": ["LONS20", "LONS50"],
+    "månedsløn": ["LONS20"],
+    "timeløn": ["LONS60"],
+    "indkomst": ["INDKP101", "INDKP201", "AINDK1"],
+    "kræft": ["DODA1", "DODB1"],
+    "cancer": ["DODA1", "DODB1"],
+    "dødsårsag": ["DODA1", "DODB1"],
+    "død": ["DODA1", "DODB1", "DOD"],
+    "dødsfald": ["DODA1", "DODB1", "DOD"],
+    "husleje": ["BYGV22", "BYGV88"],
+    "bolig": ["BOL101", "BOL201", "BYGV01", "BYGV22"],
+    "lejlighed": ["BYGV22", "BYGV88"],
+    "uddannelse": ["KRHFU1", "UDDAKT10"],
+    "studerende": ["UDDAKT10", "UDDAKT20"],
+    "sundhed": ["SUND10", "SYGAB"],
+    "sygdom": ["SYGAB", "SUND10"],
+    "landbrug": ["HDYR1", "AFG1"],
+    "eksport": ["UHV3", "UHV8"],
+    "import": ["UHV3", "UHV8"],
+    "handel": ["OEKO1", "DET1"],
+    "turisme": ["HOTEL1", "TURIST"],
+    "energi": ["ENE2HA", "ENERGI1"],
+    "el": ["ENE2HA", "ELSALG"],
+    "affald": ["AFFALD1", "AFFALD2"],
+    "co2": ["DRIVHUS", "ENERGI1"],
+    "klima": ["DRIVHUS"],
+    "fortjeneste": ["LONS60"]
+  },
+  "variabelkoder": {
+    "hele_landet": "000",
+    "mænd": "1",
+    "kvinder": "2",
+    "alle_aldre": "TOT",
+    "seneste": "(1)",
+    "seneste_12": "(-n+12)"
+  },
+  "kommunekoder": {
+    "København": "101",
+    "Aarhus": "751",
+    "Odense": "461",
+    "Aalborg": "851",
+    "Frederiksberg": "147",
+    "Esbjerg": "561",
+    "Randers": "730",
+    "Horsens": "615",
+    "Kolding": "621",
+    "Vejle": "630"
+  },
+  "regionkoder": {
+    "Hovedstaden": "084",
+    "Sjælland": "085",
+    "Syddanmark": "083",
+    "Midtjylland": "082",
+    "Nordjylland": "081"
+  }
+}
