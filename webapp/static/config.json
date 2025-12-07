@@ -5,8 +5,7 @@
     "nothing-found": "\"{soegeord}\" gav mig ikke noget",
     "found-table": "**Fandt tabellen** {tabel_id}. Undersøger dens indhold vba. https://api.statbank.dk/v1/tableinfo",
     "getting-data": "**Henter data** fra {tabel_id} via https://api.statbank.dk/v1/data",
-    "api-no-answer": "API'et **svarer ikke**. Prøv igen om lidt.",
-    "no-result": "Jeg blev lavet d. 6. december 2025 og er **meget uerfaren** til at søge. Kan du hjælpe mig lidt på vej med en omformulering af spørgsmålet?"
+    "api-no-answer": "API'et **svarer ikke**. Prøv igen om lidt."
   },
   "meta": {
     "iteration": "iteration",

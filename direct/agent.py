@@ -14,13 +14,18 @@ Kræver:
 
 import json
 import os
+import sys
 import logging
 from datetime import datetime
 from anthropic import Anthropic
 from tools import TOOL_DEFINITIONS, TOOL_FUNCTIONS
 
-# API key: brug env var hvis tilgængelig (Replit), ellers fallback til hardcoded (lokal dev)
-API_KEY = os.environ.get("ANTHROPIC_API_KEY", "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")
+# Tilføj webapp/ til path så vi kan importere config
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'webapp'))
+from config import (
+    ANTHROPIC_API_KEY, CLAUDE_MODEL, MAX_SEARCH_ATTEMPTS,
+    MESSAGES, SYSTEM_PROMPT
+)
 
 # Setup logging - both console and file
 log_dir = os.path.dirname(os.path.abspath(__file__))
@@ -52,97 +57,9 @@ class StatistikAgent:
     """
     
     def __init__(self):
-        self.client = Anthropic(api_key=API_KEY)
-        self.model = "claude-sonnet-4-5-20250929"
-        self.max_iterations = 15  # Øget for komplekse spørgsmål
-        
-        self.system_prompt = """Du er en ekspert-assistent for Danmarks Statistik API.
-
-Du har adgang til følgende tools:
-- soeg_tabeller(soegeord): Søg efter tabeller om et emne
-- hent_tabel_info(tabel_id): Hent metadata om en tabel (variable og gyldige værdier)
-- hent_data(tabel_id, variable): Hent data fra en tabel
-
-## VIGTIG ARBEJDSGANG - FØLG DENNE RÆKKEFØLGE!
-
-1. **ALTID START MED soeg_tabeller** - søg efter relevante tabeller med et passende søgeord
-2. Kald derefter hent_tabel_info for at finde de korrekte variabelkoder
-3. Kald til sidst hent_data med de korrekte koder
-
-**DU SKAL ALTID SØGE FØRST!** Også selvom du tror du kender tabel-ID'et.
-Søgningen er hurtig (lokal cache) og viser brugeren at du arbejder.
-
-## VARIABLE SYNTAKS
-
-Når du kalder hent_data, brug variable-listen sådan:
-- Brug "kode" for variabel-ID (fx "OMRÅDE", "KØN", "TID")
-- Brug "vaerdier" for liste af værdikoder
-
-**Tidsperiode genveje:**
-- ["(1)"] = seneste periode
-- ["(-n+6)"] = seneste 6 perioder
-- ["(-n+12)"] = seneste 12 perioder
-
-**Eksempler:**
-- Hele landet: {"kode": "OMRÅDE", "vaerdier": ["000"]}
-- Mænd: {"kode": "KØN", "vaerdier": ["1"]}
-- Kvinder: {"kode": "KØN", "vaerdier": ["2"]}
-- Seneste kvartal: {"kode": "TID", "vaerdier": ["(1)"]}
-- Aarhus kommune: {"kode": "OMRÅDE", "vaerdier": ["751"]}
-
-## REGION- OG KOMMUNEKODER
-
-Regioner:
-- 081 = Region Nordjylland
-- 082 = Region Midtjylland  
-- 083 = Region Syddanmark
-- 084 = Region Hovedstaden
-- 085 = Region Sjælland
-
-Store kommuner:
-- 101 = København
-- 751 = Aarhus
-- 461 = Odense
-- 851 = Aalborg
-
-## REGLER
-
-1. Angiv ALTID kilde (tabel og periode) i dit svar
-2. Vær præcis med tal
-3. Hvis du er usikker på koder, kald hent_tabel_info først
-4. Brug danske navne når du svarer brugeren
-
-## DINE MULIGHEDER
-
-Du har adgang til **alle 2.228 tabeller** i Danmarks Statistik via soeg_tabeller!
-Søgningen er hurtig (lokal cache), så brug den gerne til at finde relevante tabeller.
-
-Tabellerne dækker emner som:
-- Befolkning, fødsler, dødsfald, indvandring
-- Arbejdsmarked, ledighed, beskæftigelse
-- Priser, inflation, forbrugerprisindeks
-- Økonomi, BNP, handel, eksport/import
-- Uddannelse, kriminalitet, sundhed
-- Boliger, biler, transport, miljø
-- Og meget mere!
-
-**HVIS DU IKKE KAN FINDE DATA:**
-Prøv andre søgeord. Hvis du stadig ikke finder noget, sig:
-"Jeg kunne ikke finde en tabel om dette emne. Du kan selv søge på: https://www.statistikbanken.dk"
-
-**HVIS API'ET TIMER UD (status: timeout):**
-Sig: "Danmarks Statistik API svarer desværre ikke lige nu. Prøv venligst igen om et øjeblik."
-Lad være med at prøve igen - brugeren kan selv stille spørgsmålet igen.
-
-**ALDRIG opfind tal** - hvis du ikke kan finde data, sig det ærligt.
-**ALDRIG gæt på koder** - brug hent_tabel_info for at finde de rigtige koder.
-
-## SAMTALEHUKOMMELSE
-
-Du kan se de seneste 3 beskeder i samtalen. Hvis brugeren spørger til noget du sagde tidligere,
-og det ikke er i historikken, så forklar venligt:
-"Jeg kan kun huske de seneste 3 udvekslinger i vores samtale for at holde omkostningerne nede.
-Hvis du refererer til noget fra tidligere, så stil gerne spørgsmålet igen."""
+        self.client = Anthropic(api_key=ANTHROPIC_API_KEY)
+        self.model = CLAUDE_MODEL
+        self.system_prompt = SYSTEM_PROMPT
 
     def kør(self, spørgsmål: str, verbose: bool = True, on_tool_call: callable = None, 
              historik: list = None) -> dict:
@@ -172,13 +89,16 @@ Hvis du refererer til noget fra tidligere, så stil gerne spørgsmålet igen."""
         iteration = 0
         tool_kald = []
         search_attempts = 0  # Tæller for soeg_tabeller kald
-        max_search_attempts = 5  # Max antal søgninger før vi beder om hjælp
         
         # Token tracking
         total_input_tokens = 0
         total_output_tokens = 0
         
-        while iteration < self.max_iterations:
+        # Vi bruger kun MAX_SEARCH_ATTEMPTS som begrænsning (typisk 5)
+        # Agenten stopper når den har svaret eller nået max søgninger
+        max_iterations = MAX_SEARCH_ATTEMPTS * 3  # Sikkerhedsgrænse
+        
+        while iteration < max_iterations:
             iteration += 1
             
             logger.debug(f"--- Iteration {iteration} ---")
@@ -214,7 +134,7 @@ Hvis du refererer til noget fra tidligere, så stil gerne spørgsmålet igen."""
                             total_input_tokens, total_output_tokens
                         )
                 return self._make_result(
-                    "Kunne ikke generere svar.", iteration, tool_kald,
+                    MESSAGES["no_response"], iteration, tool_kald,
                     total_input_tokens, total_output_tokens
                 )
             
@@ -238,11 +158,10 @@ Hvis du refererer til noget fra tidligere, så stil gerne spørgsmålet igen."""
                             logger.debug(f"  Søgeforsøg #{search_attempts}")
                             
                             # Afbryd hvis vi har nået max søgninger
-                            if search_attempts >= max_search_attempts:
-                                logger.warning(f"Max søgeforsøg nået ({max_search_attempts})")
-                                no_result_msg = "Jeg blev lavet d. 6. december 2025 og er meget uerfaren til at søge. Kan du hjælpe mig lidt på vej med en omformulering af spørgsmålet?"
+                            if search_attempts >= MAX_SEARCH_ATTEMPTS:
+                                logger.warning(f"Max søgeforsøg nået ({MAX_SEARCH_ATTEMPTS})")
                                 return self._make_result(
-                                    no_result_msg, iteration, tool_kald,
+                                    MESSAGES["no_result"], iteration, tool_kald,
                                     total_input_tokens, total_output_tokens
                                 )
                         
@@ -260,7 +179,7 @@ Hvis du refererer til noget fra tidligere, så stil gerne spørgsmålet igen."""
                             result = TOOL_FUNCTIONS[tool_name](**tool_input)
                             logger.debug(f"  Tool resultat: {json.dumps(result, ensure_ascii=False)[:200]}...")
                         else:
-                            result = {"error": f"Ukendt tool: {tool_name}"}
+                            result = {"error": MESSAGES["unknown_tool"].format(tool_name=tool_name)}
                             logger.error(f"  Ukendt tool: {tool_name}")
                         
                         tool_results.append({
@@ -271,9 +190,9 @@ Hvis du refererer til noget fra tidligere, så stil gerne spørgsmålet igen."""
                 
                 messages.append({"role": "user", "content": tool_results})
         
-        logger.warning(f"Max iterationer nået ({self.max_iterations})")
+        logger.warning(f"Max iterationer nået ({max_iterations})")
         return self._make_result(
-            "Max iterationer nået. Det er ikke gratis at spørge Anthropics A.I. Jeg var ikke god nok til at kunne besvare spørgsmålet på det givne antal iterationer.", iteration, tool_kald,
+            MESSAGES["max_iterations"], iteration, tool_kald,
             total_input_tokens, total_output_tokens
         )
     

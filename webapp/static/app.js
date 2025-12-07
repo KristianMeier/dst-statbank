@@ -29,7 +29,7 @@ marked.setOptions({
  * Initialize app
  */
 async function init() {
-    await loadI18n();
+    await loadconfig();
     messageInput.focus();
 }
 
@@ -60,7 +60,7 @@ function addMessage(content, type, options = {}) {
     
     if (isStreaming && !content) {
         // Tilføj "Tænker" som første thought element
-        const thinkerText = i18n?.messages?.thinker || 'Tænker...';
+        const thinkerText = config?.messages?.thinker || 'Tænker...';
         const thinkerDiv = createThoughtElement(thinkerText, false, 'thinker');
         thoughtContainer.appendChild(thinkerDiv);
         
@@ -123,7 +123,7 @@ function handleToolCall(tool, input) {
         // Hvis vi havde et tidligere søgeord, vis "nothing-found" for det
         if (lastSearchWord !== null) {
             const nothingFoundText = formatMessage(
-                i18n?.messages?.['nothing-found'] || '"{soegeord}" gav mig ikke lige noget',
+                config?.messages?.['nothing-found'] || '"{soegeord}" gav mig ikke lige noget',
                 { soegeord: lastSearchWord }
             );
             addThoughtStep(nothingFoundText, false, 'nothing');
@@ -131,7 +131,7 @@ function handleToolCall(tool, input) {
         
         // Vis det nye søgeord
         const searchText = formatMessage(
-            i18n?.messages?.['search-word'] || 'Søger efter "{soegeord}"',
+            config?.messages?.['search-word'] || 'Søger efter "{soegeord}"',
             { soegeord }
         );
         addThoughtStep(searchText, true, 'search');
@@ -165,14 +165,14 @@ function handleToolCall(tool, input) {
         
         // Vis found-table
         const foundText = formatMessage(
-            i18n?.messages?.['found-table'] || 'Fandt tabellen {tabel_id}',
+            config?.messages?.['found-table'] || 'Fandt tabellen {tabel_id}',
             { tabel_id: tabelId }
         );
         addThoughtStep(foundText, false, 'found');
         
         // Vis getting-data med animation
         const gettingText = formatMessage(
-            i18n?.messages?.['getting-data'] || 'Henter data fra {tabel_id}',
+            config?.messages?.['getting-data'] || 'Henter data fra {tabel_id}',
             { tabel_id: tabelId }
         );
         addThoughtStep(gettingText, true, 'loading');
@@ -244,13 +244,13 @@ async function sendMessageStreaming(message) {
                 const error = JSON.parse(e.data);
                 reject(new Error(error.message));
             } else {
-                reject(new Error(i18n?.messages?.['api-no-answer'] || 'Forbindelse mistet'));
+                reject(new Error(config?.messages?.['api-no-answer'] || 'Forbindelse mistet'));
             }
         });
         
         eventSource.onerror = () => {
             eventSource.close();
-            reject(new Error(i18n?.messages?.['api-no-answer'] || 'Forbindelse mistet'));
+            reject(new Error(config?.messages?.['api-no-answer'] || 'Forbindelse mistet'));
         };
     });
 }
@@ -285,7 +285,7 @@ chatForm.addEventListener('submit', async (e) => {
         if (streamingMsg) {
             const contentDiv = streamingMsg.querySelector('.message-content');
             if (contentDiv) {
-                const errorText = i18n?.messages?.['api-no-answer'] || 'Der opstod en fejl. Prøv igen.';
+                const errorText = config?.messages?.['api-no-answer'] || 'Der opstod en fejl. Prøv igen.';
                 contentDiv.innerHTML = `<div class="api-error"><span class="error-icon">⏱️</span> ${errorText}</div>`;
             }
             streamingMsg.removeAttribute('id');

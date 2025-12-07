@@ -29,6 +29,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel
 
 from agent import StatistikAgent
+from config import MAX_HISTORY
 
 # Opret app
 app = FastAPI(title="DST Statistik Agent")
@@ -41,7 +42,6 @@ agent = StatistikAgent()
 
 # Session storage for samtalehistorik (in-memory)
 # Key: session_id, Value: list of {role, content}
-MAX_HISTORY = 3  # Max antal udvekslinger (user+assistant par)
 sessions = {}  # dict[str, list]
 
 

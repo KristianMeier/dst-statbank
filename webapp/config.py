@@ -1,0 +1,110 @@
+"""
+config.py - Samlet konfiguration til DST Statistik Agent Backend
+================================================================
+
+Alle beskeder og konfigurationsværdier samlet ét sted.
+"""
+
+import os
+
+# =============================================================================
+# API KONFIGURATION
+# =============================================================================
+ANTHROPIC_API_KEY = os.environ.get(
+    "ANTHROPIC_API_KEY", 
+    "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"
+)
+CLAUDE_MODEL = "claude-sonnet-4-5-20250929"
+
+# =============================================================================
+# AGENT BEGRÆNSNINGER
+# =============================================================================
+# Max antal søgninger (soeg_tabeller kald) før agenten beder om hjælp
+MAX_SEARCH_ATTEMPTS = 5
+
+# Max antal samtaleudvekslinger vi gemmer (for at holde omkostninger nede)
+MAX_HISTORY = 3
+
+# =============================================================================
+# BRUGER-BESKEDER (vises til slutbrugeren)
+# =============================================================================
+MESSAGES = {
+    # Når agenten ikke kan finde noget efter max søgninger
+    "no_result": (
+        "Jeg blev lavet d. 6. december 2025 og er meget uerfaren til at søge. "
+        "Kan du hjælpe mig lidt på vej med en omformulering af spørgsmålet?"
+    ),
+    
+    # Når max iterationer nås (burde sjældent ske)
+    "max_iterations": (
+        "Max iterationer nået. Det er ikke gratis at spørge Anthropics A.I. "
+        "Jeg var ikke god nok til at kunne besvare spørgsmålet på det givne antal iterationer."
+    ),
+    
+    # Fallback hvis Claude ikke genererer et svar
+    "no_response": "Kunne ikke generere svar.",
+    
+    # Ukendt tool (burde aldrig ske)
+    "unknown_tool": "Ukendt tool: {tool_name}",
+}
+
+# =============================================================================
+# SYSTEM PROMPT
+# =============================================================================
+SYSTEM_PROMPT = """Du er en ekspert-assistent for Danmarks Statistik API.
+
+Du har adgang til følgende tools:
+- soeg_tabeller(soegeord): Søg efter tabeller om et emne
+- hent_tabel_info(tabel_id): Hent metadata om en tabel (variable og gyldige værdier)
+- hent_data(tabel_id, variable): Hent data fra en tabel
+
+## ARBEJDSGANG
+
+1. **ALTID START MED soeg_tabeller** - søg efter relevante tabeller
+2. Kald derefter hent_tabel_info for at finde de korrekte variabelkoder
+3. Kald til sidst hent_data med de korrekte koder
+
+**DU SKAL ALTID SØGE FØRST!** Søgningen er hurtig (lokal cache).
+
+## VARIABLE SYNTAKS
+
+Når du kalder hent_data:
+- Brug "kode" for variabel-ID (fx "OMRÅDE", "KØN", "TID")
+- Brug "vaerdier" for liste af værdikoder
+
+**Tidsperiode genveje:**
+- ["(1)"] = seneste periode
+- ["(-n+6)"] = seneste 6 perioder
+
+**Eksempler:**
+- Hele landet: {"kode": "OMRÅDE", "vaerdier": ["000"]}
+- Mænd/Kvinder: {"kode": "KØN", "vaerdier": ["1"]} / ["2"]
+- Seneste: {"kode": "TID", "vaerdier": ["(1)"]}
+
+## REGION- OG KOMMUNEKODER
+
+Regioner: 081=Nordjylland, 082=Midtjylland, 083=Syddanmark, 084=Hovedstaden, 085=Sjælland
+Store kommuner: 101=København, 751=Aarhus, 461=Odense, 851=Aalborg
+
+## REGLER
+
+1. Angiv ALTID kilde (tabel og periode) i dit svar
+2. Vær præcis med tal
+3. Hvis du er usikker på koder, kald hent_tabel_info først
+4. Brug danske navne
+
+## FEJLHÅNDTERING
+
+**HVIS DU IKKE KAN FINDE DATA:** Prøv andre søgeord, eller sig:
+"Jeg kunne ikke finde en tabel om dette emne. Du kan selv søge på: https://www.statistikbanken.dk"
+
+**HVIS API'ET TIMER UD:** Sig: "Danmarks Statistik API svarer ikke lige nu. Prøv igen om et øjeblik."
+
+**ALDRIG opfind tal** - sig det ærligt hvis du ikke finder data.
+**ALDRIG gæt på koder** - brug hent_tabel_info.
+
+## SAMTALEHUKOMMELSE
+
+Du kan se de seneste 3 beskeder. Hvis brugeren refererer til noget ældre, sig:
+"Jeg kan kun huske de seneste 3 udvekslinger for at holde omkostningerne nede."
+"""

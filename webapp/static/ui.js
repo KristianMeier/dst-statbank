@@ -2,17 +2,17 @@
  * ui.js - UI helpers til DST Statistik Agent
  */
 
-// i18n tekster (loaded async)
-let i18n = null;
+// config tekster (loaded async)
+let config = null;
 
 /**
- * Load i18n tekster
+ * Load config tekster
  */
-async function loadI18n() {
-    if (i18n) return i18n;
-    const response = await fetch('/static/i18n.json');
-    i18n = await response.json();
-    return i18n;
+async function loadconfig() {
+    if (config) return config;
+    const response = await fetch('/static/config.json');
+    config = await response.json();
+    return config;
 }
 
 /**
@@ -70,8 +70,8 @@ function setLoading(isLoading, messageInput, sendBtn) {
  */
 function formatMetaText(result) {
     const iterLabel = result.iterationer > 1 
-        ? i18n?.meta?.iterations || 'iterationer'
-        : i18n?.meta?.iteration || 'iteration';
+        ? config?.meta?.iterations || 'iterationer'
+        : config?.meta?.iteration || 'iteration';
     
     let metaText = `${result.iterationer} ${iterLabel}`;
     
