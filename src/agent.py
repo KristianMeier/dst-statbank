@@ -14,14 +14,10 @@ Kræver:
 
 import json
 import os
-import sys
 import logging
 from datetime import datetime
 from anthropic import Anthropic
 from tools import TOOL_DEFINITIONS, TOOL_FUNCTIONS
-
-# Tilføj webapp/ til path så vi kan importere config
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'webapp'))
 from config import (
     ANTHROPIC_API_KEY, CLAUDE_MODEL, MAX_SEARCH_ATTEMPTS,
     MESSAGES, SYSTEM_PROMPT

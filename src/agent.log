@@ -298,3 +298,30 @@ Baseret på **overnatningsstatistikken** kan jeg give dig følgende overblik:
 **Fordelt efter pendlings...
 2025-12-06 16:57:21 | INFO     | FÆRDIG: 4 iterationer, 5 tool-kald, 28130 tokens
 2025-12-06 16:57:21 | INFO     | ------------------------------------------------------------
+2025-12-07 15:36:27 | INFO     | ============================================================
+2025-12-07 15:36:27 | INFO     | NY FORESPØRGSEL: ssdf
+2025-12-07 15:36:27 | INFO     | ============================================================
+2025-12-07 15:36:27 | DEBUG    | --- Iteration 1 ---
+2025-12-07 15:36:33 | DEBUG    | Tokens denne iteration: input=1703, output=134
+2025-12-07 15:36:33 | DEBUG    | LLM beslutning: end_turn
+2025-12-07 15:36:33 | INFO     | SVAR GENERERET (353 tegn)
+2025-12-07 15:36:33 | DEBUG    | Svar: Hej! Jeg er her for at hjælpe dig med statistikdata fra Danmarks Statistik. 
+
+Det ser ud til, at din besked ikke indeholder et spørgsmål. Hvad kan jeg hjælpe dig med? 
+
+Jeg kan for eksempel finde data...
+2025-12-07 15:36:33 | INFO     | FÆRDIG: 1 iterationer, 0 tool-kald, 1837 tokens
+2025-12-07 15:36:33 | INFO     | ------------------------------------------------------------
+2025-12-07 15:36:47 | INFO     | ============================================================
+2025-12-07 15:36:47 | INFO     | NY FORESPØRGSEL: Hva der godt aktie?
+2025-12-07 15:36:47 | INFO     | ============================================================
+2025-12-07 15:36:47 | DEBUG    | --- Iteration 1 ---
+2025-12-07 15:36:56 | DEBUG    | Tokens denne iteration: input=1849, output=244
+2025-12-07 15:36:56 | DEBUG    | LLM beslutning: end_turn
+2025-12-07 15:36:56 | INFO     | SVAR GENERERET (667 tegn)
+2025-12-07 15:36:56 | DEBUG    | Svar: Jeg forstår at du spørger om aktier, men jeg skal desværre skuffe dig - jeg har kun adgang til data fra **Danmarks Statistik**, som primært indeholder:
+
+- Befolkningsstatistik
+- Arbejdsmarkedsdata (le...
+2025-12-07 15:36:56 | INFO     | FÆRDIG: 1 iterationer, 0 tool-kald, 2093 tokens
+2025-12-07 15:36:56 | INFO     | ------------------------------------------------------------

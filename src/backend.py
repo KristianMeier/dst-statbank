@@ -8,20 +8,15 @@ Starter en webserver der:
 3. Kalder agent.py og returnerer svar + tool-kald
 
 Kør:
-    cd webapp
+    cd src
     uvicorn backend:app --reload
 
 Åbn: http://localhost:8000
 """
 
-import sys
 import json
 import queue
 import threading
-from pathlib import Path
-
-# Tilføj direct/ til path så vi kan importere agent
-sys.path.append(str(Path(__file__).parent.parent / "direct"))
 
 from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
