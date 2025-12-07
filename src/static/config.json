@@ -5,8 +5,7 @@
     "nothing-found": [
       "**Hmm..**, \"{soegeord}\" gav ikke noget – prøver en anden vinkel",
       "**Ikke helt...** prøver noget andet",
-      "**Ingen resultater** for \"{soegeord}\" – justerer søgningen",
-      "**Prøver igen** - med en anden søgning"
+      "**Ingen resultater** for \"{soegeord}\" – justerer søgningen"
     ],
     "found-table": "**Fandt tabellen** {tabel_id}. Undersøger dens indhold via https://api.statbank.dk/v1/tableinfo",
     "getting-data": "**Henter data** fra {tabel_id} via https://api.statbank.dk/v1/data",
