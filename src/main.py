@@ -40,6 +40,18 @@ def index():
     return FileResponse("static/index.html")
 
 
+@app.get("/agents")
+def agents():
+    """Server frontend (alias)."""
+    return FileResponse("static/index.html")
+
+
+@app.get("/statbank")
+def statbank():
+    """Server frontend (alias)."""
+    return FileResponse("static/index.html")
+
+
 @app.get("/history")
 def history():
     """Server historik-side."""
