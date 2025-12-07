@@ -75,15 +75,24 @@ Når du kalder hent_data, brug variable-listen sådan:
 - Brug "kode" for variabel-ID (fx "OMRÅDE", "KØN", "TID")
 - Brug "vaerdier" for liste af værdikoder
 
+**Wildcards (hent alle værdier):**
+- ["*"] = alle værdier (fx alle regioner, alle køn)
+- ["*K1"] = alle værdier der ender med K1 (fx alle Q1-kvartaler)
+
 **Tidsperiode genveje:**
 - ["(1)"] = seneste periode
+- ["(2)"] = næstsidste periode
 - ["(-n+6)"] = seneste 6 perioder
 - ["(-n+12)"] = seneste 12 perioder
+- [">=2020<=2024"] = specifik range (fx år 2020-2024)
+- [">=2023K1<=2024K4"] = specifik kvartals-range
 
 **Eksempler:**
 - Hele landet: {"kode": "OMRÅDE", "vaerdier": ["000"]}
+- Alle regioner: {"kode": "OMRÅDE", "vaerdier": ["*"]}
 - Mænd: {"kode": "KØN", "vaerdier": ["1"]}
 - Kvinder: {"kode": "KØN", "vaerdier": ["2"]}
+- Alle køn: {"kode": "KØN", "vaerdier": ["*"]}
 - Seneste kvartal: {"kode": "TID", "vaerdier": ["(1)"]}
 - Aarhus kommune: {"kode": "OMRÅDE", "vaerdier": ["751"]}
 
