@@ -42,13 +42,19 @@ def index():
 
 @app.get("/agents")
 def agents():
-    """Server frontend (alias)."""
+    """Server frontend på /agents."""
     return FileResponse("static/index.html")
 
 
 @app.get("/statbank")
 def statbank():
-    """Server frontend (alias)."""
+    """Server frontend på /statbank."""
+    return FileResponse("static/index.html")
+
+
+@app.get("/agents/statbank")
+def agents_statbank():
+    """Server frontend på /agents/statbank."""
     return FileResponse("static/index.html")
 
 

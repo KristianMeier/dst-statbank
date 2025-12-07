@@ -4094,3 +4094,443 @@ _Danmarks Statistik, tabel INDKP101 og INDKP106, 2024_
 2025-12-07 19:10:16 | WARNING  | Max søgeforsøg nået (5)
 2025-12-07 19:10:16 | INFO     | FÆRDIG: 10 iterationer, 9 tool-kald, 64349 tokens
 2025-12-07 19:10:16 | INFO     | ------------------------------------------------------------
+2025-12-07 20:41:49 | INFO     | ============================================================
+2025-12-07 20:41:49 | INFO     | NY FORESPØRGSEL
+2025-12-07 20:41:49 | INFO     | ============================================================
+2025-12-07 20:41:49 | INFO     | USER: Hvad er en gennemsnitlig indkomst for en civilingeniør med en 7 års erfaring ?
+2025-12-07 20:41:49 | DEBUG    | --- Iteration 1 ---
+2025-12-07 20:41:53 | DEBUG    | Tokens denne iteration: input=2485, output=81
+2025-12-07 20:41:53 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:41:53 | INFO     | TOOL CALL: soeg_tabeller
+2025-12-07 20:41:53 | INFO     |   Input: {"soegeord": "indkomst civilingeniør"}
+2025-12-07 20:41:53 | DEBUG    |   Søgeforsøg #1
+2025-12-07 20:41:53 | DEBUG    |   Tool resultat: {"status": "success", "antal": 20, "tabeller": [{"id": "INDKP101", "navn": "Personer", "variable": ["område", "enhed", "køn", "indkomsttype", "tid"], "anbefalet": true}, {"id": "INDKP201", "navn": "Ho...
+2025-12-07 20:41:53 | DEBUG    | --- Iteration 2 ---
+2025-12-07 20:41:56 | DEBUG    | Tokens denne iteration: input=3683, output=88
+2025-12-07 20:41:56 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:41:56 | INFO     | TOOL CALL: soeg_tabeller
+2025-12-07 20:41:56 | INFO     |   Input: {"soegeord": "løn uddannelse"}
+2025-12-07 20:41:56 | DEBUG    |   Søgeforsøg #2
+2025-12-07 20:41:56 | DEBUG    |   Tool resultat: {"status": "success", "antal": 20, "tabeller": [{"id": "LONS20", "navn": "Løn", "variable": ["arbejdsfunktion", "sektor", "aflønningsform", "lønmodtagergruppe", "lønkomponenter", "køn", "tid"], "anbef...
+2025-12-07 20:41:56 | DEBUG    | --- Iteration 3 ---
+2025-12-07 20:42:00 | DEBUG    | Tokens denne iteration: input=4988, output=65
+2025-12-07 20:42:00 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:42:00 | INFO     | TOOL CALL: soeg_tabeller
+2025-12-07 20:42:00 | INFO     |   Input: {"soegeord": "indkomst erfaring anciennitet"}
+2025-12-07 20:42:00 | DEBUG    |   Søgeforsøg #3
+2025-12-07 20:42:00 | DEBUG    |   Tool resultat: {"status": "success", "antal": 20, "tabeller": [{"id": "INDKP101", "navn": "Personer", "variable": ["område", "enhed", "køn", "indkomsttype", "tid"], "anbefalet": true}, {"id": "INDKP201", "navn": "Ho...
+2025-12-07 20:42:00 | DEBUG    | --- Iteration 4 ---
+2025-12-07 20:42:04 | DEBUG    | Tokens denne iteration: input=6170, output=97
+2025-12-07 20:42:04 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:42:04 | INFO     | TOOL CALL: hent_tabel_info
+2025-12-07 20:42:04 | INFO     |   Input: {"tabel_id": "INDKP107"}
+2025-12-07 20:42:12 | DEBUG    |   Tool resultat: {"status": "success", "tabel_id": "INDKP107", "navn": "Personindkomster", "variable": [{"kode": "OMRÅDE", "navn": "område", "antal_værdier": 118, "værdier_eksempel": ["000=Hele landet", "084=Region Ho...
+2025-12-07 20:42:12 | DEBUG    | --- Iteration 5 ---
+2025-12-07 20:42:20 | DEBUG    | Tokens denne iteration: input=8932, output=151
+2025-12-07 20:42:20 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:42:20 | INFO     | TOOL CALL: soeg_tabeller
+2025-12-07 20:42:20 | INFO     |   Input: {"soegeord": "beskæftigelse uddannelse disced"}
+2025-12-07 20:42:20 | DEBUG    |   Søgeforsøg #4
+2025-12-07 20:42:20 | DEBUG    |   Tool resultat: {"status": "success", "antal": 20, "tabeller": [{"id": "UDDAKT10", "navn": "Uddannelsesaktivitet", "variable": ["bopælsområde", "uddannelse", "alder", "køn", "status", "tid"], "anbefalet": true}, {"id...
+2025-12-07 20:42:20 | DEBUG    | --- Iteration 6 ---
+2025-12-07 20:42:22 | DEBUG    | Tokens denne iteration: input=10251, output=62
+2025-12-07 20:42:22 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:42:22 | INFO     | TOOL CALL: soeg_tabeller
+2025-12-07 20:42:22 | INFO     |   Input: {"soegeord": "RAS indkomst"}
+2025-12-07 20:42:22 | DEBUG    |   Søgeforsøg #5
+2025-12-07 20:42:22 | WARNING  | Max søgeforsøg nået (5)
+2025-12-07 20:42:22 | INFO     | FÆRDIG: 6 iterationer, 5 tool-kald, 37053 tokens
+2025-12-07 20:42:22 | INFO     | ------------------------------------------------------------
+2025-12-07 20:44:47 | INFO     | ============================================================
+2025-12-07 20:44:47 | INFO     | NY FORESPØRGSEL
+2025-12-07 20:44:47 | INFO     | ============================================================
+2025-12-07 20:44:47 | INFO     | USER: Min ven fra lolla nd sige,r at han er fiiilthy rich. Er det sandsynligt?
+2025-12-07 20:44:47 | DEBUG    | --- Iteration 1 ---
+2025-12-07 20:44:51 | DEBUG    | Tokens denne iteration: input=2483, output=111
+2025-12-07 20:44:51 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:44:51 | INFO     | TOOL CALL: soeg_tabeller
+2025-12-07 20:44:51 | INFO     |   Input: {"soegeord": "indkomst"}
+2025-12-07 20:44:51 | DEBUG    |   Søgeforsøg #1
+2025-12-07 20:44:51 | DEBUG    |   Tool resultat: {"status": "success", "antal": 20, "tabeller": [{"id": "INDKP101", "navn": "Personer", "variable": ["område", "enhed", "køn", "indkomsttype", "tid"], "anbefalet": true}, {"id": "INDKP201", "navn": "Ho...
+2025-12-07 20:44:51 | DEBUG    | --- Iteration 2 ---
+2025-12-07 20:44:53 | DEBUG    | Tokens denne iteration: input=3711, output=64
+2025-12-07 20:44:53 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:44:53 | INFO     | TOOL CALL: hent_tabel_info
+2025-12-07 20:44:53 | INFO     |   Input: {"tabel_id": "INDKP106"}
+2025-12-07 20:45:02 | DEBUG    |   Tool resultat: {"status": "success", "tabel_id": "INDKP106", "navn": "Disponibel indkomst", "variable": [{"kode": "OMRÅDE", "navn": "område", "antal_værdier": 110, "værdier_eksempel": ["000=Hele landet", "01=Landsde...
+2025-12-07 20:45:02 | DEBUG    | --- Iteration 3 ---
+2025-12-07 20:45:08 | DEBUG    | Tokens denne iteration: input=5862, output=249
+2025-12-07 20:45:08 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:45:08 | INFO     | TOOL CALL: hent_data
+2025-12-07 20:45:08 | INFO     |   Input: {"tabel_id": "INDKP106", "variable": [{"kode": "OMRÅDE", "vaerdier": ["360", "000"]}, {"kode": "ENHED", "vaerdier": ["103"]}, {"kode": "KOEN", "vaerdier": ["MOK"]}, {"kode": "ALDER1", "vaerdier": ["00"]}, {"kode": "INDKINTB", "vaerdier": ["905"]}, {"kode": "Tid", "vaerdier": ["(1)"]}]}
+2025-12-07 20:45:13 | DEBUG    |   Tool resultat: {"status": "success", "tabel_id": "INDKP106", "antal_rækker": 2, "data": [{"OMRÅDE": "Lolland", "ENHED": "Personer i gruppen (antal)", "KOEN": "Mænd og kvinder i alt", "ALDER1": "I alt", "INDKINTB": "...
+2025-12-07 20:45:13 | DEBUG    | --- Iteration 4 ---
+2025-12-07 20:45:17 | DEBUG    | Tokens denne iteration: input=6325, output=200
+2025-12-07 20:45:17 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:45:17 | INFO     | TOOL CALL: hent_data
+2025-12-07 20:45:17 | INFO     |   Input: {"tabel_id": "INDKP106", "variable": [{"kode": "OMRÅDE", "vaerdier": ["360", "000"]}, {"kode": "ENHED", "vaerdier": ["103"]}, {"kode": "KOEN", "vaerdier": ["MOK"]}, {"kode": "ALDER1", "vaerdier": ["00"]}, {"kode": "INDKINTB", "vaerdier": ["000"]}, {"kode": "Tid", "vaerdier": ["(1)"]}]}
+2025-12-07 20:45:23 | DEBUG    |   Tool resultat: {"status": "success", "tabel_id": "INDKP106", "antal_rækker": 2, "data": [{"OMRÅDE": "Lolland", "ENHED": "Personer i gruppen (antal)", "KOEN": "Mænd og kvinder i alt", "ALDER1": "I alt", "INDKINTB": "...
+2025-12-07 20:45:23 | DEBUG    | --- Iteration 5 ---
+2025-12-07 20:45:27 | DEBUG    | Tokens denne iteration: input=6732, output=225
+2025-12-07 20:45:27 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:45:27 | INFO     | TOOL CALL: hent_data
+2025-12-07 20:45:27 | INFO     |   Input: {"tabel_id": "INDKP106", "variable": [{"kode": "OMRÅDE", "vaerdier": ["360", "000"]}, {"kode": "ENHED", "vaerdier": ["118"]}, {"kode": "KOEN", "vaerdier": ["MOK"]}, {"kode": "ALDER1", "vaerdier": ["00"]}, {"kode": "INDKINTB", "vaerdier": ["000"]}, {"kode": "Tid", "vaerdier": ["(1)"]}]}
+2025-12-07 20:45:32 | DEBUG    |   Tool resultat: {"status": "success", "tabel_id": "INDKP106", "antal_rækker": 2, "data": [{"OMRÅDE": "Lolland", "ENHED": "Gennemsnit for personer i gruppen (kr.)", "KOEN": "Mænd og kvinder i alt", "ALDER1": "I alt", ...
+2025-12-07 20:45:32 | DEBUG    | --- Iteration 6 ---
+2025-12-07 20:45:44 | DEBUG    | Tokens denne iteration: input=7177, output=473
+2025-12-07 20:45:44 | DEBUG    | LLM beslutning: end_turn
+2025-12-07 20:45:44 | INFO     | AGENT: Interessant! Lad mig se statistikken for din vens chancer:
+
+**På Lolland i 2024:**
+- Der er i alt 33.965 personer med disponibel indkomst
+- Heraf har kun 1.003 personer en disponibel indkomst på 500.000 kr. eller derover
+- Det svarer til **2,95%** af befolkningen på Lolland
+
+**Til sammenligning for hele landet:**
+- 430.072 personer har 500.000 kr.+ i disponibel indkomst
+- Det udgør **8,64%** af alle danskere
+
+**Gennemsnitlig disponibel indkomst:**
+- Lolland: 235.450 kr.
+- Hele landet: 287.682 kr.
+
+Så Lolland ligger faktisk **under landsgennemsnittet** både på gennemsnitsindkomst (ca. 52.000 kr. lavere) og andelen af personer med høj indkomst (kun 1/3 af landsgennemsnittet).
+
+Hvis din ven påstår at være "filthy rich" med en disponibel indkomst på over 500.000 kr., ville han tilhøre de rigeste 3% på Lolland - hvilket gør det statistisk set ret usandsynligt. Der er kun omkring 1 ud af 34 på Lolland, der når det niveau!
+
+---
+
+**Kort sagt:**
+Der er kun 3% chance for at din ven fra Lolland er "filthy rich" (500.000+ kr. i disponibel indkomst), og Lolland ligger markant under landsgennemsnittet med en gennemsnitsindkomst på 235.450 kr. mod 287.682 kr. for hele landet.
+
+**Kilde:**
+_Danmarks Statistik, tabel INDKP106 (2024)_
+2025-12-07 20:45:44 | INFO     | FÆRDIG: 6 iterationer, 5 tool-kald, 33612 tokens
+2025-12-07 20:45:44 | INFO     | ------------------------------------------------------------
+2025-12-07 20:48:59 | INFO     | ============================================================
+2025-12-07 20:48:59 | INFO     | NY FORESPØRGSEL
+2025-12-07 20:48:59 | INFO     | ============================================================
+2025-12-07 20:48:59 | INFO     | USER: hvad er den højeste bakke i jylland ?
+2025-12-07 20:48:59 | DEBUG    | --- Iteration 1 ---
+2025-12-07 20:49:06 | DEBUG    | Tokens denne iteration: input=2470, output=154
+2025-12-07 20:49:06 | DEBUG    | LLM beslutning: end_turn
+2025-12-07 20:49:06 | INFO     | AGENT: Jeg beklager, men Danmarks Statistik indsamler primært **demografiske, økonomiske og sociale data** - ikke geografiske eller topografiske oplysninger som bakkehøjder.
+
+Den slags information finder du bedre hos:
+- **Geodatastyrelsen** (kortdata og terrænoplysninger)
+- **Wikipedia** eller lignende opslagsværker om Danmarks geografi
+
+Men hvis du er nysgerrig på **statistik om Jylland** - for eksempel befolkning, beskæftigelse, boligpriser eller noget helt tredje - så er jeg den rette at spørge! 😊
+2025-12-07 20:49:06 | INFO     | FÆRDIG: 1 iterationer, 0 tool-kald, 2624 tokens
+2025-12-07 20:49:06 | INFO     | ------------------------------------------------------------
+2025-12-07 20:49:13 | INFO     | ============================================================
+2025-12-07 20:49:13 | INFO     | NY FORESPØRGSEL
+2025-12-07 20:49:13 | INFO     | ============================================================
+2025-12-07 20:49:13 | INFO     | USER: HVad er den højeste amnd i danmark
+2025-12-07 20:49:13 | INFO     | --- HISTORIK ---
+2025-12-07 20:49:13 | INFO     | USER: hvad er den højeste bakke i jylland ?
+2025-12-07 20:49:13 | INFO     | AGENT: Jeg beklager, men Danmarks Statistik indsamler primært **demografiske, økonomiske og sociale data** - ikke geografiske eller topografiske oplysninger som bakkehøjder.
+
+Den slags information finder du bedre hos:
+- **Geodatastyrelsen** (kortdata og terrænoplysninger)
+- **Wikipedia** eller lignende opslagsværker om Danmarks geografi
+
+Men hvis du er nysgerrig på **statistik om Jylland** - for eksempel befolkning, beskæftigelse, boligpriser eller noget helt tredje - så er jeg den rette at spørge! 😊
+2025-12-07 20:49:13 | INFO     | --- SLUT HISTORIK ---
+2025-12-07 20:49:13 | DEBUG    | --- Iteration 1 ---
+2025-12-07 20:49:16 | DEBUG    | Tokens denne iteration: input=2638, output=79
+2025-12-07 20:49:16 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:49:16 | INFO     | TOOL CALL: soeg_tabeller
+2025-12-07 20:49:16 | INFO     |   Input: {"soegeord": "højde mænd"}
+2025-12-07 20:49:16 | DEBUG    |   Søgeforsøg #1
+2025-12-07 20:49:16 | WARNING  | Max søgeforsøg nået (1)
+2025-12-07 20:49:16 | INFO     | FÆRDIG: 1 iterationer, 0 tool-kald, 2717 tokens
+2025-12-07 20:49:16 | INFO     | ------------------------------------------------------------
+2025-12-07 20:49:52 | INFO     | ============================================================
+2025-12-07 20:49:52 | INFO     | NY FORESPØRGSEL
+2025-12-07 20:49:52 | INFO     | ============================================================
+2025-12-07 20:49:52 | INFO     | USER: Er det normat at bruge 70 minr på at komme på arbejde?
+2025-12-07 20:49:52 | INFO     | --- HISTORIK ---
+2025-12-07 20:49:52 | INFO     | USER: hvad er den højeste bakke i jylland ?
+2025-12-07 20:49:52 | INFO     | AGENT: Jeg beklager, men Danmarks Statistik indsamler primært **demografiske, økonomiske og sociale data** - ikke geografiske eller topografiske oplysninger som bakkehøjder.
+
+Den slags information finder du bedre hos:
+- **Geodatastyrelsen** (kortdata og terrænoplysninger)
+- **Wikipedia** eller lignende opslagsværker om Danmarks geografi
+
+Men hvis du er nysgerrig på **statistik om Jylland** - for eksempel befolkning, beskæftigelse, boligpriser eller noget helt tredje - så er jeg den rette at spørge! 😊
+2025-12-07 20:49:52 | INFO     | USER: HVad er den højeste amnd i danmark
+2025-12-07 20:49:52 | INFO     | AGENT: Mine søgninger i metadatabasen gik ikke så godt. Betragt mig som en kollega. Prøv at læse hvad jeg skriver og omformuler dit spørgsmål - altså for at hjælpe mig
+2025-12-07 20:49:52 | INFO     | --- SLUT HISTORIK ---
+2025-12-07 20:49:52 | DEBUG    | --- Iteration 1 ---
+2025-12-07 20:49:55 | DEBUG    | Tokens denne iteration: input=2724, output=93
+2025-12-07 20:49:55 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:49:55 | INFO     | TOOL CALL: soeg_tabeller
+2025-12-07 20:49:55 | INFO     |   Input: {"soegeord": "transporttid arbejde pendling"}
+2025-12-07 20:49:55 | DEBUG    |   Søgeforsøg #1
+2025-12-07 20:49:55 | WARNING  | Max søgeforsøg nået (1)
+2025-12-07 20:49:55 | INFO     | FÆRDIG: 1 iterationer, 0 tool-kald, 2817 tokens
+2025-12-07 20:49:55 | INFO     | ------------------------------------------------------------
+2025-12-07 20:50:13 | INFO     | ============================================================
+2025-12-07 20:50:13 | INFO     | NY FORESPØRGSEL
+2025-12-07 20:50:13 | INFO     | ============================================================
+2025-12-07 20:50:13 | INFO     | USER: Er det normat at bruge 70 minr på at komme på arbejde?
+2025-12-07 20:50:13 | DEBUG    | --- Iteration 1 ---
+2025-12-07 20:50:17 | DEBUG    | Tokens denne iteration: input=2477, output=116
+2025-12-07 20:50:17 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:50:17 | INFO     | TOOL CALL: soeg_tabeller
+2025-12-07 20:50:17 | INFO     |   Input: {"soegeord": "pendling transport arbejde"}
+2025-12-07 20:50:17 | DEBUG    |   Søgeforsøg #1
+2025-12-07 20:50:17 | DEBUG    |   Tool resultat: {"status": "success", "antal": 20, "tabeller": [{"id": "MRU1", "navn": "Emissionsregnskab", "variable": ["branche", "emissionstype", "tid"], "anbefalet": true}, {"id": "DRIVHUS", "navn": "Drivhusgasre...
+2025-12-07 20:50:17 | DEBUG    | --- Iteration 2 ---
+2025-12-07 20:50:21 | DEBUG    | Tokens denne iteration: input=3720, output=110
+2025-12-07 20:50:21 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:50:21 | INFO     | TOOL CALL: hent_tabel_info
+2025-12-07 20:50:21 | INFO     |   Input: {"tabel_id": "AFSTA4"}
+2025-12-07 20:50:27 | DEBUG    |   Tool resultat: {"status": "success", "tabel_id": "AFSTA4", "navn": "Gennemsnitlig pendlingsafstand (ultimo november)", "variable": [{"kode": "ARBEJDSSTED", "navn": "arbejdsstedsområde", "antal_værdier": 116, "værdie...
+2025-12-07 20:50:27 | DEBUG    | --- Iteration 3 ---
+2025-12-07 20:50:31 | DEBUG    | Tokens denne iteration: input=5338, output=105
+2025-12-07 20:50:31 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:50:31 | INFO     | TOOL CALL: soeg_tabeller
+2025-12-07 20:50:31 | INFO     |   Input: {"soegeord": "pendlingstid transporttid rejsetid"}
+2025-12-07 20:50:31 | DEBUG    |   Søgeforsøg #2
+2025-12-07 20:50:31 | WARNING  | Max søgeforsøg nået (2)
+2025-12-07 20:50:31 | INFO     | FÆRDIG: 3 iterationer, 2 tool-kald, 11866 tokens
+2025-12-07 20:50:31 | INFO     | ------------------------------------------------------------
+2025-12-07 20:50:43 | INFO     | ============================================================
+2025-12-07 20:50:43 | INFO     | NY FORESPØRGSEL
+2025-12-07 20:50:43 | INFO     | ============================================================
+2025-12-07 20:50:43 | INFO     | USER: Er det normat at bruge 70 minr på at komme på arbejde?
+2025-12-07 20:50:43 | DEBUG    | --- Iteration 1 ---
+2025-12-07 20:50:47 | DEBUG    | Tokens denne iteration: input=2477, output=87
+2025-12-07 20:50:47 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:50:47 | INFO     | TOOL CALL: soeg_tabeller
+2025-12-07 20:50:47 | INFO     |   Input: {"soegeord": "transporttid arbejde pendling"}
+2025-12-07 20:50:47 | DEBUG    |   Søgeforsøg #1
+2025-12-07 20:50:47 | DEBUG    |   Tool resultat: {"status": "success", "antal": 20, "tabeller": [{"id": "FA22TOT", "navn": "Folkeafstemning om Danmarks deltagelse i det europæiske samarbejde om sikkerhed og forsvar ved at afskaffe EU-forsvarsforbeho...
+2025-12-07 20:50:47 | DEBUG    | --- Iteration 2 ---
+2025-12-07 20:50:51 | DEBUG    | Tokens denne iteration: input=3678, output=98
+2025-12-07 20:50:51 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:50:51 | INFO     | TOOL CALL: soeg_tabeller
+2025-12-07 20:50:51 | INFO     |   Input: {"soegeord": "transporttid rejsetid"}
+2025-12-07 20:50:51 | DEBUG    |   Søgeforsøg #2
+2025-12-07 20:50:51 | DEBUG    |   Tool resultat: {"status": "no_matches", "besked": "Ingen tabeller fundet om 'transporttid rejsetid'. Prøv andre søgeord eller synonymer."}...
+2025-12-07 20:50:51 | DEBUG    | --- Iteration 3 ---
+2025-12-07 20:50:54 | DEBUG    | Tokens denne iteration: input=3829, output=92
+2025-12-07 20:50:54 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:50:54 | INFO     | TOOL CALL: hent_tabel_info
+2025-12-07 20:50:54 | INFO     |   Input: {"tabel_id": "AFSTA4"}
+2025-12-07 20:50:56 | DEBUG    |   Tool resultat: {"status": "success", "tabel_id": "AFSTA4", "navn": "Gennemsnitlig pendlingsafstand (ultimo november)", "variable": [{"kode": "ARBEJDSSTED", "navn": "arbejdsstedsområde", "antal_værdier": 116, "værdie...
+2025-12-07 20:50:56 | DEBUG    | --- Iteration 4 ---
+2025-12-07 20:51:00 | DEBUG    | Tokens denne iteration: input=5429, output=152
+2025-12-07 20:51:00 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:51:00 | INFO     | TOOL CALL: hent_data
+2025-12-07 20:51:00 | INFO     |   Input: {"tabel_id": "AFSTA4", "variable": [{"kode": "ARBEJDSSTED", "vaerdier": ["000"]}, {"kode": "SOCIO", "vaerdier": ["02"]}, {"kode": "KOEN", "vaerdier": ["TOT"]}, {"kode": "Tid", "vaerdier": ["(1)"]}]}
+2025-12-07 20:51:04 | DEBUG    |   Tool resultat: {"status": "success", "tabel_id": "AFSTA4", "antal_rækker": 1, "data": [{"ARBEJDSSTED": "Hele landet", "SOCIO": "Beskæftigede i alt", "KOEN": "I alt", "TID": "2023", "INDHOLD\r": "22,5"}]}...
+2025-12-07 20:51:04 | DEBUG    | --- Iteration 5 ---
+2025-12-07 20:51:13 | DEBUG    | Tokens denne iteration: input=5681, output=320
+2025-12-07 20:51:13 | DEBUG    | LLM beslutning: end_turn
+2025-12-07 20:51:13 | INFO     | AGENT: Desværre har Danmarks Statistik ikke direkte data om **transporttid** (minutter), men kun om **pendlingsafstand** (kilometer).
+
+Det jeg kan se er:
+- Den gennemsnitlige pendlingsafstand i Danmark var **22,5 km** i 2023
+- Dette er en-vejs afstand fra bopæl til arbejdssted
+
+**Hvad betyder det for din situation?**
+
+70 minutter svarer typisk til ca. 50-70 km en vej (afhængigt af om det er motorvej eller bytrafikken), hvilket er **betydeligt over landsgennemsnittet**.
+
+Hvis vi antager en gennemsnitshastighed på 40-50 km/t i pendling, ville 22,5 km svare til cirka **25-35 minutter** - altså omkring halvdelen af dine 70 minutter.
+
+**Kort sagt:**
+70 minutter til arbejde er markant længere end gennemsnittet. Den gennemsnitlige pendlingsafstand er 22,5 km, hvilket typisk svarer til 25-35 minutter - så din transporttid er omkring det dobbelte af det normale.
+
+**Kilde:**
+_Danmarks Statistik, tabel AFSTA4 (2023)_
+2025-12-07 20:51:13 | INFO     | FÆRDIG: 5 iterationer, 4 tool-kald, 21843 tokens
+2025-12-07 20:51:13 | INFO     | ------------------------------------------------------------
+2025-12-07 20:59:34 | INFO     | ============================================================
+2025-12-07 20:59:34 | INFO     | NY FORESPØRGSEL
+2025-12-07 20:59:34 | INFO     | ============================================================
+2025-12-07 20:59:34 | INFO     | USER: Hvor mange giraffer bor der i Silkeborg?
+2025-12-07 20:59:34 | DEBUG    | --- Iteration 1 ---
+2025-12-07 20:59:38 | DEBUG    | Tokens denne iteration: input=2663, output=76
+2025-12-07 20:59:38 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:59:38 | INFO     | TOOL CALL: soeg_tabeller
+2025-12-07 20:59:38 | INFO     |   Input: {"soegeord": "giraffer"}
+2025-12-07 20:59:38 | DEBUG    |   Søgeforsøg #1
+2025-12-07 20:59:38 | DEBUG    |   Tool resultat: {"status": "no_matches", "besked": "Ingen tabeller fundet om 'giraffer'. Prøv andre søgeord eller synonymer."}...
+2025-12-07 20:59:38 | DEBUG    | --- Iteration 2 ---
+2025-12-07 20:59:40 | DEBUG    | Tokens denne iteration: input=2789, output=63
+2025-12-07 20:59:40 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:59:40 | INFO     | TOOL CALL: soeg_tabeller
+2025-12-07 20:59:40 | INFO     |   Input: {"soegeord": "zoologisk have dyr"}
+2025-12-07 20:59:40 | DEBUG    |   Søgeforsøg #2
+2025-12-07 20:59:40 | DEBUG    |   Tool resultat: {"status": "success", "antal": 18, "tabeller": [{"id": "BOERN10", "navn": "Fuldtidsomregnet børn oprykket til børnehave, før den 1. i måneden, efter de er fyldt tre år", "variable": ["kommune", "tid"]...
+2025-12-07 20:59:40 | DEBUG    | --- Iteration 3 ---
+2025-12-07 20:59:44 | DEBUG    | Tokens denne iteration: input=3756, output=104
+2025-12-07 20:59:44 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:59:44 | INFO     | TOOL CALL: hent_tabel_info
+2025-12-07 20:59:44 | INFO     |   Input: {"tabel_id": "ZOO3"}
+2025-12-07 20:59:51 | DEBUG    |   Tool resultat: {"status": "success", "tabel_id": "ZOO3", "navn": "Aktivitet i zoologiske haver og akvarier", "variable": [{"kode": "ZOOKAT", "navn": "zookategori", "værdier": ["00740=Zoologiske haver og akvarier i a...
+2025-12-07 20:59:51 | DEBUG    | --- Iteration 4 ---
+2025-12-07 20:59:55 | DEBUG    | Tokens denne iteration: input=4284, output=114
+2025-12-07 20:59:55 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:59:55 | INFO     | TOOL CALL: soeg_tabeller
+2025-12-07 20:59:55 | INFO     |   Input: {"soegeord": "dyrearter zoologisk"}
+2025-12-07 20:59:55 | DEBUG    |   Søgeforsøg #3
+2025-12-07 20:59:55 | DEBUG    |   Tool resultat: {"status": "success", "antal": 3, "tabeller": [{"id": "ZOO3", "navn": "Aktivitet i zoologiske haver og akvarier", "variable": ["zookategori", "zootype", "aktivitet", "tid"]}, {"id": "ZOO4", "navn": "B...
+2025-12-07 20:59:55 | DEBUG    | --- Iteration 5 ---
+2025-12-07 20:59:58 | DEBUG    | Tokens denne iteration: input=4587, output=62
+2025-12-07 20:59:58 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 20:59:58 | INFO     | TOOL CALL: soeg_tabeller
+2025-12-07 20:59:58 | INFO     |   Input: {"soegeord": "eksotiske dyr"}
+2025-12-07 20:59:58 | DEBUG    |   Søgeforsøg #4
+2025-12-07 20:59:58 | DEBUG    |   Tool resultat: {"status": "success", "antal": 13, "tabeller": [{"id": "PGKONV2", "navn": "Konventionelt landbrug - Dækningsbidrag og nettooverskud", "variable": ["produktionsgrene", "regnskabsposter for husdyr", "ti...
+2025-12-07 20:59:58 | DEBUG    | --- Iteration 6 ---
+2025-12-07 21:00:06 | DEBUG    | Tokens denne iteration: input=5298, output=272
+2025-12-07 21:00:06 | DEBUG    | LLM beslutning: end_turn
+2025-12-07 21:00:06 | INFO     | AGENT: Jeg har nu søgt på "giraffer", "zoologisk have dyr", "dyrearter zoologisk" og "eksotiske dyr", men Danmarks Statistik fører ikke registre over specifikke dyrearter i zoologiske haver eller andre steder - kun om husdyr i landbruget og aktiviteter i zoologiske haver generelt.
+
+**Danmarks Statistik har desværre ikke data om hvor mange giraffer der er i Silkeborg** (eller andre specifikke steder i Danmark). Statistikbanken dækker befolkning, økonomi, landbrug med husdyr osv., men ikke detaljerede optællinger af eksotiske dyr i zoologiske haver.
+
+Hvis du er interesseret i giraffer på eksempelvis Aqua Akvarium & Dyrepark i Silkeborg (hvis de har giraffer), vil du skulle kontakte parken direkte for den slags information.
+
+---
+
+**Kort sagt:**  
+Danmarks Statistik registrerer ikke antal giraffer eller andre eksotiske dyrearter fordelt på kommuner - denne type data findes ikke i Statistikbanken.
+2025-12-07 21:00:06 | INFO     | FÆRDIG: 6 iterationer, 5 tool-kald, 24068 tokens
+2025-12-07 21:00:06 | INFO     | ------------------------------------------------------------
+2025-12-07 21:03:13 | INFO     | ============================================================
+2025-12-07 21:03:13 | INFO     | NY FORESPØRGSEL
+2025-12-07 21:03:13 | INFO     | ============================================================
+2025-12-07 21:03:13 | INFO     | USER: Hvor mange giraffer bor der i Silkeborg?
+2025-12-07 21:03:13 | DEBUG    | --- Iteration 1 ---
+2025-12-07 21:03:16 | DEBUG    | Tokens denne iteration: input=2661, output=78
+2025-12-07 21:03:16 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 21:03:16 | INFO     | TOOL CALL: soeg_tabeller
+2025-12-07 21:03:16 | INFO     |   Input: {"soegeord": "giraffer"}
+2025-12-07 21:03:16 | DEBUG    |   Søgeforsøg #1
+2025-12-07 21:03:16 | DEBUG    |   Tool resultat: {"status": "no_matches", "besked": "Ingen tabeller fundet om 'giraffer'. Prøv andre søgeord eller synonymer."}...
+2025-12-07 21:03:16 | DEBUG    | --- Iteration 2 ---
+2025-12-07 21:03:19 | DEBUG    | Tokens denne iteration: input=2789, output=63
+2025-12-07 21:03:19 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 21:03:19 | INFO     | TOOL CALL: soeg_tabeller
+2025-12-07 21:03:19 | INFO     |   Input: {"soegeord": "zoologisk have dyr"}
+2025-12-07 21:03:19 | DEBUG    |   Søgeforsøg #2
+2025-12-07 21:03:19 | DEBUG    |   Tool resultat: {"status": "success", "antal": 18, "tabeller": [{"id": "BOERN10", "navn": "Fuldtidsomregnet børn oprykket til børnehave, før den 1. i måneden, efter de er fyldt tre år", "variable": ["kommune", "tid"]...
+2025-12-07 21:03:19 | DEBUG    | --- Iteration 3 ---
+2025-12-07 21:03:23 | DEBUG    | Tokens denne iteration: input=3756, output=99
+2025-12-07 21:03:23 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 21:03:23 | INFO     | TOOL CALL: hent_tabel_info
+2025-12-07 21:03:23 | INFO     |   Input: {"tabel_id": "ZOO3"}
+2025-12-07 21:03:25 | DEBUG    |   Tool resultat: {"status": "success", "tabel_id": "ZOO3", "navn": "Aktivitet i zoologiske haver og akvarier", "variable": [{"kode": "ZOOKAT", "navn": "zookategori", "værdier": ["00740=Zoologiske haver og akvarier i a...
+2025-12-07 21:03:25 | DEBUG    | --- Iteration 4 ---
+2025-12-07 21:03:29 | DEBUG    | Tokens denne iteration: input=4279, output=111
+2025-12-07 21:03:29 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 21:03:29 | INFO     | TOOL CALL: soeg_tabeller
+2025-12-07 21:03:29 | INFO     |   Input: {"soegeord": "dyrearter bestand"}
+2025-12-07 21:03:29 | DEBUG    |   Søgeforsøg #3
+2025-12-07 21:03:29 | DEBUG    |   Tool resultat: {"status": "success", "antal": 20, "tabeller": [{"id": "PHD3", "navn": "Bestand af studerende, phd uddannelserne", "variable": ["hovedområder", "køn", "tid"]}, {"id": "HDYR1920", "navn": "Dyrebestande...
+2025-12-07 21:03:29 | DEBUG    | --- Iteration 5 ---
+2025-12-07 21:03:32 | DEBUG    | Tokens denne iteration: input=5342, output=87
+2025-12-07 21:03:32 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 21:03:32 | INFO     | TOOL CALL: soeg_tabeller
+2025-12-07 21:03:32 | INFO     |   Input: {"soegeord": "vilde dyr fauna"}
+2025-12-07 21:03:32 | DEBUG    |   Søgeforsøg #4
+2025-12-07 21:03:32 | DEBUG    |   Tool resultat: {"status": "success", "antal": 13, "tabeller": [{"id": "PGKONV2", "navn": "Konventionelt landbrug - Dækningsbidrag og nettooverskud", "variable": ["produktionsgrene", "regnskabsposter for husdyr", "ti...
+2025-12-07 21:03:32 | DEBUG    | --- Iteration 6 ---
+2025-12-07 21:03:42 | DEBUG    | Tokens denne iteration: input=6078, output=311
+2025-12-07 21:03:42 | DEBUG    | LLM beslutning: end_turn
+2025-12-07 21:03:42 | INFO     | AGENT: Desværre ser det ikke ud til at Danmarks Statistik registrerer data om giraffer eller andre eksotiske dyr i zoologiske haver på det detaljeniveau.
+
+Danmarks Statistik fører ikke register over antallet af giraffer i Silkeborg - eller nogen andre steder i Danmark for den sags skyld! 🦒
+
+Deres dyrestatistikker dækker primært:
+- Husdyr i landbruget (kvæg, svin, får osv.)
+- Fisk i akvakultur
+- Generel aktivitet i zoologiske haver (besøgstal, indtægter mv.)
+
+Men **ikke** specifikke vilde dyrearter som giraffer.
+
+Hvis du gerne vil vide hvor mange giraffer der er på et bestemt sted i Danmark, vil jeg anbefale at kontakte den pågældende zoologiske have direkte - for eksempel Skandinavisk Dyrepark eller Givskud Zoo, der begge har giraffer.
+
+---
+
+**Kort sagt:**
+Danmarks Statistik registrerer desværre ikke data om giraffer eller andre eksotiske dyrearter - kun husdyr og generel zoo-aktivitet.
+
+Prøv gerne at spørge om noget andet! 😊
+2025-12-07 21:03:42 | INFO     | FÆRDIG: 6 iterationer, 5 tool-kald, 25654 tokens
+2025-12-07 21:03:42 | INFO     | ------------------------------------------------------------
+2025-12-07 21:04:20 | INFO     | ============================================================
+2025-12-07 21:04:20 | INFO     | NY FORESPØRGSEL
+2025-12-07 21:04:20 | INFO     | ============================================================
+2025-12-07 21:04:20 | INFO     | USER: Min ven fra lolla nd sige,r at han er fiiilthy rich. Er det sandsynligt?
+2025-12-07 21:04:20 | INFO     | --- HISTORIK ---
+2025-12-07 21:04:20 | INFO     | USER: Hvor mange giraffer bor der i Silkeborg?
+2025-12-07 21:04:20 | INFO     | AGENT: Desværre ser det ikke ud til at Danmarks Statistik registrerer data om giraffer eller andre eksotiske dyr i zoologiske haver på det detaljeniveau.
+
+Danmarks Statistik fører ikke register over antallet af giraffer i Silkeborg - eller nogen andre steder i Danmark for den sags skyld! 🦒
+
+Deres dyrestatistikker dækker primært:
+- Husdyr i landbruget (kvæg, svin, får osv.)
+- Fisk i akvakultur
+- Generel aktivitet i zoologiske haver (besøgstal, indtægter mv.)
+
+Men **ikke** specifikke vilde dyrearter som giraffer.
+
+Hvis du gerne vil vide hvor mange giraffer der er på et bestemt sted i Danmark, vil jeg anbefale at kontakte den pågældende zoologiske have direkte - for eksempel Skandinavisk Dyrepark eller Givskud Zoo, der begge har giraffer.
+
+---
+
+**Kort sagt:**
+Danmarks Statistik registrerer desværre ikke data om giraffer eller andre eksotiske dyrearter - kun husdyr og generel zoo-aktivitet.
+
+Prøv gerne at spørge om noget andet! 😊
+2025-12-07 21:04:20 | INFO     | --- SLUT HISTORIK ---
+2025-12-07 21:04:20 | DEBUG    | --- Iteration 1 ---
+2025-12-07 21:04:25 | DEBUG    | Tokens denne iteration: input=3001, output=88
+2025-12-07 21:04:25 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 21:04:25 | INFO     | TOOL CALL: soeg_tabeller
+2025-12-07 21:04:25 | INFO     |   Input: {"soegeord": "indkomst lolland"}
+2025-12-07 21:04:25 | DEBUG    |   Søgeforsøg #1
+2025-12-07 21:04:25 | DEBUG    |   Tool resultat: {"status": "success", "antal": 20, "tabeller": [{"id": "INDKP101", "navn": "Personer", "variable": ["område", "enhed", "køn", "indkomsttype", "tid"], "anbefalet": true}, {"id": "INDKP201", "navn": "Ho...
+2025-12-07 21:04:25 | DEBUG    | --- Iteration 2 ---
+2025-12-07 21:04:27 | DEBUG    | Tokens denne iteration: input=4206, output=64
+2025-12-07 21:04:27 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 21:04:27 | INFO     | TOOL CALL: hent_tabel_info
+2025-12-07 21:04:27 | INFO     |   Input: {"tabel_id": "INDKP101"}
+2025-12-07 21:04:30 | DEBUG    |   Tool resultat: {"status": "success", "tabel_id": "INDKP101", "navn": "Personer", "variable": [{"kode": "OMRÅDE", "navn": "område", "antal_værdier": 110, "værdier_eksempel": ["000=Hele landet", "01=Landsdel Byen Købe...
+2025-12-07 21:04:30 | DEBUG    | --- Iteration 3 ---
+2025-12-07 21:04:35 | DEBUG    | Tokens denne iteration: input=6848, output=174
+2025-12-07 21:04:35 | DEBUG    | LLM beslutning: tool_use
+2025-12-07 21:04:35 | INFO     | TOOL CALL: hent_data
+2025-12-07 21:04:35 | INFO     |   Input: {"tabel_id": "INDKP101", "variable": [{"kode": "OMRÅDE", "vaerdier": ["360", "000"]}, {"kode": "ENHED", "vaerdier": ["116"]}, {"kode": "KOEN", "vaerdier": ["MOK"]}, {"kode": "INDKOMSTTYPE", "vaerdier": ["100"]}, {"kode": "Tid", "vaerdier": ["(1)"]}]}
+2025-12-07 21:04:40 | DEBUG    |   Tool resultat: {"status": "success", "tabel_id": "INDKP101", "antal_rækker": 2, "data": [{"OMRÅDE": "Lolland", "ENHED": "Gennemsnit for alle personer (kr.)", "KOEN": "Mænd og kvinder i alt", "INDKOMSTTYPE": "1 Dispo...
+2025-12-07 21:04:40 | DEBUG    | --- Iteration 4 ---
+2025-12-07 21:04:53 | DEBUG    | Tokens denne iteration: input=7259, output=386
+2025-12-07 21:04:53 | DEBUG    | LLM beslutning: end_turn
+2025-12-07 21:04:53 | INFO     | AGENT: Hmm, det ser ikke særligt lovende ud for din ven! 😅
+
+Den gennemsnitlige disponible indkomst (altså pengene man har tilbage efter skat til at leve for) i **Lolland kommune** var i 2024:
+
+- **Lolland: 235.450 kr. om året**
+- **Landsgennemsnit: 287.682 kr. om året**
+
+Det betyder at lollaendere i gennemsnit har **52.232 kr. mindre** om året end landsgennemsnittet - eller cirka 4.350 kr. mindre om måneden.
+
+Lolland ligger faktisk blandt de kommuner i Danmark med lavest gennemsnitsindkomst. Så medmindre din ven er en af de få outliers med meget høj indkomst, er det **ikke særligt sandsynligt** at han er "filthy rich" sammenlignet med resten af Danmark.
+
+Selvfølgelig *kan* han være rig - der findes jo også velhavende mennesker på Lolland - men statistisk set er det altså ret usandsynligt! 
+
+---
+
+**Kort sagt:**
+Lolland har en gennemsnitlig disponibel indkomst på 235.450 kr. om året - det er 52.000 kr. lavere end landsgennemsnittet, så statistisk set er det ikke særligt sandsynligt at din ven er "filthy rich". 💰
+
+**Kilde:**
+_Danmarks Statistik, tabel INDKP101 (2024)_
+2025-12-07 21:04:53 | INFO     | FÆRDIG: 4 iterationer, 3 tool-kald, 22026 tokens
+2025-12-07 21:04:53 | INFO     | ------------------------------------------------------------

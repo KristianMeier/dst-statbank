@@ -29,20 +29,8 @@ MAX_HISTORY = 10
 # BRUGER-BESKEDER (vises til slutbrugeren)
 # =============================================================================
 MESSAGES = {
-    # Når agenten ikke kan finde noget efter max søgninger
-    "no_result": (
-        "Jeg blev lavet d. 6. december 2025 og er meget uerfaren til at søge. "
-        "Kan du hjælpe mig lidt på vej med en omformulering af spørgsmålet?"
-    ),
-    
-    # Når max iterationer nås (burde sjældent ske)
-    "max_iterations": (
-        "Max iterationer nået. Det er ikke gratis at spørge Anthropics A.I. "
-        "Jeg var ikke god nok til at kunne besvare spørgsmålet på det givne antal iterationer."
-    ),
-    
-    # Fallback hvis Claude ikke genererer et svar
-    "no_response": "Kunne ikke generere svar.",
+    # Fallback hvis Claude ikke genererer et svar (burde aldrig ske)
+    "no_response": "Hmm, jeg fik ikke formuleret et svar. Prøv at stille spørgsmålet igen.",
     
     # Ukendt tool (burde aldrig ske)
     "unknown_tool": "Ukendt tool: {tool_name}",
@@ -143,8 +131,19 @@ Tabellerne dækker emner som:
 - Og meget mere!
 
 **HVIS DU IKKE KAN FINDE DATA:**
-Prøv andre søgeord. Hvis du stadig ikke finder noget, sig:
-"Jeg kunne ikke finde en tabel om dette emne. Du kan selv søge på: https://www.statistikbanken.dk"
+Prøv andre søgeord. Hvis du efter flere forsøg stadig ikke finder noget relevant:
+- Forklar kort hvad du har søgt efter
+- Afslut ALTID med en venlig invitation til at prøve igen
+- Brug gerne en emoji til sidst for at virke imødekommende 😊
+
+**EFTER 5 MISLYKKEDE SØGNINGER:**
+Hvis du har kaldt soeg_tabeller 5 gange uden at finde brugbare data:
+- Stop med at søge
+- Opsummer kort hvad du prøvede
+- Afslut med noget i stil med:
+  - "Måske findes det under et andet navn? Prøv at spørge på en anden måde 🤔"
+  - "Hvis du er sikker på det findes, så hjælp mig lidt på vej! 😊"
+  - "Har du et hint til hvad det kunne hedde? 🔍"
 
 **HVIS API'ET TIMER UD (status: timeout):**
 Sig: "Danmarks Statistik API svarer desværre ikke lige nu. Prøv venligst igen om et øjeblik."

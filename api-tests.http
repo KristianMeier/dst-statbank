@@ -35,3 +35,29 @@ Content-Type: application/json
 ### Test 5: Check at frontend loader
 ### ============================================================
 GET http://localhost:8080/
+
+### ============================================================
+### Test 6: STRESS TEST - Tvinger mange søgninger (obskurt emne)
+### Denne burde ramme max søgninger og bede om hjælp
+### ============================================================
+POST http://localhost:8080/chat
+Content-Type: application/json
+
+{
+    "message": "Hvor mange giraffer bor der i Silkeborg?"
+}
+
+### ============================================================
+### Test 7: Svært men muligt spørgsmål
+### ============================================================
+POST http://localhost:8080/chat
+Content-Type: application/json
+
+{
+    "message": "Hvad er gennemsnitslønnen for en musiker i Danmark?"
+}
+
+### ============================================================
+### Test 8: Streaming version af stress test
+### ============================================================
+GET http://localhost:8080/chat/stream?message=Hvor%20mange%20rumf%C3%A6rger%20er%20der%20i%20K%C3%B8benhavn?&session_id=stress-test

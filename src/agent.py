@@ -163,13 +163,21 @@ class StatistikAgent:
                             search_attempts += 1
                             logger.debug(f"  Søgeforsøg #{search_attempts}")
                             
-                            # Afbryd hvis vi har nået max søgninger
+                            # Ved max søgninger: lad Claude vide det, så den selv kan formulere svar
                             if search_attempts >= MAX_SEARCH_ATTEMPTS:
-                                logger.warning(f"Max søgeforsøg nået ({MAX_SEARCH_ATTEMPTS})")
-                                return self._make_result(
-                                    MESSAGES["no_result"], iteration, tool_kald,
-                                    total_input_tokens, total_output_tokens
-                                )
+                                logger.warning(f"Max søgeforsøg nået ({MAX_SEARCH_ATTEMPTS}) - giver Claude besked")
+                                # I stedet for at afbryde, tilføjer vi en besked til Claude
+                                # så den selv kan formulere et passende svar
+                                tool_results.append({
+                                    "type": "tool_result",
+                                    "tool_use_id": block.id,
+                                    "content": json.dumps({
+                                        "status": "max_searches_reached",
+                                        "besked": f"Du har nu søgt {MAX_SEARCH_ATTEMPTS} gange. Stop venligst med at søge og formuler et svar til brugeren. Forklar hvad du søgte efter og bed om hjælp til at omformulere."
+                                    }, ensure_ascii=False)
+                                })
+                                tool_kald.append({"tool": tool_name, "input": tool_input})
+                                continue  # Skip normal tool execution
                         
                         tool_kald.append({"tool": tool_name, "input": tool_input})
                         
@@ -196,9 +204,38 @@ class StatistikAgent:
                 
                 messages.append({"role": "user", "content": tool_results})
         
-        logger.warning(f"Max iterationer nået ({max_iterations})")
+        # Max iterationer nået - dette burde sjældent ske
+        # Giv Claude en sidste chance for at svare
+        logger.warning(f"Max iterationer nået ({max_iterations}) - beder Claude om at afslutte")
+        
+        messages.append({
+            "role": "user", 
+            "content": "Du har nået grænsen for antal forsøg. Giv venligst brugeren et svar nu - enten med de data du fandt, eller forklar hvad du prøvede og bed om hjælp."
+        })
+        
+        try:
+            final_response = self.client.messages.create(
+                model=self.model,
+                max_tokens=1024,
+                system=self.system_prompt,
+                messages=messages
+            )
+            
+            if hasattr(final_response, 'usage'):
+                total_input_tokens += final_response.usage.input_tokens
+                total_output_tokens += final_response.usage.output_tokens
+            
+            for block in final_response.content:
+                if hasattr(block, "text"):
+                    return self._make_result(
+                        block.text, iteration, tool_kald,
+                        total_input_tokens, total_output_tokens
+                    )
+        except Exception as e:
+            logger.error(f"Fejl ved final response: {e}")
+        
         return self._make_result(
-            MESSAGES["max_iterations"], iteration, tool_kald,
+            MESSAGES["no_response"], iteration, tool_kald,
             total_input_tokens, total_output_tokens
         )
     
