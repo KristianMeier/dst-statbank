@@ -71,8 +71,9 @@ class StatistikAgent:
         
         # Log start
         logger.info("=" * 60)
-        logger.info(f"NY FORESPØRGSEL: {spørgsmål}")
+        logger.info(f"NY FORESPØRGSEL")
         logger.info("=" * 60)
+        logger.info(f"USER: {spørgsmål}")
         
         if verbose:
             print(f"\n{'='*60}")
@@ -81,6 +82,16 @@ class StatistikAgent:
         
         # Start med historik hvis den findes, ellers tom liste
         messages = list(historik) if historik else []
+        
+        # Log historik hvis den findes
+        if historik:
+            logger.info("--- HISTORIK ---")
+            for msg in historik:
+                role = "USER" if msg["role"] == "user" else "AGENT"
+                content = msg["content"] if isinstance(msg["content"], str) else "[tool results]"
+                logger.info(f"{role}: {content}")
+            logger.info("--- SLUT HISTORIK ---")
+        
         messages.append({"role": "user", "content": spørgsmål})
         iteration = 0
         tool_kald = []
@@ -123,8 +134,7 @@ class StatistikAgent:
             if response.stop_reason == "end_turn":
                 for block in response.content:
                     if hasattr(block, "text"):
-                        logger.info(f"SVAR GENERERET ({len(block.text)} tegn)")
-                        logger.debug(f"Svar: {block.text[:200]}...")
+                        logger.info(f"AGENT: {block.text}")
                         return self._make_result(
                             block.text, iteration, tool_kald,
                             total_input_tokens, total_output_tokens
@@ -211,28 +221,3 @@ class StatistikAgent:
             }
         }
 
-
-def main():
-    """Demo af agenten."""
-    
-    agent = StatistikAgent()
-    
-    spørgsmål = [
-        "Hvad er befolkningstallet i Danmark?",
-        "Hvordan har inflationen udviklet sig de seneste 12 måneder?",
-    ]
-    
-    for sp in spørgsmål:
-        resultat = agent.kør(sp)
-        
-        print(f"\n{'='*60}")
-        print(f"SVAR: {resultat['svar']}")
-        print(f"Iterationer: {resultat['iterationer']}")
-        print(f"Tools brugt: {[t['tool'] for t in resultat['tool_kald']]}")
-        print(f"{'='*60}\n")
-        
-        input("Tryk ENTER for næste spørgsmål...")
-
-
-if __name__ == "__main__":
-    main()

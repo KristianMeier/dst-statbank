@@ -22,8 +22,7 @@ På Replit skal du tilføje den som Secret (se REPLIT_DEPLOYMENT.md).
 ### 3. Kør webapp
 
 ```bash
-cd webapp
-uvicorn backend:app --reload
+uvicorn main:app --reload
 ```
 
 Åbn: http://localhost:8000
@@ -64,23 +63,7 @@ Du ser tydeligt:
 
 ---
 
-## Projektstruktur
 
-```
-dst-statistik/
-│
-├── webapp/                    ← WEBAPP DEMO
-│   ├── backend.py             ← FastAPI server
-│   └── static/                ← Frontend (HTML/CSS/JS)
-│
-├── direct/                    ← AGENT-LOGIK
-│   ├── agent.py               ← Agenten
-│   └── tools.py               ← Tools (kalder DST API)
-│
-└── docs/                      ← DOKUMENTATION
-    ├── DanmarksStatistikAPI_ToolDocumentation.md
-    └── REPLIT_DEPLOYMENT.md
-```
 
 ---
 

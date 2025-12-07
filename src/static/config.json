@@ -2,8 +2,13 @@
   "messages": {
     "thinker": "**Tænker** over passende søgeord til at søge i metadata for de +2000 tabeller via https://api.statbank.dk/v1/tables",
     "search-word": "**Søger** efter \"{soegeord}\"",
-    "nothing-found": "\"{soegeord}\" gav mig ikke noget",
-    "found-table": "**Fandt tabellen** {tabel_id}. Undersøger dens indhold vba. https://api.statbank.dk/v1/tableinfo",
+    "nothing-found": [
+      "**Hmm..**, \"{soegeord}\" gav ikke noget – prøver en anden vinkel",
+      "**Ikke helt...** prøver noget andet",
+      "**Ingen resultater** for \"{soegeord}\" – justerer søgningen",
+      "**Prøver igen** - med en anden søgning"
+    ],
+    "found-table": "**Fandt tabellen** {tabel_id}. Undersøger dens indhold via https://api.statbank.dk/v1/tableinfo",
     "getting-data": "**Henter data** fra {tabel_id} via https://api.statbank.dk/v1/data",
     "api-no-answer": "API'et **svarer ikke**. Prøv igen om lidt."
   },

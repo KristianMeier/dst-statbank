@@ -11,7 +11,7 @@ Sådan deployer du DST Statistik Agent på Replit.
 | `.replit` | Fortæller Replit hvordan den kører projektet |
 | `replit.nix` | System-dependencies (Python version) |
 
-`backend.py` læser PORT fra environment variable, så den virker på Replit.
+`main.py` er hovedindgangen og læser PORT fra environment variable, så den virker på Replit.
 
 ---
 
@@ -78,15 +78,16 @@ dst-statistik/
 ├── .replit              ← Konfiguration (run command)
 ├── replit.nix           ← System dependencies
 ├── requirements.txt     ← Python packages
-├── webapp/
-│   ├── backend.py       ← FastAPI server (læser PORT fra env)
-│   └── static/
-│       ├── index.html
-│       ├── style.css
-│       └── app.js
-└── direct/
-    ├── agent.py         ← Agent-logik (importeres af backend)
-    └── tools.py         ← Tools (DST API kald)
+└── src/
+    ├── main.py          ← Hovedindgang (kører FastAPI server)
+    ├── backend.py       ← API routes (/chat, /chat/stream)
+    ├── agent.py         ← Agent-logik
+    ├── tools.py         ← Tools (DST API kald)
+    ├── config.py        ← Konfiguration
+    └── static/
+        ├── index.html
+        ├── style.css
+        └── app.js
 ```
 
 ---
@@ -103,8 +104,11 @@ pip install -r requirements.txt
 export ANTHROPIC_API_KEY="din-nøgle"
 
 # Kør webapp
-cd webapp
-uvicorn backend:app --reload
+cd src
+python main.py
 
-# Åbn http://localhost:8000
+# Eller med auto-reload til udvikling:
+uvicorn main:app --reload
+
+# Åbn http://localhost:8080
 ```

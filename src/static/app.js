@@ -59,12 +59,8 @@ function addMessage(content, type, options = {}) {
     }
     
     if (isStreaming && !content) {
-        // Tilføj "Tænker" som første thought element
-        const thinkerText = config?.messages?.thinker || 'Tænker...';
-        const thinkerDiv = createThoughtElement(thinkerText, false, 'thinker');
-        thoughtContainer.appendChild(thinkerDiv);
-        
-        // Tilføj standalone spinner under thought container
+        // Tilføj kun standalone spinner - ikke "Tænker" tekst
+        // "Tænker" vises kun hvis der kommer et soeg_tabeller tool call
         const spinnerDiv = document.createElement('div');
         spinnerDiv.className = 'standalone-spinner';
         spinnerDiv.id = 'active-spinner';
@@ -120,12 +116,23 @@ function handleToolCall(tool, input) {
     if (tool === 'soeg_tabeller') {
         const soegeord = input.soegeord || '';
         
+        // Vis "Tænker" første gang vi søger (nu ved vi at agenten faktisk søger)
+        if (!hasShownSearch) {
+            const thinkerText = config?.messages?.thinker || 'Tænker...';
+            addThoughtStep(thinkerText, false, 'thinker');
+        }
+        
         // Hvis vi havde et tidligere søgeord, vis "nothing-found" for det
         if (lastSearchWord !== null) {
-            const nothingFoundText = formatMessage(
-                config?.messages?.['nothing-found'] || '"{soegeord}" gav mig ikke lige noget',
-                { soegeord: lastSearchWord }
-            );
+            // Hent besked - kan være string eller array
+            let nothingFoundTemplate = config?.messages?.['nothing-found'] || '"{soegeord}" gav mig ikke noget';
+            
+            // Hvis det er et array, vælg en tilfældig
+            if (Array.isArray(nothingFoundTemplate)) {
+                nothingFoundTemplate = nothingFoundTemplate[Math.floor(Math.random() * nothingFoundTemplate.length)];
+            }
+            
+            const nothingFoundText = formatMessage(nothingFoundTemplate, { soegeord: lastSearchWord });
             addThoughtStep(nothingFoundText, false, 'nothing');
         }
         
@@ -270,6 +277,11 @@ chatForm.addEventListener('submit', async (e) => {
     // Show user message
     addMessage(message, 'user');
     messageInput.value = '';
+    
+    // Gem til historik (fire-and-forget)
+    if (typeof saveToHistory === 'function') {
+        saveToHistory(sessionId, message);
+    }
     
     // Create streaming placeholder
     addMessage('', 'assistant', { isStreaming: true });

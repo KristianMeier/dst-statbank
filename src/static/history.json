@@ -1,0 +1,124 @@
+{
+  "sessions": [
+    {
+      "id": 1,
+      "queries": [
+        "Er jeg rig?",
+        "Sikker?",
+        "Hvad med efter skat?"
+      ]
+    },
+    {
+      "id": 2,
+      "queries": [
+        "Hvad er befolkningen i Danmark?",
+        "Er det i tusinder?",
+        "Hvordan har det udviklet sig de sidste 10 år?"
+      ]
+    },
+    {
+      "id": 3,
+      "queries": [
+        "Hvad er gennemsnitslønnen i Danmark?",
+        "Er det før eller efter skat?",
+        "Hvad med medianlønnen?"
+      ]
+    },
+    {
+      "id": 4,
+      "queries": [
+        "Hvor mange bor i København?",
+        "Og i hele hovedstadsområdet?",
+        "Er det Danmarks største by?"
+      ]
+    },
+    {
+      "id": 5,
+      "queries": [
+        "Hvad er den gennemsnitlige husleje?",
+        "Er det for hele landet?",
+        "Hvad med kun København?"
+      ]
+    },
+    {
+      "id": 6,
+      "queries": [
+        "Hvor mange er arbejdsløse i Danmark?",
+        "Er det højt sammenlignet med andre lande?",
+        "Hvad var det under corona?"
+      ]
+    },
+    {
+      "id": 7,
+      "queries": [
+        "Hvad er den gennemsnitlige boligpris?",
+        "For huse eller lejligheder?",
+        "Hvor meget er priserne steget?"
+      ]
+    },
+    {
+      "id": 8,
+      "queries": [
+        "Hvor mange børn får danskere i gennemsnit?",
+        "Er det nok til at opretholde befolkningen?",
+        "Hvad var det for 50 år siden?"
+      ]
+    },
+    {
+      "id": 9,
+      "queries": [
+        "Hvad er den gennemsnitlige levealder?",
+        "Er der forskel på mænd og kvinder?",
+        "Hvordan ligger vi i forhold til Sverige?"
+      ]
+    },
+    {
+      "id": 10,
+      "queries": [
+        "Hvor mange ejer deres egen bolig?",
+        "Er det mest unge eller ældre?",
+        "Hvad med i de store byer?"
+      ]
+    },
+    {
+      "id": 11,
+      "queries": [
+        "Hvad er den gennemsnitlige formue?",
+        "Er det inklusiv boligværdi?",
+        "Hvad med gæld?"
+      ]
+    },
+    {
+      "id": 12,
+      "queries": [
+        "Hvor mange studerer på universitetet?",
+        "Er det steget de sidste år?",
+        "Hvad er den mest populære uddannelse?"
+      ]
+    },
+    {
+      "id": 13,
+      "queries": [
+        "Hvor mange biler er der i Danmark?",
+        "Hvor mange er elbiler?",
+        "Stiger antallet af elbiler?"
+      ]
+    },
+    {
+      "id": 14,
+      "queries": [
+        "Hvad er CO2-udledningen per dansker?",
+        "Er det højt?",
+        "Hvordan har det udviklet sig?"
+      ]
+    },
+    {
+      "id": 15,
+      "queries": [
+        "Hvor mange indvandrere bor i Danmark?",
+        "Hvor kommer de fleste fra?",
+        "Hvordan har det ændret sig over tid?"
+      ]
+    }
+  ]
+}

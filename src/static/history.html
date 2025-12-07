@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Søgehistorik - Statistik Agenten</title>
+    <link
+      href="https://cdn.prod.website-files.com/67ce28cfec624e2b733f8a52/681d52619fec35886a7f1a70_favicon.png"
+      rel="shortcut icon"
+      type="image/x-icon"
+    />
+    <link rel="stylesheet" href="/static/style.css" />
+    <style>
+      .history-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      
+      .session-card {
+        background: var(--assistant-bg, #f8f9fa);
+        border-radius: 12px;
+        padding: 16px 20px;
+        margin-bottom: 16px;
+        border: 1px solid var(--border-color, #e0e0e0);
+      }
+      
+      .session-header {
+        font-size: 0.85em;
+        color: var(--text-muted, #666);
+        margin-bottom: 12px;
+        font-weight: 500;
+      }
+      
+      .query-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      
+      .query-item {
+        padding: 8px 12px;
+        margin: 4px 0;
+        background: var(--user-bg, #0066cc);
+        color: white;
+        border-radius: 18px;
+        display: inline-block;
+        margin-right: 8px;
+        margin-bottom: 8px;
+        font-size: 0.95em;
+      }
+      
+      .query-item:first-child {
+        background: var(--user-bg, #0066cc);
+      }
+      
+      .query-item:not(:first-child) {
+        background: var(--user-bg-light, #4d94db);
+        opacity: 0.85;
+      }
+      
+      .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        color: var(--link-color, #0066cc);
+        text-decoration: none;
+      }
+      
+      .back-link:hover {
+        text-decoration: underline;
+      }
+      
+      .stats {
+        background: var(--assistant-bg, #f8f9fa);
+        padding: 16px 20px;
+        border-radius: 12px;
+        margin-bottom: 24px;
+        border: 1px solid var(--border-color, #e0e0e0);
+      }
+      
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 16px;
+        text-align: center;
+      }
+      
+      .stat-item {
+        padding: 8px;
+      }
+      
+      .stat-value {
+        font-size: 2em;
+        font-weight: bold;
+        color: var(--primary-color, #0066cc);
+      }
+      
+      .stat-label {
+        font-size: 0.85em;
+        color: var(--text-muted, #666);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="header-content">
+          <h1>Søgehistorik</h1>
+          <p>Eksempler på samtaler med Statistik Agenten</p>
+        </div>
+      </header>
+
+      <main>
+        <div class="history-container">
+          <a href="/" class="back-link">← Tilbage til chat</a>
+          
+          <div class="stats" id="stats">
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-value" id="total-sessions">-</div>
+                <div class="stat-label">Samtaler</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value" id="total-queries">-</div>
+                <div class="stat-label">Spørgsmål</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value" id="avg-queries">-</div>
+                <div class="stat-label">Gns. per samtale</div>
+              </div>
+            </div>
+          </div>
+          
+          <div id="sessions">
+            <!-- Sessions loaded here -->
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      async function loadHistory() {
+        try {
+          const response = await fetch('/static/history.json');
+          const data = await response.json();
+          
+          const sessions = data.sessions || [];
+          const totalSessions = sessions.length;
+          const totalQueries = sessions.reduce((sum, s) => sum + s.queries.length, 0);
+          const avgQueries = totalSessions > 0 ? (totalQueries / totalSessions).toFixed(1) : 0;
+          
+          // Update stats
+          document.getElementById('total-sessions').textContent = totalSessions;
+          document.getElementById('total-queries').textContent = totalQueries;
+          document.getElementById('avg-queries').textContent = avgQueries;
+          
+          // Render sessions
+          const container = document.getElementById('sessions');
+          container.innerHTML = sessions.map(session => `
+            <div class="session-card">
+              <div class="session-header">Samtale #${session.id}</div>
+              <div class="query-list">
+                ${session.queries.map(q => `<span class="query-item">${q}</span>`).join('')}
+              </div>
+            </div>
+          `).join('');
+          
+        } catch (error) {
+          console.error('Fejl ved indlæsning af historik:', error);
+          document.getElementById('sessions').innerHTML = '<p>Kunne ikke indlæse historik.</p>';
+        }
+      }
+      
+      loadHistory();
+    </script>
+  </body>
+</html>

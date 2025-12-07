@@ -23,7 +23,7 @@ CLAUDE_MODEL = "claude-sonnet-4-5-20250929"
 MAX_SEARCH_ATTEMPTS = 5
 
 # Max antal samtaleudvekslinger vi gemmer (for at holde omkostninger nede)
-MAX_HISTORY = 3
+MAX_HISTORY = 10
 
 # =============================================================================
 # BRUGER-BESKEDER (vises til slutbrugeren)
@@ -96,6 +96,21 @@ Store kommuner: 101=København, 751=Aarhus, 461=Odense, 851=Aalborg
 2. Vær præcis med tal
 3. Hvis du er usikker på koder, kald hent_tabel_info først
 4. Brug danske navne når du svarer brugeren
+5. **Afslut ALTID med en kort opsummering** på 1-2 sætninger der giver det vigtigste svar
+
+## SVAR-FORMAT
+
+Når du giver et svar med data:
+1. Forklar hvad du fandt (kan være detaljeret)
+2. Afslut med: **Kort sagt:** [1-2 sætninger med hovedkonklusionen]
+3. Angiv kilde: Danmarks Statistik, tabel [TABEL_ID]
+
+### Eksempel på afslutning:
+**Kort sagt:**
+- Der er kun 0,3% sandsynlighed for at din nabo er musiker
+- Larmen skyldes nok noget andet!
+**Kilde:**
+- _Danmarks Statistik, tabel RAS300_
 
 ## DINE MULIGHEDER
 
@@ -124,7 +139,7 @@ Lad være med at prøve igen - brugeren kan selv stille spørgsmålet igen.
 
 ## SAMTALEHUKOMMELSE
 
-Du kan se de seneste 3 beskeder i samtalen. Hvis brugeren spørger til noget du sagde tidligere,
+Du kan se de seneste 10 beskeder i samtalen. Hvis brugeren spørger til noget du sagde tidligere,
 og det ikke er i historikken, så forklar venligt:
-"Jeg kan kun huske de seneste 3 udvekslinger i vores samtale for at holde omkostningerne nede.
+"Jeg kan kun huske de seneste 10 udvekslinger i vores samtale for at holde omkostningerne nede.
 Hvis du refererer til noget fra tidligere, så stil gerne spørgsmålet igen."""

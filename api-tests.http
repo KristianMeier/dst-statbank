@@ -1,0 +1,37 @@
+### DST Statistik Agent - API Tests
+### Brug: Åbn denne fil, klik på "Send Request" over hver request
+
+### ============================================================
+### Test 1: Simpel chat (POST /chat)
+### ============================================================
+POST http://localhost:8080/chat
+Content-Type: application/json
+
+{
+    "message": "Hvad er befolkningstallet i Danmark?"
+}
+
+### ============================================================
+### Test 2: Streaming chat (GET /chat/stream)
+### ============================================================
+GET http://localhost:8080/chat/stream?message=Hvad%20er%20befolkningstallet%20i%20Danmark?&session_id=test1
+
+### ============================================================
+### Test 3: Følgespørgsmål (samme session)
+### ============================================================
+GET http://localhost:8080/chat/stream?message=Hvad%20med%20sidste%20år?&session_id=test1
+
+### ============================================================
+### Test 4: Inflations-spørgsmål
+### ============================================================
+POST http://localhost:8080/chat
+Content-Type: application/json
+
+{
+    "message": "Hvordan har inflationen udviklet sig de seneste 12 måneder?"
+}
+
+### ============================================================
+### Test 5: Check at frontend loader
+### ============================================================
+GET http://localhost:8080/

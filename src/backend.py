@@ -1,39 +1,35 @@
 """
-backend.py - Web API til DST Statistik Agent
-=============================================
+backend.py - API routes til DST Statistik Agent
+================================================
 
-Starter en webserver der:
-1. Serverer frontend (static/)
-2. Modtager spørgsmål via POST /chat (simpel) eller GET /chat/stream (SSE)
-3. Kalder agent.py og returnerer svar + tool-kald
+Indeholder alle API endpoints:
+- POST /chat - simpel chat
+- GET /chat/stream - SSE streaming
 
-Kør:
-    cd src
-    uvicorn backend:app --reload
-
-Åbn: http://localhost:8000
+Denne fil opretter en APIRouter som inkluderes i main.py.
 """
 
 import json
 import queue
 import threading
+import os
 
-from fastapi import FastAPI, Request
-from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi import APIRouter
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
+from typing import Optional
 
 from agent import StatistikAgent
 from config import MAX_HISTORY
 
-# Opret app
-app = FastAPI(title="DST Statistik Agent")
-
-# Server static filer (HTML, CSS, JS)
-app.mount("/static", StaticFiles(directory="static"), name="static")
+# Opret router (ikke app)
+router = APIRouter()
 
 # Opret agent (én gang)
 agent = StatistikAgent()
+
+# Path til history.json
+HISTORY_FILE = os.path.join(os.path.dirname(__file__), 'static', 'history.json')
 
 # Session storage for samtalehistorik (in-memory)
 # Key: session_id, Value: list of {role, content}
@@ -54,35 +50,27 @@ class ChatResponse(BaseModel):
     svar: str
     iterationer: int
     tool_kald: list
-    tokens: TokenInfo = None
-    pris_dkk: float = None
+    tokens: Optional[TokenInfo] = None
 
 
-@app.get("/")
-def index():
-    """Server frontend."""
-    return FileResponse("static/index.html")
-
-
-@app.post("/chat", response_model=ChatResponse)
+@router.post("/chat", response_model=ChatResponse)
 def chat(request: ChatRequest):
     """
     Modtag spørgsmål, kør agent, returner svar.
     
     Request body: {"message": "Hvad er befolkningstallet?"}
-    Response: {"svar": "...", "iterationer": 3, "tool_kald": [...], "tokens": {...}, "pris_dkk": 0.01}
+    Response: {"svar": "...", "iterationer": 3, "tool_kald": [...], "tokens": {...}}
     """
     resultat = agent.kør(request.message, verbose=False)
     return ChatResponse(
         svar=resultat["svar"],
         iterationer=resultat["iterationer"],
         tool_kald=resultat["tool_kald"],
-        tokens=resultat.get("tokens"),
-        pris_dkk=resultat.get("pris_dkk")
+        tokens=resultat.get("tokens")
     )
 
 
-@app.get("/chat/stream")
+@router.get("/chat/stream")
 async def chat_stream(message: str, session_id: str = "default"):
     """
     SSE endpoint - sender tool-kald live mens agenten arbejder.
@@ -164,8 +152,55 @@ async def chat_stream(message: str, session_id: str = "default"):
     )
 
 
-if __name__ == "__main__":
-    import uvicorn
-    import os
-    port = int(os.environ.get("PORT", 8080))
-    uvicorn.run(app, host="0.0.0.0", port=port)
+# ============================================================
+# History API
+# ============================================================
+
+class HistoryRequest(BaseModel):
+    session_id: str
+    query: str
+
+
+@router.post("/api/history")
+def save_to_history(request: HistoryRequest):
+    """
+    Gem en søgning til historikken.
+    
+    Request body: {"session_id": "abc123", "query": "Hvad er befolkningstallet?"}
+    """
+    try:
+        # Læs eksisterende historik
+        if os.path.exists(HISTORY_FILE):
+            with open(HISTORY_FILE, 'r', encoding='utf-8') as f:
+                history = json.load(f)
+        else:
+            history = {"sessions": []}
+        
+        # Find eller opret session
+        session = None
+        for s in history["sessions"]:
+            if s.get("id") == request.session_id:
+                session = s
+                break
+        
+        if session is None:
+            # Opret ny session med næste ID
+            next_id = len(history["sessions"]) + 1
+            session = {
+                "id": request.session_id,
+                "display_id": next_id,
+                "queries": []
+            }
+            history["sessions"].append(session)
+        
+        # Tilføj query
+        session["queries"].append(request.query)
+        
+        # Gem til fil
+        with open(HISTORY_FILE, 'w', encoding='utf-8') as f:
+            json.dump(history, f, ensure_ascii=False, indent=2)
+        
+        return {"status": "ok"}
+        
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
