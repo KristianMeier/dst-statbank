@@ -64,6 +64,12 @@ def history():
     return FileResponse("static/history.html")
 
 
+@app.get("/test3")
+def test3():
+    """Server test3-side."""
+    return FileResponse("static/test3.html")
+
+
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8080))
     uvicorn.run(app, host="0.0.0.0", port=port)
