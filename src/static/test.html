@@ -147,7 +147,7 @@
               'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-              message: 'Test besked'
+              message: '[TEST PAGE] API forbindelsestest'
             })
           });
           
@@ -183,7 +183,7 @@
         resultDiv.innerHTML = '<span class="status-indicator status-pending"></span>Testing streaming...';
         
         try {
-          const encodedMessage = encodeURIComponent('Test streaming besked');
+          const encodedMessage = encodeURIComponent('[TEST PAGE] Streaming forbindelsestest');
           const eventSource = new EventSource(`/chat/stream?message=${encodedMessage}&session_id=${sessionId}`);
           
           let toolCalls = 0;
@@ -217,15 +217,6 @@
               Streaming fejlede
             `;
           });
-          
-          eventSource.onerror = () => {
-            eventSource.close();
-            resultDiv.innerHTML = `
-              <span class="status-indicator status-error"></span>
-              <strong>ERROR</strong><br>
-              Forbindelse mistet
-            `;
-          };
         } catch (error) {
           resultDiv.innerHTML = `
             <span class="status-indicator status-error"></span>

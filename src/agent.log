@@ -4534,3 +4534,8 @@ Lolland har en gennemsnitlig disponibel indkomst på 235.450 kr. om året - det 
 _Danmarks Statistik, tabel INDKP101 (2024)_
 2025-12-07 21:04:53 | INFO     | FÆRDIG: 4 iterationer, 3 tool-kald, 22026 tokens
 2025-12-07 21:04:53 | INFO     | ------------------------------------------------------------
+2025-12-11 13:19:35 | INFO     | ============================================================
+2025-12-11 13:19:35 | INFO     | NY FORESPØRGSEL
+2025-12-11 13:19:35 | INFO     | ============================================================
+2025-12-11 13:19:35 | INFO     | USER: Test besked
+2025-12-11 13:19:35 | DEBUG    | --- Iteration 1 ---
