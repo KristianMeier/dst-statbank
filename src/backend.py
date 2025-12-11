@@ -204,3 +204,17 @@ def save_to_history(request: HistoryRequest):
         
     except Exception as e:
         return {"status": "error", "message": str(e)}
+
+
+# ============================================================
+# Hello World API for test3
+# ============================================================
+
+@router.get("/api/hello")
+def hello():
+    """
+    Simple hello world endpoint for test3 frontend.
+    
+    Returns: {"message": "hello world"}
+    """
+    return {"message": "hello world"}
