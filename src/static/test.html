@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test - Statistik Agenten</title>
+    <link
+      href="https://cdn.prod.website-files.com/67ce28cfec624e2b733f8a52/681d52619fec35886a7f1a70_favicon.png"
+      rel="shortcut icon"
+      type="image/x-icon"
+    />
+    <link rel="stylesheet" href="/static/style.css" />
+    <style>
+      .test-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      
+      .test-section {
+        background: var(--assistant-bg, #f8f9fa);
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+        border: 1px solid var(--border-color, #e0e0e0);
+      }
+      
+      .test-section h2 {
+        margin-top: 0;
+        color: var(--primary-color, #0066cc);
+      }
+      
+      .test-button {
+        background: var(--primary-color, #0066cc);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 1em;
+        margin: 5px;
+      }
+      
+      .test-button:hover {
+        opacity: 0.9;
+      }
+      
+      .test-result {
+        margin-top: 10px;
+        padding: 10px;
+        background: white;
+        border-radius: 6px;
+        border: 1px solid var(--border-color, #e0e0e0);
+        font-family: monospace;
+        font-size: 0.9em;
+      }
+      
+      .status-indicator {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        margin-right: 8px;
+      }
+      
+      .status-ok {
+        background-color: #28a745;
+      }
+      
+      .status-error {
+        background-color: #dc3545;
+      }
+      
+      .status-pending {
+        background-color: #ffc107;
+      }
+      
+      .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        color: var(--link-color, #0066cc);
+        text-decoration: none;
+      }
+      
+      .back-link:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="header-content">
+          <h1>Test Side</h1>
+          <p>Test forskellige funktioner i Statistik Agenten</p>
+        </div>
+      </header>
+
+      <main>
+        <div class="test-container">
+          <a href="/" class="back-link">← Tilbage til chat</a>
+          
+          <div class="test-section">
+            <h2>API Forbindelsestest</h2>
+            <p>Test forbindelsen til backend API</p>
+            <button class="test-button" onclick="testAPIConnection()">Test API</button>
+            <div id="api-result" class="test-result" style="display: none;"></div>
+          </div>
+          
+          <div class="test-section">
+            <h2>Streaming Test</h2>
+            <p>Test Server-Sent Events (SSE) streaming</p>
+            <button class="test-button" onclick="testStreaming()">Test Streaming</button>
+            <div id="streaming-result" class="test-result" style="display: none;"></div>
+          </div>
+          
+          <div class="test-section">
+            <h2>System Information</h2>
+            <p>Information om systemet</p>
+            <div class="test-result">
+              <strong>Session ID:</strong> <span id="session-id">-</span><br>
+              <strong>User Agent:</strong> <span id="user-agent">-</span><br>
+              <strong>Viewport:</strong> <span id="viewport">-</span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      // Initialize system info
+      const sessionId = 'test_' + Math.random().toString(36).substring(2, 15);
+      document.getElementById('session-id').textContent = sessionId;
+      document.getElementById('user-agent').textContent = navigator.userAgent;
+      document.getElementById('viewport').textContent = `${window.innerWidth}x${window.innerHeight}`;
+      
+      // Test API connection
+      async function testAPIConnection() {
+        const resultDiv = document.getElementById('api-result');
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = '<span class="status-indicator status-pending"></span>Testing...';
+        
+        try {
+          const response = await fetch('/chat', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              message: 'Test besked'
+            })
+          });
+          
+          if (response.ok) {
+            const data = await response.json();
+            resultDiv.innerHTML = `
+              <span class="status-indicator status-ok"></span>
+              <strong>SUCCESS</strong><br>
+              Iterationer: ${data.iterationer}<br>
+              Tool kald: ${data.tool_kald.length}<br>
+              Svar længde: ${data.svar.length} tegn
+            `;
+          } else {
+            resultDiv.innerHTML = `
+              <span class="status-indicator status-error"></span>
+              <strong>ERROR</strong><br>
+              Status: ${response.status}
+            `;
+          }
+        } catch (error) {
+          resultDiv.innerHTML = `
+            <span class="status-indicator status-error"></span>
+            <strong>ERROR</strong><br>
+            ${error.message}
+          `;
+        }
+      }
+      
+      // Test streaming
+      async function testStreaming() {
+        const resultDiv = document.getElementById('streaming-result');
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = '<span class="status-indicator status-pending"></span>Testing streaming...';
+        
+        try {
+          const encodedMessage = encodeURIComponent('Test streaming besked');
+          const eventSource = new EventSource(`/chat/stream?message=${encodedMessage}&session_id=${sessionId}`);
+          
+          let toolCalls = 0;
+          
+          eventSource.addEventListener('tool_call', (e) => {
+            toolCalls++;
+            resultDiv.innerHTML = `
+              <span class="status-indicator status-pending"></span>
+              <strong>STREAMING</strong><br>
+              Tool calls modtaget: ${toolCalls}
+            `;
+          });
+          
+          eventSource.addEventListener('result', (e) => {
+            const result = JSON.parse(e.data);
+            eventSource.close();
+            resultDiv.innerHTML = `
+              <span class="status-indicator status-ok"></span>
+              <strong>SUCCESS</strong><br>
+              Tool calls: ${toolCalls}<br>
+              Iterationer: ${result.iterationer}<br>
+              Svar længde: ${result.svar.length} tegn
+            `;
+          });
+          
+          eventSource.addEventListener('error', (e) => {
+            eventSource.close();
+            resultDiv.innerHTML = `
+              <span class="status-indicator status-error"></span>
+              <strong>ERROR</strong><br>
+              Streaming fejlede
+            `;
+          });
+          
+          eventSource.onerror = () => {
+            eventSource.close();
+            resultDiv.innerHTML = `
+              <span class="status-indicator status-error"></span>
+              <strong>ERROR</strong><br>
+              Forbindelse mistet
+            `;
+          };
+        } catch (error) {
+          resultDiv.innerHTML = `
+            <span class="status-indicator status-error"></span>
+            <strong>ERROR</strong><br>
+            ${error.message}
+          `;
+        }
+      }
+    </script>
+  </body>
+</html>
