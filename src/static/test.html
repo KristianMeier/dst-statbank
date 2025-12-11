@@ -129,7 +129,7 @@
 
     <script>
       // Initialize system info
-      const sessionId = 'test_' + Math.random().toString(36).substring(2, 15);
+      const sessionId = 'test_' + (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).substring(2, 15));
       document.getElementById('session-id').textContent = sessionId;
       document.getElementById('user-agent').textContent = navigator.userAgent;
       document.getElementById('viewport').textContent = `${window.innerWidth}x${window.innerHeight}`;
@@ -184,7 +184,8 @@
         
         try {
           const encodedMessage = encodeURIComponent('[TEST PAGE] Streaming forbindelsestest');
-          const eventSource = new EventSource(`/chat/stream?message=${encodedMessage}&session_id=${sessionId}`);
+          const encodedSessionId = encodeURIComponent(sessionId);
+          const eventSource = new EventSource(`/chat/stream?message=${encodedMessage}&session_id=${encodedSessionId}`);
           
           let toolCalls = 0;
           
