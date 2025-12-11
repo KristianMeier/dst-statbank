@@ -74,7 +74,7 @@
 
       <main>
         <div class="test-container">
-          <a href="/" class="back-link">← Tilbage til chat</a>
+          <a href="/" class="back-link">← Back to chat</a>
           
           <button id="fetchButton" onclick="fetchHello()">Fetch Hello World</button>
           
@@ -96,6 +96,7 @@
         
         try {
           const response = await fetch('/api/hello');
+          if (!response.ok) throw new Error('Network response was not ok');
           const data = await response.json();
           
           resultMessage.textContent = data.message;

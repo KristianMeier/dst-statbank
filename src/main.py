@@ -66,7 +66,7 @@ def history():
 
 @app.get("/test3")
 def test3():
-    """Server test3-side."""
+    """Serve test3 page."""
     return FileResponse("static/test3.html")
 
 
